@@ -3,7 +3,6 @@
 	import { resolve } from '$app/paths';
 	import type { ResolvedPathname } from '$app/types';
 	import { m } from '$lib/paraglide/messages';
-	import { formatCents } from '$lib/util/money';
 
 	let { data, form } = $props();
 
@@ -108,25 +107,20 @@
 						<span class="block truncate font-medium">{product.name}</span>
 						<span class="block truncate text-sm text-(--color-ink)/60">/{product.slug}</span>
 					</span>
-					<span data-testid="product-row-price" class="shrink-0 text-sm font-semibold">
-						{formatCents(product.priceCents, product.currency)}
-					</span>
-					{#if product.stock !== null}
-						<span class="shrink-0 text-xs text-(--color-ink)/60">
-							stoc: {product.stock}
-						</span>
-					{/if}
 					<span
-						data-testid="product-row-sync"
-						title={product.stripeProductId && product.stripePriceId
-							? m.admin_product_synced()
-							: m.admin_product_not_synced()}
+						data-testid="product-row-tags"
+						class="hidden shrink-0 text-xs text-(--color-ink)/60 sm:block"
+					>
+						{product.tags.length ? product.tags.join(', ') : m.admin_product_no_tags()}
+					</span>
+					<span
+						data-testid="product-row-link"
 						class="shrink-0 rounded px-2 py-0.5 text-xs
-							{product.stripeProductId && product.stripePriceId
+							{product.affiliateUrl
 							? 'bg-blue-100 text-blue-800'
 							: 'bg-(--color-brand-soft) text-(--color-ink)/70'}"
 					>
-						{product.stripeProductId && product.stripePriceId ? 'stripe ✓' : 'stripe —'}
+						{product.affiliateUrl ? m.admin_product_has_link() : m.admin_product_no_link()}
 					</span>
 					<span class="shrink-0 text-xs text-(--color-ink)/60">
 						{m.admin_products_updated({ date: formatDate(product.updatedAt) })}

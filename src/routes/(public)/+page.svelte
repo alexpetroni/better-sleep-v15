@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import { m } from '$lib/paraglide/messages';
 	import Seo from '$lib/components/Seo.svelte';
 	import { canonicalUrl } from '$lib/seo';
@@ -35,18 +34,21 @@
 <LandingNightMap>
 	{#snippet segmentExtra(segment)}
 		<!-- BS-6: the deck's "name which SKUs support that phase" — real seeded
-		     catalogue products, each linking to its shop page. The load filters
-		     to currently visible products (M-5); a segment whose SKUs all went
-		     inactive renders no label and no chips. -->
+		     products, each a sponsored link out to its merchant (affiliate). The
+		     load keeps only placeable products (M-5); a segment whose SKUs all
+		     went away renders no label and no chips. -->
 		{#if data.nightMapSkus[segment.key].length > 0}
 			<p class="text-[0.7rem] font-bold tracking-[0.16em] uppercase text-(--color-night-muted)">
 				{m.home_nightmap_sku_label()}
+				<span class="font-normal tracking-normal normal-case">· {m.affiliate_link_note()}</span>
 			</p>
 			<ul class="mt-2.5 flex flex-wrap gap-2">
 				{#each data.nightMapSkus[segment.key] as sku (sku.slug)}
 					<li>
 						<a
-							href={resolve('/(public)/magazin/[slug]', { slug: sku.slug })}
+							href={sku.url}
+							target="_blank"
+							rel="sponsored noopener noreferrer"
 							data-testid="nightmap-sku-link"
 							class="inline-flex rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-(--color-night-ink) transition-transform duration-500 ease-glide hover:scale-[1.04] hover:border-(--color-moon)/40 active:scale-[0.97]"
 						>

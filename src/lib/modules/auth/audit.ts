@@ -10,11 +10,9 @@ import { adminAudit } from './schema.ts';
 export type AdminAuditAction =
 	| 'login'
 	| 'subscribers-export'
-	| 'orders-export'
 	| 'media-delete'
 	| 'nurture-toggle'
 	| 'nurture-retry'
-	| 'efactura-requeue'
 	| 'legal-page-save'
 	| 'settings-save';
 

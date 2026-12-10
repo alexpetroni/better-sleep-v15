@@ -22,7 +22,8 @@
 		seoDescription: data.article.seoDescription ?? '',
 		coverMediaId: data.article.coverMediaId ?? '',
 		coverThumb: data.coverThumb as ImageSources | null,
-		pillars: data.pillarSlugs
+		pillars: data.pillarSlugs,
+		tags: data.article.tags.join(', ')
 	});
 	let slugEdited = $state(false);
 
@@ -149,6 +150,17 @@
 				bind:value={draft.excerpt}
 				data-testid="editor-excerpt"
 				class="w-full rounded border border-(--color-brand-soft) px-3 py-2"></textarea>
+		</label>
+
+		<label class="block">
+			<span class="mb-1 block text-sm font-medium">{m.admin_tags()}</span>
+			<input
+				name="tags"
+				bind:value={draft.tags}
+				data-testid="editor-tags"
+				class="w-full rounded border border-(--color-brand-soft) px-3 py-2"
+			/>
+			<span class="mt-1 block text-xs text-(--color-ink)/70">{m.admin_article_tags_hint()}</span>
 		</label>
 
 		<div>

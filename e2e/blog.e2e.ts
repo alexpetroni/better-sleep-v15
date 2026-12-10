@@ -140,3 +140,26 @@ test('editor writes and publishes an article; the public site serves it with SEO
 	await expect(page.getByTestId('editor-status')).toHaveText('ciornă');
 	expect((await page.request.get(`/blog/${SLUG}`)).status()).toBe(404);
 });
+
+test('an article shows the affiliate products sharing its tags, as marked outbound ads', async ({
+	page
+}) => {
+	// Demo article tags: igiena-somnului, lumina, adormire — the seeded demo
+	// products carry overlapping tags (global-setup activates them).
+	await page.goto('/blog/igiena-somnului-7-reguli');
+	const strip = page.getByTestId('affiliate-ads-end');
+	await expect(strip).toBeVisible();
+	const ads = page.getByTestId('affiliate-ad');
+	expect(await ads.count()).toBeGreaterThan(0);
+	expect(await ads.count()).toBeLessThanOrEqual(4);
+
+	// Every ad is labelled as advertising and links OUT: absolute https, a new
+	// tab, rel=sponsored. Never followed — e2e must not reach a third party.
+	const links = page.getByTestId('affiliate-ad-link');
+	for (const link of await links.all()) {
+		await expect(link).toHaveAttribute('href', /^https:\/\//);
+		await expect(link).toHaveAttribute('target', '_blank');
+		await expect(link).toHaveAttribute('rel', /\bsponsored\b/);
+	}
+	await expect(ads.first()).toContainText('Publicitate');
+});

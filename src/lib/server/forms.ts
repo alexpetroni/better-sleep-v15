@@ -81,7 +81,7 @@ export function createEntityAction<T extends { id: string }>(opts: {
 	require: 'staff' | 'admin';
 	create: (value: string, user: StaffLocalsUser) => Promise<Result<T>>;
 	redirectTo: (created: T) => string;
-	/** Post-create side effect (e.g. Stripe sync) that must not block the redirect on failure. */
+	/** Post-create side effect that must not block the redirect on failure. */
 	afterCreate?: (created: T) => Promise<unknown>;
 }) {
 	return async ({ request, locals }: { request: Request; locals: App.Locals }) => {

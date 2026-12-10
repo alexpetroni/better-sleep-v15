@@ -7,7 +7,7 @@ import { createDb, type Db } from '../../db/client.ts';
 import { subscribers } from '../crm/schema.ts';
 import { emailLog } from '../email/schema.ts';
 import { quizResults, quizzes } from '../quiz/schema.ts';
-import { orders } from '../shop/schema.ts';
+import { orders } from '../../db/schema/legacy-commerce.ts';
 import { ANONYMIZED_EMAIL, eraseSubscriberData } from './erase.ts';
 
 // Integration: the GDPR erasure behind `pnpm subscriber:delete` — subscriber

@@ -50,4 +50,4 @@ so the daily sweep never runs one statement past `statement_timeout`.
 
 The server barrel logs `chat provider: <kind>` once at boot and `/api/health` carries the
 kind as `chatProvider`; `pnpm launch:check` fails a live env (`EMAIL_DRYRUN=false`) that is
-still on a mock chat or courier provider unless `--allow-mock-providers` is passed.
+still on the mock chat provider unless `--allow-mock-providers` is passed.

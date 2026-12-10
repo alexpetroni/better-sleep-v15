@@ -39,7 +39,7 @@ export interface LaunchCheckOptions {
 	dev?: boolean;
 	/**
 	 * `--allow-mock-providers`: launching a live env (EMAIL_DRYRUN=false) on
-	 * the mock chat and/or courier provider is a deliberate decision, not a
+	 * the mock chat provider is a deliberate decision, not a
 	 * mistake (FIX-14); likewise a production env still on dry-run email is a
 	 * rehearsal, not the launch (FIX-18).
 	 */
@@ -49,7 +49,7 @@ export interface LaunchCheckOptions {
 /** Every problem found in `env` for the given target; empty means launch-worthy. */
 export function launchCheckProblems(env: Env, opts: LaunchCheckOptions): string[] {
 	// Boot problems first: missing boot vars + the conditional requirements
-	// (RESEND_API_KEY, STRIPE_WEBHOOK_SECRET, TOKEN_SECRET≠BETTER_AUTH_SECRET).
+	// (RESEND_API_KEY, TOKEN_SECRET≠BETTER_AUTH_SECRET).
 	const problems = [...bootEnvProblems(env)];
 
 	if (opts.target === 'vercel') {
@@ -111,16 +111,6 @@ export function launchCheckProblems(env: Env, opts: LaunchCheckOptions): string[
 
 	// --- production-only rules below ---------------------------------------
 
-	// An empty key selects the in-memory MOCK gateway (shop/server.ts): orders
-	// are "taken" per function instance and no webhook ever arrives. Dev's
-	// default, never a deploy's (audit 2026-09-03 "launch:check blesses a
-	// deploy whose shop is a mock").
-	if (!env.STRIPE_SECRET_KEY) {
-		problems.push(
-			'STRIPE_SECRET_KEY is empty — the shop would run on the in-memory MOCK gateway (orders taken, never paid); set the Stripe key (DEPLOYMENT.md §7)'
-		);
-	}
-
 	for (const spec of ENV_MATRIX) {
 		const problem = devDefaultProblem(spec.name, env[spec.name]);
 		if (problem) problems.push(problem);
@@ -153,39 +143,24 @@ export function launchCheckProblems(env: Env, opts: LaunchCheckOptions): string[
 	}
 
 	problems.push(...imageProviderProblems(env));
-	problems.push(...fiscalStorageProblems(env));
-
-	// EMAIL_DRYRUN=false is the "this env is live" signal: real emails go out,
-	// so a test-mode Stripe key is a mistake, not a stage.
-	if (env.STRIPE_SECRET_KEY?.startsWith('sk_test_') && env.EMAIL_DRYRUN === 'false') {
-		problems.push(
-			'STRIPE_SECRET_KEY is a TEST key (sk_test_…) in a live env (EMAIL_DRYRUN=false) — set the live key, or keep EMAIL_DRYRUN=true until launch'
-		);
-	}
 
 	// Dry-run email in production is the silent failure (review 2026-09-05
-	// #3): paid orders, issued invoices, and every send a `dryrun` log row that
+	// #3): newsletter confirmations, nurture, every send a `dryrun` log row that
 	// nobody receives. Unset means dry-run too (email/server.ts). A rehearsal
 	// on purpose passes the same acknowledgement as the mock providers.
 	if (env.EMAIL_DRYRUN !== 'false' && !opts.allowMockProviders) {
 		problems.push(
-			`EMAIL_DRYRUN is "${env.EMAIL_DRYRUN ?? '(unset)'}" — defaults to true: this deploy would send NO email (order confirmations, invoices, shipping notices, nurture); set EMAIL_DRYRUN=false + RESEND_API_KEY, or pass --allow-mock-providers to rehearse on dry-run email on purpose`
+			`EMAIL_DRYRUN is "${env.EMAIL_DRYRUN ?? '(unset)'}" — defaults to true: this deploy would send NO email (newsletter confirmations, nurture); set EMAIL_DRYRUN=false + RESEND_API_KEY, or pass --allow-mock-providers to rehearse on dry-run email on purpose`
 		);
 	}
 
 	// A mock provider in production is otherwise undetectable (audit P2,
-	// FIX-14): the canned assistant answers, the fake courier issues AWBs.
+	// FIX-14): the canned assistant answers.
 	if (env.EMAIL_DRYRUN === 'false' && !opts.allowMockProviders) {
 		const chat = env.CHAT_PROVIDER?.trim() || 'mock';
 		if (chat !== 'anthropic') {
 			problems.push(
 				`CHAT_PROVIDER is "${chat}" in a live env (EMAIL_DRYRUN=false) — set anthropic + ANTHROPIC_API_KEY, or pass --allow-mock-providers to launch with the canned assistant on purpose`
-			);
-		}
-		const courier = env.COURIER_PROVIDER?.trim() || 'mock';
-		if (courier !== 'sameday') {
-			problems.push(
-				`COURIER_PROVIDER is "${courier}" in a live env (EMAIL_DRYRUN=false) — set sameday + its credentials, or pass --allow-mock-providers to launch with FAKE AWBs on purpose`
 			);
 		}
 	}
@@ -275,87 +250,6 @@ export function imageProviderProblems(env: Env): string[] {
 	}
 	if (env.IMGPROXY_KEY && env.IMGPROXY_KEY === env.IMGPROXY_SALT) {
 		problems.push('IMGPROXY_SALT must differ from IMGPROXY_KEY — generate a separate value');
-	}
-	return problems;
-}
-
-/**
- * Production-only fiscal-storage rules (FIX-12, audit P0 #4). Under the
- * cloudflare provider the media bucket is bound to a public domain and R2
- * public access is not prefix-scoped, so fiscal documents need their OWN
- * bucket, named explicitly — a derived default would silently be a bucket
- * nobody created or bound correctly. On every target the two must differ.
- */
-export function fiscalStorageProblems(env: Env): string[] {
-	const problems: string[] = [];
-	const fiscal = env.S3_INVOICE_BUCKET;
-	if (!fiscal && imageProviderNameFromEnv(env) === 'cloudflare') {
-		problems.push(
-			'S3_INVOICE_BUCKET is required when IMAGE_PROVIDER=cloudflare — the media bucket is publicly bound, fiscal documents need a private one (DEPLOYMENT.md §5)'
-		);
-	}
-	if (fiscal && fiscal === env.S3_BUCKET) {
-		problems.push(
-			`S3_INVOICE_BUCKET must not be the media bucket ("${fiscal}") — invoice PDFs/XML would sit behind the public media domain`
-		);
-	}
-	return problems;
-}
-
-/**
- * Why the fiscal privacy probe cannot run with this env, or null when it
- * can: it needs storage credentials and a public media origin to test.
- */
-export function fiscalProbeBlocker(env: Env): string | null {
-	const storage = storageConfigFromEnv(env);
-	if (!storage.endpoint || !storage.accessKey || !storage.secretKey || !storage.bucket) {
-		return 'S3_* incomplete';
-	}
-	if (!env.MEDIA_PUBLIC_BASE_URL)
-		return 'MEDIA_PUBLIC_BASE_URL is not set (no public media origin)';
-	return null;
-}
-
-/** Where the privacy probe object lives while the probe runs; deleted afterwards. */
-export const FISCAL_PROBE_KEY = 'invoices/launch-check-probe.txt';
-
-/**
- * Live fiscal privacy probe (FIX-12, audit P0 #4): upload a tiny object under
- * `invoices/` in the MEDIA bucket and prove the public media origin does NOT
- * serve it. Whatever the bucket layout, a 200 here means a leftover or
- * misrouted fiscal document would be world-readable. A failed cleanup is
- * reported, not fatal.
- */
-export async function probeFiscalPrivacy(env: Env): Promise<string[]> {
-	const storage = createStorage(storageConfigFromEnv(env));
-	const problems: string[] = [];
-	try {
-		await storage.putObject(FISCAL_PROBE_KEY, 'launch-check fiscal privacy probe', 'text/plain');
-	} catch (err) {
-		return [
-			`fiscal privacy probe: could not upload s3://${storage.bucket}/${FISCAL_PROBE_KEY} — S3 endpoint/credentials/bucket broken? (${err instanceof Error ? err.message : err})`
-		];
-	}
-	const url = `${env.MEDIA_PUBLIC_BASE_URL!.replace(/\/$/, '')}/${FISCAL_PROBE_KEY}`;
-	try {
-		const res = await fetch(url);
-		if (res.status === 200) {
-			problems.push(
-				`fiscal privacy probe: ${url} is PUBLICLY readable (200) — the media origin serves invoices/; move documents to S3_INVOICE_BUCKET (pnpm storage:fiscal-migrate) and block /invoices/* on the media host (DEPLOYMENT.md §5)`
-			);
-		}
-	} catch (err) {
-		problems.push(
-			`fiscal privacy probe: ${env.MEDIA_PUBLIC_BASE_URL} is not reachable from here (${err instanceof Error ? (err.cause instanceof Error ? err.cause.message : err.message) : err})`
-		);
-	} finally {
-		try {
-			await storage.deleteObject(FISCAL_PROBE_KEY);
-		} catch {
-			problems.push(
-				`fiscal privacy probe: cleanup failed — delete s3://${storage.bucket}/${FISCAL_PROBE_KEY} by hand`
-			);
-		}
 	}
 	return problems;
 }

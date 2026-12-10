@@ -19,8 +19,8 @@ import {
 	type SettingSpec
 } from '../modules/settings/registry.ts';
 import { siteSettings } from '../modules/settings/schema.ts';
-import { productPillars, products } from '../modules/shop/schema.ts';
-import { DEMO_PRODUCTS } from '../modules/shop/seed-products.ts';
+import { productPillars, products } from '../modules/affiliate/schema.ts';
+import { DEMO_PRODUCTS } from '../modules/affiliate/seed-products.ts';
 import type { Db } from './client.ts';
 import { pillars } from './schema/core.ts';
 
@@ -64,7 +64,8 @@ const DEMO_ARTICLES = [
 		// 07:45, not 08:00 — the oldest generated bundle (0010) publishes at
 		// 08:00Z the same day, and a timestamp tie made the archive's tail order
 		// per-database luck (review L-11).
-		publishedAt: new Date('2026-06-01T07:45:00Z')
+		publishedAt: new Date('2026-06-01T07:45:00Z'),
+		tags: ['somn-profund', 'cicluri-de-somn']
 	},
 	{
 		id: 'seed-article-igiena-somnului',
@@ -74,7 +75,8 @@ const DEMO_ARTICLES = [
 			'Obiceiuri mici, susținute de studii, care îți îmbunătățesc somnul în câteva săptămâni.',
 		bodyMd:
 			'Nu ai nevoie de gadgeturi scumpe ca să dormi mai bine. Începe cu aceste reguli:\n\n1. Oră fixă de culcare și de trezire, inclusiv în weekend.\n2. Dormitor răcoros (18–20 °C), întunecat și liniștit.\n3. Fără cafeină după ora 14:00.\n4. Fără ecrane cu o oră înainte de culcare.\n5. Lumină naturală dimineața, în primele 30 de minute.\n6. Mișcare zilnică, dar nu chiar înainte de somn.\n7. Patul doar pentru somn — nu pentru lucru sau scroll.\n\n> Consecvența bate perfecțiunea: alege două reguli și ține-te de ele două săptămâni.\n',
-		publishedAt: new Date('2026-06-10T08:00:00Z')
+		publishedAt: new Date('2026-06-10T08:00:00Z'),
+		tags: ['igiena-somnului', 'lumina', 'adormire']
 	},
 	{
 		id: 'seed-article-melatonina',
@@ -84,7 +86,8 @@ const DEMO_ARTICLES = [
 			'Cum îți reglează lumina hormonul somnului și ce poți face seara ca să adormi mai ușor.',
 		bodyMd:
 			'**Melatonina** este semnalul biochimic al întunericului: creierul o secretă seara, când lumina scade.\n\nEcranele și becurile puternice — în special componenta lor **albastră** — întârzie această secreție și împing ora la care poți adormi.\n\n## Ce poți face\n\n- Redu intensitatea luminii în casă cu 1–2 ore înainte de culcare.\n- Activează filtrul de lumină caldă pe telefon după apus.\n- Dimineața, expune-te la lumină naturală: resetează ceasul intern.\n',
-		publishedAt: new Date('2026-06-20T08:00:00Z')
+		publishedAt: new Date('2026-06-20T08:00:00Z'),
+		tags: ['melatonina', 'lumina']
 	}
 ];
 
@@ -157,10 +160,10 @@ export async function seedArchetypeQuiz(db: Db): Promise<string> {
 }
 
 /**
- * Three FICTIONAL demo products (ro), tagged `somn`, with SVG placeholder
- * images uploaded to storage. DRAFT unless the caller (the e2e setup) asks
- * for `active` — a customer must never be able to pay for a product that
- * does not exist, and a re-seed never reverts an operator's archive
+ * Three FICTIONAL demo affiliate products (ro), on pillar `somn`, with SVG
+ * placeholder images uploaded to storage. DRAFT unless the caller (the e2e
+ * setup) asks for `active` — a visitor must never be shown an ad for a
+ * product that does not exist, and a re-seed never reverts an operator's archive
  * (review H-9). Idempotent: fixed media/product ids + fixed storage keys +
  * upsert-by-slug; re-running never duplicates.
  */
@@ -203,8 +206,9 @@ export async function seedDemoProducts(
 			slug: demo.slug,
 			name: demo.name,
 			descriptionMd: demo.descriptionMd,
-			priceCents: demo.priceCents,
-			stock: demo.stock,
+			affiliateUrl: demo.affiliateUrl,
+			merchant: demo.merchant,
+			tags: demo.tags,
 			coverMediaId: demo.cover.id,
 			gallery: demo.gallery.map((g) => g.id)
 		};
@@ -280,7 +284,7 @@ export async function seedPlaceholderSettings(db: Db): Promise<number> {
 /**
  * The launch preflight's demo-content rule (`pnpm launch:check`, review H-9):
  * none of the FICTIONAL demo rows this file seeds may be live in a production
- * database — a customer could pay real money for a product that does not
+ * database — a visitor would be shown an ad for a product that does not
  * exist. The id lists are the same constants the seeding above uses, so a new
  * demo row is covered the day it is added. The archetype quiz is deliberately
  * NOT here: it is launch content and must be published.

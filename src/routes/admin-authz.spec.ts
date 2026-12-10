@@ -10,7 +10,7 @@ import { createSettingsLoader } from '../lib/modules/settings/service.ts';
 /**
  * Defense-in-depth authorization, table-driven over the ROUTE MANIFEST
  * (audit 2026-09-03 P0 #1, layer 2): every admin form action and every
- * `+server.ts` under /admin and /api/shipments must refuse anonymous (401)
+ * `+server.ts` under /admin must refuse anonymous (401)
  * and, where admin-only, editor (403) callers ON ITS OWN — before reading
  * the form, before touching the database — so a hook-guard regression can
  * never open writes again.
@@ -45,8 +45,6 @@ interface ManifestRow {
 }
 
 const MANIFEST: Record<string, ManifestRow> = {
-	// The dashboard load (sync-health banner, FIX-11) exports no actions.
-	'./admin/(shell)/+page.server.ts': {},
 	'./admin/(shell)/articles/+page.server.ts': { actions: { create: 'staff' } },
 	'./admin/(shell)/articles/[id]/+page.server.ts': {
 		actions: { save: 'staff', publish: 'staff', unpublish: 'staff', preview: 'staff' }
@@ -57,19 +55,6 @@ const MANIFEST: Record<string, ManifestRow> = {
 	'./admin/(shell)/media/library/+server.ts': { methods: { GET: 'staff' } },
 	'./admin/(shell)/media/upload/+server.ts': { methods: { POST: 'staff' } },
 	'./admin/(shell)/nurture/+page.server.ts': { actions: { toggle: 'admin', retry: 'admin' } },
-	'./admin/(shell)/orders/+page.server.ts': {},
-	'./admin/(shell)/orders/[id]/+page.server.ts': {
-		actions: {
-			transition: 'admin',
-			issueInvoice: 'admin',
-			stornoPartial: 'admin',
-			generateAwb: 'admin',
-			updateShippingAddress: 'admin',
-			resendInvoice: 'admin',
-			requeue: 'admin'
-		}
-	},
-	'./admin/(shell)/orders/export/+server.ts': { methods: { GET: 'admin' } },
 	'./admin/(shell)/pages/+page.server.ts': { actions: { create: 'admin' } },
 	'./admin/(shell)/pages/[id]/+page.server.ts': { actions: { save: 'admin' } },
 	'./admin/(shell)/products/+page.server.ts': { actions: { create: 'admin' } },
@@ -83,14 +68,12 @@ const MANIFEST: Record<string, ManifestRow> = {
 	'./admin/(shell)/subscribers/export.csv/+server.ts': { methods: { GET: 'admin' } },
 	// Login is the one /admin surface that MUST accept anonymous posts.
 	'./admin/login/+page.server.ts': { actions: { default: 'open' } },
-	'./admin/logout/+page.server.ts': { actions: { default: 'staff' } },
-	'./api/shipments/[id]/label/+server.ts': { methods: { GET: 'admin' } }
+	'./admin/logout/+page.server.ts': { actions: { default: 'staff' } }
 };
 
 const discovered = {
 	...import.meta.glob('./admin/**/+page.server.ts'),
-	...import.meta.glob('./admin/**/+server.ts'),
-	...import.meta.glob('./api/shipments/**/+server.ts')
+	...import.meta.glob('./admin/**/+server.ts')
 } as Record<string, () => Promise<unknown>>;
 
 const ADMIN = {

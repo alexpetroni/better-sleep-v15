@@ -11,6 +11,7 @@ import {
 import { getImageProvider, imgSources } from '$lib/modules/media/server';
 import { failResult, formStr, formStrAll, requireStaff } from '$lib/server/forms';
 import { loadLibraryImages } from '$lib/server/media-library';
+import { parseTagList } from '$lib/util/tags';
 import { resolveSitePillars } from '$lib/server/site';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -39,6 +40,7 @@ function patchFrom(form: FormData): ArticlePatch {
 		coverMediaId: formStr(form, 'coverMediaId') || null,
 		seoTitle: formStr(form, 'seoTitle'),
 		seoDescription: formStr(form, 'seoDescription'),
+		tags: parseTagList(formStr(form, 'tags')),
 		pillarSlugs: formStrAll(form, 'pillars')
 	};
 }

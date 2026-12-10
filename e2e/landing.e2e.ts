@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { ARCHETYPE_PAGES } from '../src/lib/modules/quiz/index.ts';
-import { NIGHT_MAP_SKUS, NIGHT_SEGMENT_KEYS } from '../src/lib/modules/shop/index.ts';
+import { NIGHT_MAP_SKUS, NIGHT_SEGMENT_KEYS } from '../src/lib/modules/affiliate/index.ts';
 
 // BS-5 landing gate: the ten deck blocks (and ONLY those — Authority and
 // Testimonials are deliberately absent), the hero CTA into the quiz, the
@@ -74,7 +74,9 @@ test('each pattern card links only to real archetype pages and reaches one', asy
 	}
 });
 
-test('the night map names real seeded SKUs and every link resolves (BS-6)', async ({ page }) => {
+test('the night map names real seeded SKUs, each an outbound affiliate link (BS-6)', async ({
+	page
+}) => {
 	await page.goto('/');
 	const links = page.locator('[data-testid="nightmap-sku-link"]');
 	const expectedCount = NIGHT_SEGMENT_KEYS.reduce((n, key) => n + NIGHT_MAP_SKUS[key].length, 0);
@@ -90,18 +92,24 @@ test('the night map names real seeded SKUs and every link resolves (BS-6)', asyn
 		await expect(segmentLinks.first()).toHaveText(skus[0].label);
 	}
 
-	// Every href is a live product page — the SKUs are really seeded.
-	const hrefs = await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')!));
-	for (const href of hrefs) {
-		expect(href).toMatch(/^\/magazin\/[a-z0-9-]+$/);
-		const response = await page.request.get(href);
-		expect(response.status(), href).toBe(200);
+	// Every chip is an outbound affiliate link from the seeded catalogue: an
+	// absolute https URL, a new tab, marked sponsored. Never followed — e2e
+	// must not reach a third-party site.
+	const attrs = await links.evaluateAll((els) =>
+		els.map((a) => ({
+			href: a.getAttribute('href')!,
+			target: a.getAttribute('target'),
+			rel: a.getAttribute('rel') ?? ''
+		}))
+	);
+	for (const { href, target, rel } of attrs) {
+		expect(href).toMatch(/^https:\/\/[^/]+\/.+/);
+		expect(target, href).toBe('_blank');
+		expect(rel.split(' '), href).toEqual(expect.arrayContaining(['sponsored', 'noopener']));
 	}
-
-	// Click-through: the first ADORMIREA SKU lands on its shop page.
-	await links.first().click();
-	await expect(page).toHaveURL(new RegExp(`/magazin/${NIGHT_MAP_SKUS.adormirea[0].slug}$`));
-	await expect(page.getByTestId('product-title')).toBeVisible();
+	// There is no shop on this site any more.
+	expect((await page.request.get('/magazin')).status()).toBe(404);
+	expect((await page.request.get('/cos')).status()).toBe(404);
 });
 
 test('the objection accordion opens', async ({ page }) => {

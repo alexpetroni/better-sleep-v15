@@ -5,11 +5,12 @@
 
 	let { data, form } = $props();
 
+	// Widened to string: no numeric key is registered today, the kinds stay generic.
+	const NUMERIC_KINDS: ReadonlySet<string> = new Set(['int', 'bani']);
+
 	const groupLabels: Record<SettingGroup, () => string> = {
 		company: m.admin_settings_group_company,
-		legal: m.admin_settings_group_legal,
-		invoice: m.admin_settings_group_invoice,
-		shop: m.admin_settings_group_shop
+		legal: m.admin_settings_group_legal
 	};
 
 	const fieldLabels: Record<SettingKey, () => string> = {
@@ -29,22 +30,7 @@
 		'company.bank': m.admin_settings_company_bank,
 		'legal.anpcSalUrl': m.admin_settings_legal_anpc_sal,
 		'legal.anpcSolUrl': m.admin_settings_legal_anpc_sol,
-		'legal.extraNotices': m.admin_settings_legal_extra_notices,
-		'invoice.seriesPrefix': m.admin_settings_invoice_series_prefix,
-		'invoice.nextNumber': m.admin_settings_invoice_next_number,
-		'invoice.issuerPlace': m.admin_settings_invoice_issuer_place,
-		'invoice.vatStandardRates': m.admin_settings_invoice_vat_standard_rates,
-		'invoice.paymentTermsNote': m.admin_settings_invoice_payment_terms,
-		'invoice.vatUnregisteredMention': m.admin_settings_invoice_vat_unregistered_mention,
-		'shop.freeShippingThresholdBani': m.admin_settings_shop_free_shipping,
-		'shop.shippingStandardName': m.admin_settings_shop_shipping_standard_name,
-		'shop.shippingStandardPriceBani': m.admin_settings_shop_shipping_standard_price,
-		'shop.shippingStandardEta': m.admin_settings_shop_shipping_standard_eta,
-		'shop.shippingExpressName': m.admin_settings_shop_shipping_express_name,
-		'shop.shippingExpressPriceBani': m.admin_settings_shop_shipping_express_price,
-		'shop.shippingExpressEta': m.admin_settings_shop_shipping_express_eta,
-		'shop.shippingNote': m.admin_settings_shop_shipping_note,
-		'shop.allowAllPaymentMethods': m.admin_settings_shop_allow_all_payment_methods
+		'legal.extraNotices': m.admin_settings_legal_extra_notices
 	};
 
 	// Per-field guidance shown under the input — for settings where the right
@@ -60,7 +46,6 @@
 		'invalid-number': m.admin_settings_err_number,
 		'invalid-cui': m.admin_settings_err_cui,
 		'invalid-iban': m.admin_settings_err_iban,
-		'invalid-vat-rate': m.admin_settings_err_vat_rate,
 		'invalid-county': m.admin_settings_err_county,
 		'too-long': m.admin_settings_err_too_long
 	};
@@ -128,20 +113,12 @@
 									class="w-full rounded border border-(--color-brand-soft) px-3 py-2 text-sm"
 									>{value}</textarea
 								>
-								{#if field.key === 'invoice.vatStandardRates' && data.vatScheduleAutoMigrated}
-									<span
-										data-testid="settings-warning-{field.key}"
-										class="mt-1 block text-sm text-amber-800"
-									>
-										{m.admin_settings_vat_schedule_migrated()}
-									</span>
-								{/if}
 							{:else}
 								<input
 									type="text"
 									name={field.key}
 									{value}
-									inputmode={field.kind === 'int' || field.kind === 'bani' ? 'decimal' : undefined}
+									inputmode={NUMERIC_KINDS.has(field.kind) ? 'decimal' : undefined}
 									data-testid="settings-field-{field.key}"
 									class="w-full rounded border border-(--color-brand-soft) px-3 py-2 text-sm"
 								/>

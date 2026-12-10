@@ -10,6 +10,7 @@ import { pillars, type Pillar } from '../../db/schema/core.ts';
 import { ensureUniqueSlug, slugTaken } from '../../db/unique-slug.ts';
 import type { Result } from '../../util/result.ts';
 import { slugify } from '../../util/slug.ts';
+import { normalizeTags } from '../../util/tags.ts';
 import { media, type MediaRow } from '../media/schema.ts';
 import { articlePillars, articles, type ArticleRow, type ArticleStatus } from './schema.ts';
 
@@ -70,6 +71,8 @@ export interface ArticlePatch {
 	coverMediaId?: string | null;
 	seoTitle?: string | null;
 	seoDescription?: string | null;
+	/** Topic tags for affiliate-ad matching; normalized on write. */
+	tags?: string[];
 	pillarSlugs?: string[];
 }
 
@@ -101,6 +104,7 @@ export async function updateArticle(
 	if (patch.coverMediaId !== undefined) set.coverMediaId = patch.coverMediaId;
 	if (patch.seoTitle !== undefined) set.seoTitle = patch.seoTitle || null;
 	if (patch.seoDescription !== undefined) set.seoDescription = patch.seoDescription || null;
+	if (patch.tags !== undefined) set.tags = normalizeTags(patch.tags);
 
 	let pillarRows: Pillar[] | null = null;
 	if (patch.pillarSlugs !== undefined) {

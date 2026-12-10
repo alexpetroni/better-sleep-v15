@@ -18,7 +18,7 @@
 //               DEPLOY_TARGET=vercel is set, node otherwise)
 //   --allow-mock-providers
 //               acknowledge launching a live env (EMAIL_DRYRUN=false) on the
-//               mock chat and/or courier provider (FIX-14), or rehearsing a
+//               mock chat provider (FIX-14), or rehearsing a
 //               production env on dry-run email (EMAIL_DRYRUN=true — refused
 //               otherwise outside --dev, FIX-18)
 //
@@ -34,10 +34,8 @@ import { seededDemoLaunchProblems } from '../src/lib/db/seed.ts';
 import { settingsLaunchProblems } from '../src/lib/modules/settings/server.ts';
 import {
 	imageProbeBlocker,
-	fiscalProbeBlocker,
 	launchCheckProblems,
 	launchCheckWarnings,
-	probeFiscalPrivacy,
 	probeImages
 } from '../src/lib/server/launch-check.ts';
 import type { DeployTarget } from '../src/lib/server/env-matrix.ts';
@@ -48,7 +46,7 @@ const USAGE =
 const args = new Set(process.argv.slice(2));
 const dev = args.delete('--dev');
 const noProbe = args.delete('--no-probe');
-// A live env on the mock chat/courier provider, or a production env still on
+// A live env on the mock chat provider, or a production env still on
 // dry-run email, is refused unless acknowledged.
 const allowMockProviders = args.delete('--allow-mock-providers');
 let target: DeployTarget | undefined;
@@ -84,16 +82,6 @@ if (probeBlocker) {
 	notes.push(`image probe skipped: ${probeBlocker}`);
 } else {
 	problems.push(...(await probeImages(env)));
-}
-
-// FIX-12: the public media origin must not serve invoices/. Skipped under
-// --dev on purpose — the local MinIO media bucket is public by design and
-// documents go to the fiscal bucket anyway.
-const fiscalBlocker = noProbe ? '--no-probe' : dev ? '--dev' : fiscalProbeBlocker(env);
-if (fiscalBlocker) {
-	notes.push(`fiscal privacy probe skipped: ${fiscalBlocker}`);
-} else {
-	problems.push(...(await probeFiscalPrivacy(env)));
 }
 
 // Database preflight: launch-required settings must be explicitly saved and

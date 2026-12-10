@@ -3,11 +3,9 @@ import { sleepSite } from '../config/sites/sleep.ts';
 import { bootEnvProblems, REQUIRED_BOOT_ENV } from './boot.ts';
 import { devDefaultProblem, ENV_MATRIX, requiredEnvFor, type DeployTarget } from './env-matrix.ts';
 import {
-	fiscalProbeBlocker,
 	imageProbeBlocker,
 	launchCheckProblems,
 	launchCheckWarnings,
-	probeFiscalPrivacy,
 	probeImages
 } from './launch-check.ts';
 
@@ -26,18 +24,11 @@ function prodEnv(): Record<string, string | undefined> {
 		S3_ACCESS_KEY: 'r2-access-key-id',
 		S3_SECRET_KEY: 'r2-secret-access-key',
 		S3_BUCKET: 'bettersleep-media',
-		// FIX-12: fiscal documents live in their own PRIVATE bucket; under the
-		// cloudflare provider the media bucket is publicly bound, so this is
-		// required there (DEPLOYMENT.md §5).
-		S3_INVOICE_BUCKET: 'bettersleep-fiscal',
 		// The Vercel-target default: Cloudflare transforms in front of the public
 		// R2 origin, no transformer box of our own (DEPLOYMENT.md §6).
 		IMAGE_PROVIDER: 'cloudflare',
 		MEDIA_PUBLIC_BASE_URL: 'https://media.bettersleep.ro',
 		CF_IMAGE_BASE_URL: 'https://bettersleep.ro',
-		// FIX-16: an EMPTY key is the in-memory mock gateway — never prod-worthy.
-		STRIPE_SECRET_KEY: 'sk_live_123',
-		STRIPE_WEBHOOK_SECRET: 'whsec_real_value',
 		EMAIL_DRYRUN: 'true'
 	};
 }
@@ -66,11 +57,8 @@ function liveEnv(): Record<string, string | undefined> {
 		...prodEnv(),
 		EMAIL_DRYRUN: 'false',
 		RESEND_API_KEY: 're_live_key',
-		STRIPE_SECRET_KEY: 'sk_live_real_key',
-		STRIPE_WEBHOOK_SECRET: 'whsec_live_real',
 		CHAT_PROVIDER: 'anthropic',
 		ANTHROPIC_API_KEY: 'sk-ant-live',
-		COURIER_PROVIDER: 'sameday',
 		// BS-8 (review H-4): a live NODE deploy sits behind a TLS proxy and
 		// must name the trusted client-address header.
 		ADDRESS_HEADER: 'x-forwarded-for',
@@ -102,7 +90,6 @@ function devEnv(): Record<string, string | undefined> {
 		S3_BUCKET: 'better-base-media',
 		// No IMAGE_PROVIDER: a stock checkout defaults to `direct`, and the
 		// origin is derived from S3_ENDPOINT + S3_BUCKET.
-		STRIPE_WEBHOOK_SECRET: 'whsec_dev_only_secret_change_me',
 		EMAIL_DRYRUN: 'true',
 		CHAT_PROVIDER: 'mock'
 	};
@@ -146,11 +133,6 @@ const CASES: Array<{
 		name: 'the MinIO dev secret key',
 		mutate: (env) => (env.S3_SECRET_KEY = 'better-media-secret'),
 		message: /S3_SECRET_KEY is the committed dev default/
-	},
-	{
-		name: 'the dev Stripe webhook secret',
-		mutate: (env) => (env.STRIPE_WEBHOOK_SECRET = 'whsec_dev_only_secret_change_me'),
-		message: /STRIPE_WEBHOOK_SECRET is the committed dev default/
 	},
 	{
 		name: 'an http PUBLIC_SITE_URL',
@@ -216,16 +198,6 @@ const CASES: Array<{
 		mutate: (env) => (env.MEDIA_PUBLIC_BASE_URL = 'media.bettersleep.ro'),
 		message: /MEDIA_PUBLIC_BASE_URL is not a valid URL/
 	},
-	{
-		name: 'a test Stripe key in a live (EMAIL_DRYRUN=false) env',
-		mutate: (env) => {
-			env.STRIPE_SECRET_KEY = 'sk_test_123';
-			env.STRIPE_WEBHOOK_SECRET = 'whsec_live_real';
-			env.EMAIL_DRYRUN = 'false';
-			env.RESEND_API_KEY = 're_live';
-		},
-		message: /STRIPE_SECRET_KEY is a TEST key/
-	},
 	// BS-8 (review H-4): pre-phase, nothing anywhere required the trusted
 	// client-address header — behind a proxy the per-IP throttles silently
 	// keyed everyone to the proxy's socket IP.
@@ -270,24 +242,6 @@ const CASES: Array<{
 		message: /CHAT_PROVIDER is "mock" in a live env \(EMAIL_DRYRUN=false\)/
 	},
 	{
-		name: 'a live env (EMAIL_DRYRUN=false) still on the mock courier',
-		mutate: (env) => {
-			makeLive(env);
-			env.COURIER_PROVIDER = 'mock';
-		},
-		message: /COURIER_PROVIDER is "mock" in a live env \(EMAIL_DRYRUN=false\)/
-	},
-	{
-		name: 'a cloudflare deploy without a private fiscal bucket',
-		mutate: (env) => delete env.S3_INVOICE_BUCKET,
-		message: /S3_INVOICE_BUCKET is required when IMAGE_PROVIDER=cloudflare/
-	},
-	{
-		name: 'a fiscal bucket that is the media bucket',
-		mutate: (env) => (env.S3_INVOICE_BUCKET = env.S3_BUCKET),
-		message: /S3_INVOICE_BUCKET must not be the media bucket/
-	},
-	{
 		name: 'a vercel target without CRON_SECRET',
 		target: 'vercel',
 		mutate: (env) => delete env.CRON_SECRET,
@@ -298,19 +252,6 @@ const CASES: Array<{
 		target: 'vercel',
 		mutate: (env) => delete env.DIRECT_DATABASE_URL,
 		message: /DIRECT_DATABASE_URL is not set \(required on the vercel target/
-	},
-	// FIX-16 (audit "launch:check blesses a deploy whose shop is a mock"): an
-	// empty key selects the in-memory mock gateway, which "takes" orders per
-	// function instance and never sees a webhook.
-	{
-		name: 'an empty STRIPE_SECRET_KEY (the mock gateway)',
-		mutate: (env) => (env.STRIPE_SECRET_KEY = ''),
-		message: /STRIPE_SECRET_KEY is empty — the shop would run on the in-memory MOCK gateway/
-	},
-	{
-		name: 'an unset STRIPE_SECRET_KEY (the mock gateway)',
-		mutate: (env) => delete env.STRIPE_SECRET_KEY,
-		message: /STRIPE_SECRET_KEY is empty — the shop would run on the in-memory MOCK gateway/
 	},
 	// The neon driver holds one WebSocket per process — on a long-lived node
 	// server that is the whole site behind a single connection.
@@ -326,14 +267,8 @@ const CASES: Array<{
 function makeLive(env: Record<string, string | undefined>): void {
 	env.EMAIL_DRYRUN = 'false';
 	env.RESEND_API_KEY = 're_live';
-	env.STRIPE_SECRET_KEY = 'sk_live_123';
-	env.STRIPE_WEBHOOK_SECRET = 'whsec_live_real';
 	env.CHAT_PROVIDER = 'anthropic';
 	env.ANTHROPIC_API_KEY = 'sk-ant-live';
-	env.COURIER_PROVIDER = 'sameday';
-	env.SAMEDAY_USERNAME = 'user';
-	env.SAMEDAY_PASSWORD = 'pass';
-	env.SAMEDAY_PICKUP_POINT = '1';
 	// BS-8 (review H-4): a live NODE deploy must name the trusted client-address
 	// header — a fully live fixture carries it (a Cloudflare-set one needs no depth).
 	env.ADDRESS_HEADER = 'cf-connecting-ip';
@@ -349,13 +284,14 @@ describe('launch:check mock-provider rule (FIX-14)', () => {
 		expect(launchCheckProblems(env, { target: 'node' })).toEqual([]);
 	});
 
-	it('reports both mock providers in one pass', () => {
+	it('reports the mock chat provider (no courier rule any more — there is no shop)', () => {
 		const env = prodEnv();
 		makeLive(env);
 		env.CHAT_PROVIDER = 'mock';
 		env.COURIER_PROVIDER = 'mock';
 		const problems = mockProviderProblems(launchCheckProblems(env, { target: 'node' }));
-		expect(problems).toHaveLength(2);
+		expect(problems).toHaveLength(1);
+		expect(problems[0]).toMatch(/CHAT_PROVIDER/);
 		expect(problems.join('\n')).toMatch(/--allow-mock-providers/);
 	});
 
@@ -363,14 +299,12 @@ describe('launch:check mock-provider rule (FIX-14)', () => {
 		const env = prodEnv();
 		makeLive(env);
 		env.CHAT_PROVIDER = 'mock';
-		env.COURIER_PROVIDER = 'mock';
 		expect(launchCheckProblems(env, { target: 'node', allowMockProviders: true })).toEqual([]);
 	});
 
 	it('does not fire while EMAIL_DRYRUN=true (staging on mocks is the normal state)', () => {
 		const env = prodEnv();
 		env.CHAT_PROVIDER = 'mock';
-		env.COURIER_PROVIDER = 'mock';
 		expect(mockProviderProblems(launchCheckProblems(env, { target: 'node' }))).toEqual([]);
 	});
 });
@@ -452,12 +386,6 @@ describe('launch:check warnings (FIX-16)', () => {
 });
 
 describe('launch:check rules', () => {
-	it('--dev accepts an empty STRIPE_SECRET_KEY (the mock gateway is the dev default)', () => {
-		const env = devEnv();
-		env.STRIPE_SECRET_KEY = '';
-		expect(launchCheckProblems(env, { target: 'node', dev: true })).toEqual([]);
-	});
-
 	// The fixtures rehearse on dry-run email (EMAIL_DRYRUN=true), which FIX-18
 	// makes a problem unless acknowledged — so these pass the acknowledgement
 	// and keep asserting that nothing ELSE is wrong with a complete env.
@@ -475,15 +403,9 @@ describe('launch:check rules', () => {
 		expect(launchCheckProblems(imgproxyProdEnv(), { target: 'node', ...acknowledged })).toEqual([]);
 	});
 
-	it('an imgproxy deploy may derive the fiscal bucket (no public media origin)', () => {
-		const env = imgproxyProdEnv();
-		delete env.S3_INVOICE_BUCKET;
-		expect(launchCheckProblems(env, { target: 'node', ...acknowledged })).toEqual([]);
-	});
-
 	// BS-7: the live-provider rule family must accept a fully live env — the
 	// rules exist to catch mocks, not to make live unlaunchable.
-	it('passes a fully live env (sk_live_ + anthropic + sameday)', () => {
+	it('passes a fully live env (Resend + anthropic)', () => {
 		expect(launchCheckProblems(liveEnv(), { target: 'node' })).toEqual([]);
 	});
 
@@ -664,36 +586,5 @@ describe('image probe (integration)', () => {
 
 	it('declines to probe when the storage credentials are incomplete', () => {
 		expect(imageProbeBlocker({ ...process.env, S3_BUCKET: '' })).toMatch(/S3_\* incomplete/);
-	});
-});
-
-// FIX-12 (audit P0 #4): whatever bucket is bound to the public media origin,
-// nothing under `invoices/` may be readable there. Locally the media bucket
-// IS public (the `direct` provider needs it), so the probe must report it —
-// proof that the probe detects a leak, not a green built on a private MinIO.
-describe('fiscal privacy probe (integration)', () => {
-	function probeEnv(overrides: Record<string, string | undefined> = {}) {
-		const origin = `${process.env.S3_ENDPOINT?.replace(/\/$/, '')}/${process.env.S3_BUCKET}`;
-		return { ...process.env, MEDIA_PUBLIC_BASE_URL: origin, ...overrides };
-	}
-
-	it('reports a public media origin that serves invoices/, and cleans up', async () => {
-		const problems = await probeFiscalPrivacy(probeEnv());
-		expect(problems.join('\n')).toMatch(/invoices\/.* is PUBLICLY readable/);
-		expect(problems.join('\n')).not.toMatch(/cleanup failed/);
-	}, 20_000);
-
-	it('reports an unreachable origin instead of throwing', async () => {
-		const problems = await probeFiscalPrivacy(
-			probeEnv({ MEDIA_PUBLIC_BASE_URL: 'http://localhost:1' })
-		);
-		expect(problems.join('\n')).toMatch(/is not reachable from here/);
-	}, 20_000);
-
-	it('declines to probe without a public media origin or storage credentials', () => {
-		expect(fiscalProbeBlocker({ ...process.env, MEDIA_PUBLIC_BASE_URL: '' })).toMatch(
-			/MEDIA_PUBLIC_BASE_URL is not set/
-		);
-		expect(fiscalProbeBlocker(probeEnv({ S3_BUCKET: '' }))).toMatch(/S3_\* incomplete/);
 	});
 });

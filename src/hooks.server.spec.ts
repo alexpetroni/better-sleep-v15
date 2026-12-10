@@ -292,7 +292,7 @@ describe('handleSecurityHeaders (audit 2026-09-03: no security headers / CSP any
 		expect(headers.get('cache-control')).toBeNull();
 
 		const csp = headers.get('content-security-policy') ?? '';
-		expect(csp).toContain("form-action 'self' https://checkout.stripe.com");
+		expect(csp).toContain("form-action 'self';");
 		expect(csp).toContain("frame-ancestors 'none'");
 		expect(csp).toMatch(/img-src [^;]*'self'/);
 		expect(csp).toMatch(/img-src [^;]*data:/);

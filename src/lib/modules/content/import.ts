@@ -5,7 +5,8 @@ import { articlePillars, articles } from '../blog/schema.ts';
 import { media } from '../media/schema.ts';
 import { finalizeMediaObject } from '../../server/media-objects.ts';
 import { quizzes } from '../quiz/schema.ts';
-import { productPillars, products } from '../shop/schema.ts';
+import { productPillars, products } from '../affiliate/schema.ts';
+import { normalizeTags } from '../../util/tags.ts';
 import { remapMediaRefs, type ContentBundle, type MediaDescriptor } from './bundle.ts';
 import type { ContentDeps, ContentResult } from './export.ts';
 import { isRecord } from '../../util/object.ts';
@@ -305,7 +306,9 @@ export async function importContent(
 				coverMediaId: cover.value,
 				publishedAt: a.publishedAt ? new Date(a.publishedAt) : null,
 				// A legacy bundle without a key must not erase one already stamped.
-				importKey: a.importKey ?? existing?.importKey ?? null
+				importKey: a.importKey ?? existing?.importKey ?? null,
+				// Same for tags: a pre-tags bundle keeps the operator's tags.
+				tags: normalizeTags(a.tags ?? existing?.tags ?? [])
 			};
 			let articleId: string;
 			let action: 'created' | 'updated';
@@ -383,14 +386,16 @@ export async function importContent(
 			descriptionMd: remapMediaRefs(p.descriptionMd, changed),
 			coverMediaId: cover.value,
 			gallery,
-			importKey: p.importKey ?? existing?.importKey ?? null
+			importKey: p.importKey ?? existing?.importKey ?? null,
+			// A shop-era bundle has no affiliate fields: keep what the row has.
+			affiliateUrl:
+				p.affiliateUrl === undefined ? (existing?.affiliateUrl ?? null) : p.affiliateUrl,
+			merchant: p.merchant ?? existing?.merchant ?? '',
+			tags: normalizeTags(p.tags ?? existing?.tags ?? [])
 		};
 		let productId: string;
 		let action: 'created' | 'updated';
 		if (existing) {
-			// Stripe catalog ids belong to the TARGET site's Stripe account — keep
-			// them; the next admin save re-syncs the (possibly new) price. Checkout
-			// is unaffected either way: sessions snapshot prices from our rows.
 			productId = existing.id;
 			action = 'updated';
 			// M-8: a byte-identical re-import skips the UPDATE entirely.

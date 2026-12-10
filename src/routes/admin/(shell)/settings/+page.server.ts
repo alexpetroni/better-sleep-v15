@@ -9,7 +9,8 @@ import {
 	validateSettingValue,
 	type SettingErrorCode,
 	type SettingJsonValue,
-	type SettingKey
+	type SettingKey,
+	type SettingKind
 } from '$lib/modules/settings';
 import { recordAdminAudit } from '$lib/modules/auth';
 import { loadSettings, loadSettingsForAdmin, saveSettings } from '$lib/modules/settings/server';
@@ -19,7 +20,7 @@ import type { Actions, PageServerLoad } from './$types';
 
 /** The form's input string for a stored value (checkboxes stay boolean). */
 function displayValue(key: SettingKey, value: string | number | boolean): string | boolean {
-	const kind = SETTINGS_REGISTRY[key].kind;
+	const kind = SETTINGS_REGISTRY[key].kind as SettingKind;
 	if (kind === 'boolean') return value as boolean;
 	if (kind === 'bani') {
 		// 4990 bani → "49,90" — unitless decimal (L-14).
@@ -29,10 +30,9 @@ function displayValue(key: SettingKey, value: string | number | boolean): string
 }
 
 export const load: PageServerLoad = async () => {
-	const { settings, audit, vatScheduleAutoMigrated } = await loadSettingsForAdmin({ db: getDb() });
+	const { settings, audit } = await loadSettingsForAdmin({ db: getDb() });
 	return {
 		audit,
-		vatScheduleAutoMigrated,
 		groups: SETTING_GROUPS.map((id) => ({
 			id,
 			fields: settingGroupKeys(id).map((key) => ({

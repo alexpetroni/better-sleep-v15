@@ -5,7 +5,7 @@ import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import { createDb, type Db } from '../../lib/db/client.ts';
 import { seedPillars } from '../../lib/db/seed.ts';
 import { createPage } from '../../lib/modules/pages/service.ts';
-import { createProduct, updateProduct } from '../../lib/modules/shop/service.ts';
+import { createProduct, updateProduct } from '../../lib/modules/affiliate/service.ts';
 import type { FormConfig } from 'formcomp';
 import { users } from '../../lib/modules/auth/schema.ts';
 import type { ScoringConfig } from '../../lib/modules/quiz/scoring.ts';
@@ -55,18 +55,16 @@ afterAll(async () => {
 });
 
 describe('sitemap.xml', () => {
-	it('lists active products and CMS pages, but not drafts', async () => {
+	it('lists CMS pages but no product URLs — affiliate products have no page of their own', async () => {
 		const created = await createProduct({ db }, { name: 'Mască de somn sitemap' });
 		if (!created.ok) throw new Error(created.error);
 		const activated = await updateProduct({ db }, created.value.id, {
-			priceCents: 4990,
+			affiliateUrl: 'https://merchant.example/masca',
+			tags: ['somn'],
 			status: 'active',
 			pillarSlugs: ['somn']
 		});
 		if (!activated.ok) throw new Error(activated.error);
-
-		const draft = await createProduct({ db }, { name: 'Produs draft sitemap' });
-		if (!draft.ok) throw new Error(draft.error);
 
 		const page = await createPage({ db }, { title: 'Pagina de test sitemap' });
 		if (!page.ok) throw new Error(page.error);
@@ -76,15 +74,14 @@ describe('sitemap.xml', () => {
 		expect(res.headers.get('content-type')).toContain('application/xml');
 		const body = await res.text();
 
-		expect(body).toContain(`/magazin</loc>`);
-		expect(body).toContain(`/magazin/${activated.value.slug}</loc>`);
 		expect(body).toContain(`/pagini/${page.value.slug}</loc>`);
-		// Product/page entries carry a lastmod.
+		// Page entries carry a lastmod.
 		expect(body).toMatch(
-			new RegExp(`/magazin/${activated.value.slug}</loc><lastmod>\\d{4}-\\d{2}-\\d{2}T`)
+			new RegExp(`/pagini/${page.value.slug}</loc><lastmod>\\d{4}-\\d{2}-\\d{2}T`)
 		);
-		// Draft products stay out.
-		expect(body).not.toContain(`/magazin/${draft.value.slug}</loc>`);
+		// The shop is gone: no /magazin listing, no product pages.
+		expect(body).not.toContain('/magazin');
+		expect(body).not.toContain(activated.value.slug);
 
 		// The nine static archetype pages (BS-4) are listed.
 		const { ARCHETYPE_PAGES } = await import('../../lib/modules/quiz/index.ts');

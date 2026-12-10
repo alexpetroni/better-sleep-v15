@@ -4,7 +4,7 @@
  * (public) layout); a visitor can change a previous decision at any time via
  * `ConsentManager.svelte` on the cookie-policy page.
  *
- * Strictly-necessary cookies (cart, chat session, admin session) do not need
+ * Strictly-necessary cookies (chat session, admin session) do not need
  * consent and are unaffected by this banner.
  */
 

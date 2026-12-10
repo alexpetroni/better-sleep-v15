@@ -7,8 +7,9 @@ import { createDb, type Db } from '../../db/client.ts';
 import { seedPillars } from '../../db/seed.ts';
 import { articlePillars, articles } from '../blog/schema.ts';
 import { listPublished } from '../blog/service.ts';
-import { NIGHT_MAP_SKUS } from '../shop/night-map.ts';
-import { productPillars, products } from '../shop/schema.ts';
+import { NIGHT_MAP_SKUS } from '../affiliate/night-map.ts';
+import { activeNightMapLinks, listAdsForTags } from '../affiliate/service.ts';
+import { productPillars, products } from '../affiliate/schema.ts';
 import { formatCents } from '../../util/money.ts';
 import { storageConfigFromEnv } from '../media/env.ts';
 import { createStorage } from '../media/storage.ts';
@@ -116,7 +117,7 @@ describe('the committed content/sleep article bundles', () => {
 		expect(tagged.n).toBe(33);
 	});
 
-	it('product rows carry the captured price, test stock and no Stripe wiring', async () => {
+	it('product rows link out to the captured product, with tags and no shop wiring', async () => {
 		const zenyth = JSON.parse(await readFile(ZENYTH_FILE, 'utf8')) as {
 			capturedAt: string;
 			products: Array<{ url: string; priceLei: number; blurb: string }>;
@@ -133,7 +134,12 @@ describe('the committed content/sleep article bundles', () => {
 			// Money: integer bani = captured integer lei × 100.
 			expect(row.priceCents, row.slug).toBe(captured!.priceLei * 100);
 			expect(row.currency, row.slug).toBe('ron');
-			expect(row.stock, row.slug).toBe(25);
+			// Affiliate: the outbound link is the captured product page.
+			expect(row.affiliateUrl, row.slug).toBe(captured!.url);
+			expect(row.merchant, row.slug).toBe('zenyth.ro');
+			expect(row.tags.length, row.slug).toBeGreaterThan(0);
+			// Legacy shop columns stay empty.
+			expect(row.stock, row.slug).toBeNull();
 			expect(row.stripeProductId, row.slug).toBeNull();
 			expect(row.stripePriceId, row.slug).toBeNull();
 			expect(row.coverMediaId, row.slug).toBeNull();
@@ -174,6 +180,58 @@ describe('the committed content/sleep article bundles', () => {
 			expect(row, slug).toBeDefined();
 			expect(row.status, slug).toBe('active');
 		}
+		// …and the landing query keeps all of them, each with its outbound link.
+		const links = Object.values(await activeNightMapLinks({ db }, ['somn'])).flat();
+		expect(links).toHaveLength(11);
+		for (const link of links) expect(link.url, link.slug).toMatch(/^https:\/\/zenyth\.ro\//);
+	});
+
+	it('places affiliate ads by tag overlap on the REAL corpus', async () => {
+		const tagsOf = async (slug: string) => {
+			const [row] = await db
+				.select({ tags: articles.tags })
+				.from(articles)
+				.where(eq(articles.slug, slug));
+			return row.tags;
+		};
+		const adsFor = async (slug: string) =>
+			listAdsForTags({ db }, { tags: await tagsOf(slug), sitePillarSlugs: ['somn'], limit: 4 });
+
+		// The melatonin article leads with the two melatonin products (3 shared tags).
+		const melatonin = await adsFor('suplimentele-de-melatonina');
+		expect(
+			melatonin
+				.slice(0, 2)
+				.map((a) => a.slug)
+				.toSorted()
+		).toEqual(['melatonin-3-mg', 'melatonin-forte-10-mg']);
+		expect(melatonin.every((a) => a.url.startsWith('https://zenyth.ro/'))).toBe(true);
+
+		// Every glycine ad shares at least one tag; the glycine product ranks first.
+		const glycine = await adsFor('glicina-inainte-de-somn');
+		expect(glycine[0]?.slug).toBe('glicina-1000-mg-60-capsule');
+
+		// Sensitive topics carry no supplement tag: no ads at all.
+		for (const slug of [
+			'somnul-in-sarcina',
+			'copiii-care-nu-dorm',
+			'adhd-si-somnul',
+			'canabis-cbd-si-somnul'
+		]) {
+			expect(await adsFor(slug), slug).toEqual([]);
+		}
+
+		// Another site's pillars see nothing — the platform visibility rule holds.
+		expect(
+			await listAdsForTags(
+				{ db },
+				{
+					tags: await tagsOf('suplimentele-de-melatonina'),
+					sitePillarSlugs: ['nutritie'],
+					limit: 4
+				}
+			)
+		).toEqual([]);
 	});
 
 	it('paginates the REAL 40-article corpus: total 40, 5 disjoint pages (L-16)', async () => {

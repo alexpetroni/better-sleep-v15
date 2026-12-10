@@ -4,10 +4,9 @@ import { normalizeEmail } from '../../util/email.ts';
 import type { Result } from '../../util/result.ts';
 import { subscribers, type SubscriberRow } from '../crm/schema.ts';
 import { emailLog } from '../email/schema.ts';
-import { invoices } from '../invoice/schema.ts';
 import { nurtureEnrollments } from '../nurture/schema.ts';
 import { quizResults } from '../quiz/schema.ts';
-import { orders } from '../shop/schema.ts';
+import { invoices, orders } from '../../db/schema/legacy-commerce.ts';
 
 /**
  * GDPR subject-access/portability export (art. 15/20, review M-10): everything

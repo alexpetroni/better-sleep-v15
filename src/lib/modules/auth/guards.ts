@@ -9,7 +9,6 @@ export type StaffRole = 'admin' | 'editor';
  */
 export const ADMIN_ONLY_SECTIONS = [
 	'products',
-	'orders',
 	'subscribers',
 	'nurture',
 	'pages',

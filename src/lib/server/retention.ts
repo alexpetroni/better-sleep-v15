@@ -10,7 +10,6 @@ import { loginAttempts } from '../modules/auth/schema.ts';
 import { CHAT_RETENTION_DAYS, pruneChatSessions } from '../modules/chat/service.ts';
 import { NURTURE_RETENTION_DAYS, pruneNurtureEnrollments } from '../modules/nurture/service.ts';
 import { pruneUnclaimedQuizResults, QUIZ_RESULTS_RETENTION_DAYS } from '../modules/quiz/service.ts';
-import { pruneMatchedPendingRefunds } from '../modules/shop/webhook-prune.ts';
 import { PROCESSED_EVENTS_RETENTION_DAYS, pruneProcessedEvents } from './event-ledger/core.ts';
 import { pruneStaleRateLimits } from './rate-limit/core.ts';
 import { rateLimits } from './rate-limit/schema.ts';
@@ -24,8 +23,6 @@ export interface RetentionSweepResult {
 	loginRateLimitRows: number;
 	/** Webhook idempotency-ledger rows past the redelivery window. */
 	processedEventRows: number;
-	/** Refund-before-order rows already matched to their order, past the same window. */
-	pendingRefundRows: number;
 	/** Closed nurture enrollments (sends cascade) past their window. */
 	nurtureEnrollmentRows: number;
 	/** Unclaimed quiz results (no subscriber ever attached) past their window. */
@@ -47,7 +44,6 @@ export type RetentionStep =
 	| 'publicEmailRateLimitRows'
 	| 'loginRateLimitRows'
 	| 'processedEventRows'
-	| 'pendingRefundRows'
 	| 'nurtureEnrollmentRows'
 	| 'quizResultRows';
 
@@ -56,7 +52,6 @@ export interface RetentionPruners {
 	pruneChatSessions: typeof pruneChatSessions;
 	pruneStaleRateLimits: typeof pruneStaleRateLimits;
 	pruneProcessedEvents: typeof pruneProcessedEvents;
-	pruneMatchedPendingRefunds: typeof pruneMatchedPendingRefunds;
 	pruneNurtureEnrollments: typeof pruneNurtureEnrollments;
 	pruneUnclaimedQuizResults: typeof pruneUnclaimedQuizResults;
 }
@@ -79,7 +74,6 @@ export async function runRetentionSweep(
 		pruneChatSessions,
 		pruneStaleRateLimits,
 		pruneProcessedEvents,
-		pruneMatchedPendingRefunds,
 		pruneNurtureEnrollments,
 		pruneUnclaimedQuizResults,
 		...overrides
@@ -129,12 +123,6 @@ export async function runRetentionSweep(
 		processedEventRows: await step('processedEventRows', () =>
 			p.pruneProcessedEvents(db, ledgerCutoff)
 		),
-		// Same window as the ledger: a matched pending refund is only evidence
-		// for the redelivery period; unmatched rows are never swept (they are
-		// the operator's signal that money went back without an order).
-		pendingRefundRows: await step('pendingRefundRows', () =>
-			p.pruneMatchedPendingRefunds(db, ledgerCutoff)
-		),
 		nurtureEnrollmentRows: await step('nurtureEnrollmentRows', () =>
 			p.pruneNurtureEnrollments(db, nurtureCutoff)
 		),
@@ -156,7 +144,6 @@ export function formatRetentionSweep(r: RetentionSweepResult): string {
 		`${r.chatRateLimitRows} chat / ${r.publicEmailRateLimitRows} public-email / ` +
 		`${r.loginRateLimitRows} login rate-limit row(s), ` +
 		`${r.processedEventRows} processed-event row(s) older than ${r.ledgerRetentionDays} days, ` +
-		`${r.pendingRefundRows} matched pending-refund row(s) past the same window, ` +
 		`${r.nurtureEnrollmentRows} closed nurture enrollment(s) older than ${r.nurtureRetentionDays} days, ` +
 		`${r.quizResultRows} unclaimed quiz result(s) older than ${r.quizResultsRetentionDays} days` +
 		(r.failures.length

@@ -18,10 +18,6 @@
 
 	let { data, children } = $props();
 
-	// Merged page data, so a page load that mutates the cart cookie (checkout
-	// success) can override the count the layout load read before the mutation.
-	const cartCount = $derived(page.data.cartCount ?? 0);
-
 	// Live consent decision: the server-read cookie until the banner (or the
 	// consent manager, which reloads) changes it. Feeds the consent-gated
 	// analytics loader, so accepting in the banner takes effect immediately.
@@ -92,23 +88,6 @@
 						</a>
 					</li>
 				{/each}
-				<li>
-					<a
-						href={resolve('/(public)/cos')}
-						data-testid="cart-link"
-						class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold text-(--color-ink)/75 transition-colors duration-300 hover:bg-(--color-brand-soft)/60 hover:text-(--color-ink) sm:text-sm"
-					>
-						{m.shop_cart_link()}
-						{#if cartCount > 0}
-							<span
-								data-testid="cart-count"
-								class="rounded-full bg-(--color-accent) px-1.5 text-xs font-bold text-white tabular-nums"
-							>
-								{cartCount}
-							</span>
-						{/if}
-					</a>
-				</li>
 			</ul>
 		</nav>
 	</div>

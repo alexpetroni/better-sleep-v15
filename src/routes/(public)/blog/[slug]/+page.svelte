@@ -3,6 +3,7 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import { Img } from '$lib/modules/media';
+	import { AffiliateAd } from '$lib/modules/affiliate';
 
 	let { data } = $props();
 </script>
@@ -46,6 +47,25 @@
 		data-testid="article-body"
 	>
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -- sanitized server-side by the markdown pipeline -->
-		{@html data.html}
+		{@html data.body.before}
+		{#if data.inlineAd}
+			<AffiliateAd ad={data.inlineAd} variant="inline" />
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- sanitized server-side by the markdown pipeline -->
+			{@html data.body.after}
+		{/if}
 	</div>
+
+	{#if data.endAds.length > 0}
+		<section class="mt-14" data-testid="affiliate-ads-end" aria-labelledby="affiliate-ads-heading">
+			<h2 id="affiliate-ads-heading" class="mb-2 text-2xl font-extrabold tracking-tight">
+				{m.affiliate_ads_heading()}
+			</h2>
+			<p class="mb-6 text-sm text-(--color-ink)/70">{m.affiliate_ads_disclosure()}</p>
+			<ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+				{#each data.endAds as ad (ad.slug)}
+					<li><AffiliateAd {ad} /></li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
 </article>

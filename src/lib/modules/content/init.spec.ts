@@ -11,7 +11,7 @@ import { articles } from '../blog/schema.ts';
 import { storageConfigFromEnv } from '../media/env.ts';
 import { media } from '../media/schema.ts';
 import { createStorage } from '../media/storage.ts';
-import { products } from '../shop/schema.ts';
+import { products } from '../affiliate/schema.ts';
 import { CONTENT_BUNDLE_VERSION, type ContentBundle } from './bundle.ts';
 import type { ContentDeps } from './export.ts';
 import { contentDirsFor, importContentDirs } from './init.ts';
@@ -42,7 +42,8 @@ function articleBundle(slug: string, title: string, pillarSlugs = ['somn']): Con
 			publishedAt: '2026-06-01T08:00:00.000Z',
 			seoTitle: null,
 			seoDescription: null,
-			importKey: null
+			importKey: null,
+			tags: []
 		}
 	};
 }
@@ -76,12 +77,13 @@ function productBundle(slug: string, mediaId: string, key: string): ContentBundl
 			descriptionMd: 'desc',
 			priceCents: 9900,
 			currency: 'RON',
-			vatRateBp: null,
 			status: 'active',
 			coverMediaId: mediaId,
 			gallery: [],
-			stock: 5,
-			importKey: null
+			importKey: null,
+			affiliateUrl: 'https://merchant.example/perna',
+			merchant: 'merchant.example',
+			tags: ['dormitor']
 		}
 	};
 }

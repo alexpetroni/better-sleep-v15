@@ -19,7 +19,7 @@ scheduler.
   long-lived process) and would make the two deployment targets behave
   differently — the constitution requires identical behavior on adapter-node
   and Vercel. The cron seam already exists, is authenticated, and is proven by
-  `chat-prune` and `shipment-sync`.
+  `chat-prune`.
 - _An external scheduler / email-automation SaaS_ would add a provider account,
   credentials and a webhook surface for a launch that does not need one — and
   it could not check consents transactionally: the GDPR-critical property

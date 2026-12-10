@@ -28,8 +28,8 @@ test('admin logs in to the dashboard, sees the full sidebar, and can log out', a
 	await expect(page.getByTestId('admin-dashboard')).toBeVisible();
 	await expect(page.getByTestId('admin-sidebar')).toBeVisible();
 	await expect(page.getByTestId('admin-user')).toContainText(E2E_ADMIN.email);
-	// Admin sees the admin-only sections in the nav.
-	for (const section of ['products', 'orders', 'subscribers', 'settings']) {
+	// Admin sees the admin-only sections in the nav (no orders: no shop).
+	for (const section of ['products', 'subscribers', 'settings']) {
 		await expect(page.getByTestId(`admin-nav-${section}`)).toBeVisible();
 	}
 
@@ -52,7 +52,7 @@ test('editor sees content sections only and gets 403 on admin-only routes', asyn
 	}
 
 	// …and blocked server-side, not just visually.
-	for (const section of ['products', 'orders', 'subscribers', 'settings']) {
+	for (const section of ['products', 'subscribers', 'settings']) {
 		const response = await page.goto(`/admin/${section}`);
 		expect(response?.status(), `/admin/${section}`).toBe(403);
 	}

@@ -4,9 +4,8 @@ import { normalizeEmail } from '../../util/email.ts';
 import type { Result } from '../../util/result.ts';
 import { subscribers } from '../crm/schema.ts';
 import { emailLog } from '../email/schema.ts';
-import { invoices } from '../invoice/schema.ts';
 import { quizResults } from '../quiz/schema.ts';
-import { orders } from '../shop/schema.ts';
+import { invoices, orders } from '../../db/schema/legacy-commerce.ts';
 
 /**
  * GDPR right-to-erasure for a subscriber/customer email. Node-safe (used by
@@ -15,14 +14,14 @@ import { orders } from '../shop/schema.ts';
  * - the subscriber row is DELETED (consents, tokens, confirmation gone);
  * - their quiz results are unlinked first (kept as anonymous statistics —
  *   answers contain no contact data);
- * - orders are kept for legal/accounting retention but the email, the
+ * - legacy shop orders (the shop is retired; old rows may remain) are kept for legal/accounting retention but the email, the
  *   shipping address (name, street) and the billing-company capture are
  *   anonymized;
  * - the email log keeps its idempotency keys but recipient + payload are
  *   anonymized;
  * - ISSUED INVOICES ARE LEFT INTACT, deliberately: they are accounting
  *   records under a legal retention obligation (Legea contabilității 82/1991
- *   art. 25 — see modules/invoice/README.md), which GDPR art. 17(3)(b)
+ *   art. 25; the shop that issued them is retired — `db/schema/legacy-commerce.ts`), which GDPR art. 17(3)(b)
  *   exempts from erasure. The DB forbids mutating them anyway (append-only
  *   triggers). Their count is reported so the operator can answer the data
  *   subject precisely about what was retained and why.

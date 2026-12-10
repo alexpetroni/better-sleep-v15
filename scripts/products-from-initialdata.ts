@@ -1,5 +1,5 @@
-// Regenerates the 33 product content bundles in `content/sleep/` from the
-// vendored Zenyth capture in `.initialData/`. Deterministic and rerunnable —
+// Regenerates the 33 affiliate product content bundles in `content/sleep/`
+// from the vendored Zenyth capture in `.initialData/`. Deterministic and rerunnable —
 // run it after editing `scripts/product-descriptions.ro.json`:
 //
 //   pnpm products:from-initialdata
@@ -11,8 +11,13 @@
 //   it auto-translated English) and must NEVER reach a bundle.
 // - `scripts/product-descriptions.ro.json` — the committed Romanian editorial
 //   pass: a fresh 2–4 sentence `description` per slug, written from
-//   name+blurb. The script appends a "Sursă preț" line citing the captured
-//   URL and date.
+//   name+blurb, and the `tags` that place the product as an ad into articles
+//   sharing a tag. The script appends a "Sursă preț" line citing the
+//   captured date (the reference price is not shown on the ad).
+//
+// betterSleep sells nothing: each product links OUT to the captured product
+// URL (`affiliateUrl`, merchant `zenyth.ro`). Add the affiliate tracking
+// parameters in /admin/products (or here, then re-run with --overwrite).
 //
 // Bundles are numbered 1010… so they sort AFTER the article bundles
 // (0010…0400) and `content:init` imports articles-then-products. The script
@@ -29,6 +34,7 @@ import {
 	staleGeneratedFiles,
 	updateGeneratedManifest
 } from '../src/lib/modules/content/generated-manifest.ts';
+import { normalizeTags } from '../src/lib/util/tags.ts';
 import { writeFileAtomic } from './atomic-write.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -37,8 +43,8 @@ const DESCRIPTIONS_FILE = path.resolve(import.meta.dirname, 'product-description
 const OUT_DIR = path.join(ROOT, 'content/sleep');
 
 const EXPECTED_PRODUCTS = 33;
-/** Arbitrary test stock until a real supplier relationship fixes numbers. */
-const SEED_STOCK = 25;
+/** The merchant every captured product links out to. */
+const MERCHANT = 'zenyth.ro';
 /** First bundle number — after the 0010…0400 article bundles. */
 const NUMBER_BASE = 1010;
 
@@ -70,7 +76,7 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(capture.capturedAt)) {
 
 const descriptions = JSON.parse(await readFile(DESCRIPTIONS_FILE, 'utf8')) as Record<
 	string,
-	{ description: string }
+	{ description: string; tags: string[] }
 >;
 const unusedDescriptions = new Set(Object.keys(descriptions));
 
@@ -100,6 +106,12 @@ capture.products.forEach((product, index) => {
 	}
 	unusedDescriptions.delete(slug);
 	const description = entry.description.trim();
+	// Tags decide where the product is shown: none = never placed.
+	const tags = normalizeTags(entry.tags ?? []);
+	if (tags.length === 0) fail(`"${slug}": no tags in product-descriptions.ro.json`);
+	if (tags.join() !== (entry.tags ?? []).join()) {
+		fail(`"${slug}": tags must already be normalized (got ${JSON.stringify(entry.tags)})`);
+	}
 	// Code points, not UTF-16 units — diacritics count as one character.
 	const length = [...description].length;
 	if (length < 80 || length > 700) {
@@ -113,9 +125,9 @@ capture.products.forEach((product, index) => {
 	const english = findEnglishSentence(description);
 	if (english) fail(`"${slug}": description contains an English sentence: "${english}"`);
 
-	// UNLINKED source line (L-9): a rendered `<a>` was 33 dofollow backlinks
-	// pointing shoppers at the supplier's own store. The per-product URL stays
-	// vendored in .initialData/zenyth-products.json (and in the importKey).
+	// UNLINKED source line (L-9): the description never carries a link. The
+	// one outbound link is `affiliateUrl`, rendered only as a labelled ad with
+	// rel="sponsored" (no dofollow backlink).
 	const descriptionMd = `${description}\n\nSursă preț: zenyth.ro, ${capture.capturedAt}\n`;
 
 	bundles.push({
@@ -132,14 +144,15 @@ capture.products.forEach((product, index) => {
 				importKey: `zenyth-${slug}`,
 				name: product.name,
 				descriptionMd,
-				// Integer bani; lowercase 'ron' is the schema default and what
-				// Stripe expects as a currency code.
+				// Reference price in integer bani (display-only, not shown today).
 				priceCents: product.priceLei * 100,
 				currency: 'ron',
 				status: 'active',
 				coverMediaId: null,
 				gallery: [],
-				stock: SEED_STOCK
+				affiliateUrl: product.url,
+				merchant: MERCHANT,
+				tags
 			}
 		}
 	});

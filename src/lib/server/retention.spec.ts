@@ -10,7 +10,6 @@ import { subscribers } from '../modules/crm/schema.ts';
 import { nurtureEnrollments, nurtureSends, nurtureSequences } from '../modules/nurture/schema.ts';
 import { quizResults, quizzes } from '../modules/quiz/schema.ts';
 import { pruneNurtureEnrollments } from '../modules/nurture/service.ts';
-import { pendingRefunds } from '../modules/shop/schema.ts';
 import { processedEvents } from './event-ledger/schema.ts';
 import { rateLimits } from './rate-limit/schema.ts';
 import { formatRetentionSweep, runRetentionSweep } from './retention.ts';
@@ -83,36 +82,6 @@ describe('runRetentionSweep', () => {
 				eventType: 't',
 				outcome: 'ok',
 				receivedAt: daysAgo(1)
-			}
-		]);
-
-		// Refund-before-order rows (FIX-10): a MATCHED row past the ledger window
-		// is swept; a fresh matched one and an UNMATCHED old one (a refund whose
-		// order never came — the operator's signal) both survive.
-		await db.insert(pendingRefunds).values([
-			{
-				paymentIntent: 'pi-matched-expired',
-				chargeId: 'ch-1',
-				amountCents: 4990,
-				amountRefundedCents: 4990,
-				receivedAt: daysAgo(120),
-				matchedAt: daysAgo(91)
-			},
-			{
-				paymentIntent: 'pi-matched-fresh',
-				chargeId: 'ch-2',
-				amountCents: 4990,
-				amountRefundedCents: 4990,
-				receivedAt: daysAgo(3),
-				matchedAt: daysAgo(1)
-			},
-			{
-				paymentIntent: 'pi-unmatched-old',
-				chargeId: 'ch-3',
-				amountCents: 4990,
-				amountRefundedCents: 4990,
-				receivedAt: daysAgo(200),
-				matchedAt: null
 			}
 		]);
 
@@ -197,7 +166,6 @@ describe('runRetentionSweep', () => {
 			publicEmailRateLimitRows: 1,
 			loginRateLimitRows: 1,
 			processedEventRows: 1,
-			pendingRefundRows: 1,
 			nurtureEnrollmentRows: 1,
 			quizResultRows: 1,
 			retentionDays: 30,
@@ -208,10 +176,6 @@ describe('runRetentionSweep', () => {
 		// The fresh row of every table survives — a sweep that took live
 		// counters would reset limits for anyone currently being throttled.
 		expect((await db.select().from(chatSessions)).map((r) => r.id)).toEqual(['sweep-fresh']);
-		expect((await db.select().from(pendingRefunds)).map((r) => r.paymentIntent).sort()).toEqual([
-			'pi-matched-fresh',
-			'pi-unmatched-old'
-		]);
 		expect((await db.select().from(chatRateLimits)).map((r) => r.key)).toEqual(['ip:sweep-fresh']);
 		expect((await db.select().from(rateLimits)).map((r) => r.key)).toEqual([
 			'newsletter:ip:sweep-fresh'
@@ -254,7 +218,6 @@ describe('runRetentionSweep', () => {
 			publicEmailRateLimitRows: 4,
 			loginRateLimitRows: 5,
 			processedEventRows: 6,
-			pendingRefundRows: 8,
 			nurtureEnrollmentRows: 7,
 			quizResultRows: 8,
 			retentionDays: 30,
@@ -266,7 +229,7 @@ describe('runRetentionSweep', () => {
 		expect(line).toContain('2 session(s) older than 30 days');
 		expect(line).toContain('3 chat / 4 public-email / 5 login');
 		expect(line).toContain('6 processed-event row(s) older than 90 days');
-		expect(line).toContain('8 matched pending-refund row(s) past the same window');
+		expect(line).not.toContain('pending-refund');
 		expect(line).toContain('7 closed nurture enrollment(s) older than 180 days');
 		expect(line).toContain('8 unclaimed quiz result(s) older than 180 days');
 	});

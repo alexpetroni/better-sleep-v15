@@ -1,5 +1,3 @@
-import { formatCents } from '../../util/money.ts';
-
 /**
  * Email templates as typed functions: each key has its own data shape and
  * returns subject + html + text (ro copy). Pure — unit-testable offline.
@@ -39,39 +37,6 @@ export interface TemplateData {
 		siteName: string;
 		confirmUrl: string;
 	};
-	'order-confirmation': {
-		siteName: string;
-		orderId: string;
-		/** Snapshots as sold; prices are unit prices in integer cents. */
-		items: Array<{ name: string; qty: number; priceCents: number }>;
-		/** Paid shipping gets its own row (L-6) — the lines must sum to the total. */
-		shippingCents?: number;
-		/** Delivery option chosen at checkout, e.g. `Livrare standard`. */
-		shippingName?: string;
-		totalCents: number;
-		currency: string;
-		/** Set when the fiscal invoice was issued — its PDF rides along. */
-		invoiceNumber?: string;
-		/** Durable no-account link back to the order (and its invoice). */
-		orderUrl?: string;
-	};
-	/** Admin-triggered (re)delivery of an issued invoice, PDF attached. */
-	'invoice-email': {
-		siteName: string;
-		invoiceNumber: string;
-		orderUrl?: string;
-	};
-	/** Sent once per shipment when the AWB is generated (key derives from it). */
-	'shipping-notification': {
-		siteName: string;
-		orderId: string;
-		awb: string;
-		trackingUrl: string;
-		/** Delivery option chosen at checkout, e.g. `Curier standard`. */
-		shippingName?: string;
-		/** Durable no-account link back to the order. */
-		orderUrl?: string;
-	};
 	/**
 	 * Nurture sequence step (modules/nurture): subject and copy come from the
 	 * sequence DATA, so sites differ without new templates. Marketing mail —
@@ -91,9 +56,6 @@ export type TemplateKey = keyof TemplateData;
 export const EMAIL_TEMPLATE_KEYS = [
 	'quiz-result',
 	'newsletter-confirm',
-	'order-confirmation',
-	'invoice-email',
-	'shipping-notification',
 	'nurture'
 ] as const satisfies readonly TemplateKey[];
 
@@ -166,142 +128,6 @@ function renderNewsletterConfirm(data: TemplateData['newsletter-confirm']): Rend
 	return { subject, html, text };
 }
 
-function invoiceHtmlBlock(
-	data: Pick<TemplateData['order-confirmation'], 'invoiceNumber' | 'orderUrl'>
-): string {
-	const parts: string[] = [];
-	if (data.invoiceNumber) {
-		parts.push(
-			`<p style="margin:24px 0 0;">Factura <strong>${escapeHtml(data.invoiceNumber)}</strong> este atașată acestui email.</p>`
-		);
-	}
-	if (data.orderUrl) {
-		parts.push(
-			`<p style="margin:${data.invoiceNumber ? '8px' : '24px'} 0 0;">Poți reveni oricând la comanda ta${data.invoiceNumber ? ' și la factură' : ''}: <a href="${escapeHtml(data.orderUrl)}" style="color:#4c4b9e;">vezi comanda</a>.</p>`
-		);
-	}
-	return parts.join('\n');
-}
-
-function invoiceTextBlock(
-	data: Pick<TemplateData['order-confirmation'], 'invoiceNumber' | 'orderUrl'>
-): string[] {
-	const parts: string[] = [];
-	if (data.invoiceNumber) {
-		parts.push('', `Factura ${data.invoiceNumber} este atașată acestui email.`);
-	}
-	if (data.orderUrl) {
-		parts.push('', `Poți reveni oricând la comanda ta: ${data.orderUrl}`);
-	}
-	return parts;
-}
-
-function renderOrderConfirmation(data: TemplateData['order-confirmation']): RenderedEmail {
-	const subject = `Comanda ta la ${data.siteName} a fost înregistrată`;
-	// Paid shipping is a line of its own (L-6): without it the item rows do
-	// not sum to the total and the gap is unexplained. Free shipping needs no row.
-	const shippingLabel = data.shippingName ? `Livrare (${data.shippingName})` : 'Livrare';
-	const shippingRow =
-		data.shippingCents && data.shippingCents > 0
-			? `\n<tr>
-<td style="padding:4px 8px 4px 0;">${escapeHtml(shippingLabel)}</td>
-<td style="padding:4px 8px;"></td>
-<td style="padding:4px 0;text-align:right;">${escapeHtml(formatCents(data.shippingCents, data.currency))}</td>
-</tr>`
-			: '';
-	const rows =
-		data.items
-			.map(
-				(item) => `<tr>
-<td style="padding:4px 8px 4px 0;">${escapeHtml(item.name)}</td>
-<td style="padding:4px 8px;text-align:center;">×${item.qty}</td>
-<td style="padding:4px 0;text-align:right;">${escapeHtml(formatCents(item.priceCents * item.qty, data.currency))}</td>
-</tr>`
-			)
-			.join('\n') + shippingRow;
-	const html = htmlShell(
-		data.siteName,
-		`<h1 style="font-size:20px;margin:0 0 16px;">Îți mulțumim pentru comandă!</h1>
-<p style="margin:0 0 16px;">Comanda <strong>${escapeHtml(data.orderId)}</strong> a fost înregistrată și plătită.</p>
-<table style="width:100%;border-collapse:collapse;font-size:14px;">
-${rows}
-<tr>
-<td colspan="2" style="padding:8px 8px 0 0;border-top:1px solid #e5e7eb;"><strong>Total</strong></td>
-<td style="padding:8px 0 0;border-top:1px solid #e5e7eb;text-align:right;"><strong>${escapeHtml(formatCents(data.totalCents, data.currency))}</strong></td>
-</tr>
-</table>
-<p style="margin:24px 0 0;">Te anunțăm când comanda pleacă spre tine.</p>
-${invoiceHtmlBlock(data)}`
-	);
-	const text = [
-		'Îți mulțumim pentru comandă!',
-		'',
-		`Comanda ${data.orderId} a fost înregistrată și plătită.`,
-		'',
-		...data.items.map(
-			(item) =>
-				`${item.name} ×${item.qty} — ${formatCents(item.priceCents * item.qty, data.currency)}`
-		),
-		...(data.shippingCents && data.shippingCents > 0
-			? [`${shippingLabel} — ${formatCents(data.shippingCents, data.currency)}`]
-			: []),
-		'',
-		`Total: ${formatCents(data.totalCents, data.currency)}`,
-		'',
-		'Te anunțăm când comanda pleacă spre tine.',
-		...invoiceTextBlock(data),
-		'',
-		data.siteName
-	].join('\n');
-	return { subject, html, text };
-}
-
-function renderInvoiceEmail(data: TemplateData['invoice-email']): RenderedEmail {
-	const subject = `Factura ta ${data.invoiceNumber} de la ${data.siteName}`;
-	const html = htmlShell(
-		data.siteName,
-		`<h1 style="font-size:20px;margin:0 0 16px;">Factura ta</h1>
-<p style="margin:0 0 8px;">Găsești atașată factura <strong>${escapeHtml(data.invoiceNumber)}</strong> pentru comanda ta la ${escapeHtml(data.siteName)}.</p>
-${data.orderUrl ? `<p style="margin:16px 0 0;"><a href="${escapeHtml(data.orderUrl)}" style="color:#4c4b9e;">Vezi comanda și factura online</a></p>` : ''}`
-	);
-	const text = [
-		'Factura ta',
-		'',
-		`Găsești atașată factura ${data.invoiceNumber} pentru comanda ta la ${data.siteName}.`,
-		...(data.orderUrl ? ['', `Vezi comanda și factura online: ${data.orderUrl}`] : []),
-		'',
-		data.siteName
-	].join('\n');
-	return { subject, html, text };
-}
-
-function renderShippingNotification(data: TemplateData['shipping-notification']): RenderedEmail {
-	const subject = `Comanda ta de la ${data.siteName} a fost expediată`;
-	const carrierLine = data.shippingName
-		? `Coletul a fost predat către ${data.shippingName}.`
-		: 'Coletul a fost predat curierului.';
-	const html = htmlShell(
-		data.siteName,
-		`<h1 style="font-size:20px;margin:0 0 16px;">Comanda ta e pe drum!</h1>
-<p style="margin:0 0 8px;">${escapeHtml(carrierLine)}</p>
-<p style="margin:0 0 16px;">Număr de urmărire (AWB): <strong>${escapeHtml(data.awb)}</strong></p>
-<p><a href="${escapeHtml(data.trackingUrl)}" style="display:inline-block;background:#4c4b9e;color:#ffffff;text-decoration:none;padding:10px 20px;border-radius:8px;">Urmărește coletul</a></p>
-${data.orderUrl ? `<p style="margin:24px 0 0;">Poți reveni oricând la comanda ta: <a href="${escapeHtml(data.orderUrl)}" style="color:#4c4b9e;">vezi comanda</a>.</p>` : ''}`
-	);
-	const text = [
-		'Comanda ta e pe drum!',
-		'',
-		carrierLine,
-		`Număr de urmărire (AWB): ${data.awb}`,
-		'',
-		`Urmărește coletul: ${data.trackingUrl}`,
-		...(data.orderUrl ? ['', `Poți reveni oricând la comanda ta: ${data.orderUrl}`] : []),
-		'',
-		data.siteName
-	].join('\n');
-	return { subject, html, text };
-}
-
 function renderNurture(data: TemplateData['nurture']): RenderedEmail {
 	const paragraphsHtml = data.paragraphs
 		.map((p) => `<p style="margin:0 0 16px;">${escapeHtml(p)}</p>`)
@@ -343,12 +169,6 @@ export function renderEmailTemplate<K extends TemplateKey>(
 			return renderQuizResult(data as TemplateData['quiz-result']);
 		case 'newsletter-confirm':
 			return renderNewsletterConfirm(data as TemplateData['newsletter-confirm']);
-		case 'order-confirmation':
-			return renderOrderConfirmation(data as TemplateData['order-confirmation']);
-		case 'invoice-email':
-			return renderInvoiceEmail(data as TemplateData['invoice-email']);
-		case 'shipping-notification':
-			return renderShippingNotification(data as TemplateData['shipping-notification']);
 		case 'nurture':
 			return renderNurture(data as TemplateData['nurture']);
 		default:

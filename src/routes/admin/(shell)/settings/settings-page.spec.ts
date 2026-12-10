@@ -1,5 +1,4 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { sql } from 'drizzle-orm';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
@@ -144,45 +143,13 @@ describe('/admin/settings save action', () => {
 		expect(await db.select().from(siteSettings)).toHaveLength(0);
 	});
 
-	it('stores the invoice group: integer next number, the rate schedule as trimmed text', async () => {
-		const result = await saveAction(
-			saveEvent({
-				group: 'invoice',
-				'invoice.seriesPrefix': 'BSL',
-				'invoice.nextNumber': '7',
-				'invoice.issuerPlace': 'București',
-				'invoice.vatStandardRates': ' 2017-01-01 19\n2025-08-01 21 ',
-				'invoice.paymentTermsNote': ''
-			})
-		);
-		expect(result).toEqual({ saved: true, group: 'invoice' });
-		const rows = await db.select().from(siteSettings);
-		const value = (key: string) => rows.find((row) => row.key === key)?.value;
-		expect(value('invoice.vatStandardRates')).toBe('2017-01-01 19\n2025-08-01 21');
-		expect(value('invoice.nextNumber')).toBe(7);
-	});
-
-	it('refuses a rate schedule with a zero or unlisted rate, echoing the input', async () => {
-		const result = await saveAction(
-			saveEvent({
-				group: 'invoice',
-				'invoice.seriesPrefix': 'BSL',
-				'invoice.nextNumber': '7',
-				'invoice.issuerPlace': 'București',
-				'invoice.vatStandardRates': '2025-08-01 0',
-				'invoice.paymentTermsNote': ''
-			})
-		);
-		if (!isActionFailure(result)) throw new Error('expected an ActionFailure');
-		const data = result.data as unknown as {
-			errors: Record<string, string>;
-			values: Record<string, string>;
-		};
-		expect(data.errors).toEqual({ 'invoice.vatStandardRates': 'invalid-vat-rate' });
-		expect(data.values['invoice.vatStandardRates']).toBe('2025-08-01 0');
-		expect(
-			(await db.select().from(siteSettings)).find((row) => row.key === 'invoice.vatStandardRates')
-		).toBeUndefined();
+	it('refuses the retired invoice and shop groups (no shop on this site)', async () => {
+		for (const group of ['invoice', 'shop']) {
+			await expect(
+				saveAction(saveEvent({ group, 'invoice.nextNumber': '7' }))
+			).rejects.toMatchObject({ status: 400 });
+		}
+		expect(await db.select().from(siteSettings)).toHaveLength(0);
 	});
 });
 
@@ -262,56 +229,10 @@ describe('/admin/settings audit row and IBAN validation (FIX-18)', () => {
 	});
 });
 
-describe('/admin/settings auto-migrated VAT schedule warning (FIX-18)', () => {
-	it('flags the schedule migration 0024 derived from a legacy rate until the group is saved', async () => {
-		await db.insert(siteSettings).values({
-			key: 'invoice.vatRateBp',
-			value: 1900,
-			updatedAt: new Date('2025-03-01T10:00:00Z'),
-			updatedBy: STAFF.id
-		});
-		const backfill = readFileSync(
-			path.resolve(import.meta.dirname, '../../../../../drizzle/0024_vat_model.sql'),
-			'utf8'
-		)
-			.split('--> statement-breakpoint')
-			.find((statement) => statement.includes('INSERT INTO "site_settings"'))!;
-		await db.execute(sql.raw(backfill));
-
-		type Data = { vatScheduleAutoMigrated: boolean };
-		const before = (await load(saveEvent({}) as unknown as Parameters<typeof load>[0])) as Data;
-		expect(before.vatScheduleAutoMigrated).toBe(true);
-
-		const result = await saveAction(
-			saveEvent({
-				group: 'invoice',
-				'invoice.seriesPrefix': 'BSL',
-				'invoice.nextNumber': '7',
-				'invoice.issuerPlace': 'București',
-				'invoice.vatStandardRates': '2025-08-01 19',
-				'invoice.paymentTermsNote': ''
-			})
-		);
-		expect(result).toEqual({ saved: true, group: 'invoice' });
-		const after = (await load(saveEvent({}) as unknown as Parameters<typeof load>[0])) as Data;
-		expect(after.vatScheduleAutoMigrated).toBe(false);
-	});
-});
-
 describe('client exposure through the public layout', () => {
 	it('serializes ONLY client-safe settings into the page payload', async () => {
 		// Server-only values an operator saved must never reach PageData/HTML.
 		await saveAction(saveEvent({ ...COMPANY_FIELDS, 'company.iban': 'RO49AAAA1B31007593840000' }));
-		await saveAction(
-			saveEvent({
-				group: 'invoice',
-				'invoice.seriesPrefix': 'SECRET-SERIES',
-				'invoice.nextNumber': '1',
-				'invoice.issuerPlace': 'București',
-				'invoice.vatStandardRates': '2025-08-01 21',
-				'invoice.paymentTermsNote': ''
-			})
-		);
 
 		const payload = await publicLayoutLoad({
 			cookies: { get: () => undefined },
@@ -325,7 +246,5 @@ describe('client exposure through the public layout', () => {
 		// HTML — carries neither the non-safe keys nor their values.
 		expect(serialized).not.toContain('company.iban');
 		expect(serialized).not.toContain('RO49AAAA1B31007593840000');
-		expect(serialized).not.toContain('invoice.seriesPrefix');
-		expect(serialized).not.toContain('SECRET-SERIES');
 	});
 });

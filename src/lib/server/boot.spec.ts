@@ -92,24 +92,9 @@ describe('boot env validation (audit resilience #10)', () => {
 		expect(bootEnvProblems({ ...env, RESEND_API_KEY: 're_x' })).toEqual([]);
 	});
 
-	it('requires STRIPE_WEBHOOK_SECRET when a real Stripe key is configured', () => {
-		const env = { ...validEnv(), STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: '' };
-		expect(bootEnvProblems(env)).toEqual([
-			'STRIPE_WEBHOOK_SECRET is required when STRIPE_SECRET_KEY is set'
-		]);
-	});
-
 	it('refuses TOKEN_SECRET === BETTER_AUTH_SECRET', () => {
 		const env = { ...validEnv(), TOKEN_SECRET: 'auth-secret' };
 		expect(bootEnvProblems(env)).toEqual(['TOKEN_SECRET must differ from BETTER_AUTH_SECRET']);
-	});
-
-	it('refuses ANAF_EFACTURA_ENABLED while SPV submission is unimplemented', () => {
-		const env = { ...validEnv(), ANAF_EFACTURA_ENABLED: 'true' };
-		expect(bootEnvProblems(env)).toEqual([
-			'ANAF_EFACTURA_ENABLED is set but SPV submission is not implemented (see DEPLOYMENT.md §7 "Fiscal documents") — unset it'
-		]);
-		expect(bootEnvProblems({ ...validEnv(), ANAF_EFACTURA_ENABLED: 'false' })).toEqual([]);
 	});
 
 	it('reports every problem in one pass', () => {

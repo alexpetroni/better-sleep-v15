@@ -8,7 +8,7 @@
 //   demo — the FICTIONAL demo articles, quiz and products (SVG placeholder
 //          covers), created as draft (review H-9): a conscious /admin publish
 //          away from any visitor. Create-only too: a re-run never resets
-//          stock, prices, status or body text an admin changed; it only
+//          links, tags, status or body text an admin changed; it only
 //          recreates what was deleted.
 // Usage: `pnpm seed:base`, `pnpm seed:demo`, or `pnpm db:seed` (= both).
 import path from 'node:path';
@@ -108,7 +108,7 @@ if (mode === 'demo' || mode === 'all') {
 	console.log(`Ensured demo quiz "/quiz/${quizSlug}" (draft)`);
 	const productCount = await seedDemoProducts(db, storage);
 	console.log(
-		`Created ${productCount} demo product(s) (draft — /magazin lists only the real catalogue)`
+		`Created ${productCount} demo product(s) (draft — activate in /admin/products to show them as ads)`
 	);
 }
 

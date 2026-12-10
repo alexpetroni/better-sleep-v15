@@ -5,7 +5,7 @@ import { authorizeCron } from '$lib/server/cron';
 import type { RequestHandler } from './$types';
 
 /**
- * Nurture queue drain as an HTTP job (the chat-prune/shipment-sync pattern):
+ * Nurture queue drain as an HTTP job (the chat-prune pattern):
  * scheduled in `vercel.json`, guarded by `authorizeCron` (Vercel Cron sends
  * `Authorization: Bearer $CRON_SECRET`); the machine-cron equivalent is in
  * DEPLOYMENT.md §9. Safe to run twice — the FOR UPDATE SKIP LOCKED claim

@@ -2,7 +2,6 @@ import { cuiPrefixMismatch, isValidCui } from '../../util/cui.ts';
 import { ibanMod97, normalizeIban } from '../../util/iban.ts';
 import { parseLeiToCents } from '../../util/money.ts';
 import { BUCHAREST_COUNTY_CODE, bucharestSector, isRoCountyCode } from '../../util/ro-counties.ts';
-import { parseVatRateSchedule } from '../../util/vat-rates.ts';
 
 /**
  * THE registry of site settings: every key the app may read or the operator
@@ -12,8 +11,8 @@ import { parseVatRateSchedule } from '../../util/vat-rates.ts';
  * returns the declared default (`mergeSettings`).
  *
  * Settings are per-deployment DATA (better-sleep and better-life are different
- * legal entities): company identification, ANPC/SOL links, invoice series and
- * VAT rate are never string literals in a route or component — they live in
+ * legal entities): company identification and ANPC/SOL links are never
+ * string literals in a route or component — they live in
  * `site_settings` rows edited at /admin/settings, with the defaults below as
  * the only fallback. Later phases add keys here (plus paraglide labels and a
  * form field) without a migration — storage is one jsonb row per key.
@@ -33,7 +32,6 @@ export type SettingErrorCode =
 	| 'invalid-number'
 	| 'invalid-cui'
 	| 'invalid-iban'
-	| 'invalid-vat-rate'
 	| 'invalid-county'
 	| 'too-long';
 
@@ -83,15 +81,6 @@ export type SettingSpec = BaseSpec &
 	);
 
 export const SETTINGS_PLACEHOLDER_PREFIX = 'PLACEHOLDER';
-
-/**
- * Shipping option name / ETA caps (audit 2026-09-03 P2): Stripe rejects a
- * shipping rate whose display name exceeds 100 characters, which would fail
- * EVERY checkout. The name and the ETA are composed as `name (eta)` and the
- * composer trims at Stripe's limit as the last line of defense.
- */
-export const SHIPPING_NAME_MAX_LENGTH = 60;
-export const SHIPPING_ETA_MAX_LENGTH = 40;
 
 const ph = (hint: string) => `${SETTINGS_PLACEHOLDER_PREFIX} — ${hint}`;
 
@@ -224,129 +213,6 @@ export const SETTINGS_REGISTRY = {
 		default: '',
 		launchRequired: false,
 		clientSafe: true
-	},
-
-	// --- invoice.* — declared here, consumed by the invoicing phase ---------
-	'invoice.seriesPrefix': {
-		kind: 'text',
-		default: '',
-		launchRequired: true,
-		clientSafe: false,
-		placeholder: ph('seria facturilor (ex. BSL)')
-	},
-	'invoice.nextNumber': {
-		kind: 'int',
-		default: 1,
-		min: 1,
-		launchRequired: false,
-		clientSafe: false
-	},
-	'invoice.issuerPlace': {
-		kind: 'text',
-		default: '',
-		launchRequired: true,
-		clientSafe: false,
-		placeholder: ph('locul emiterii facturilor (ex. București)')
-	},
-	// The STANDARD VAT rate, effective-dated (FIX-12, replaces the single
-	// `invoice.vatRateBp`): one `YYYY-MM-DD percent` line per rate change,
-	// validated against the RO rate allowlist (never zero — a registered
-	// issuer's 0 % line would be category Z by accident). Issuance selects
-	// the rate in force on the ORDER date. Launch-required with no
-	// placeholder: the operator must consciously save the schedule that
-	// applies to THIS entity before launch:check goes green. Per-product
-	// reduced rates live on `products.vat_rate_bp`.
-	'invoice.vatStandardRates': {
-		kind: 'multiline',
-		default: '2025-08-01 21',
-		launchRequired: true,
-		clientSafe: false,
-		validate: (value) => (parseVatRateSchedule(value) ? null : 'invalid-vat-rate')
-	},
-	'invoice.paymentTermsNote': {
-		kind: 'multiline',
-		default: '',
-		launchRequired: false,
-		clientSafe: false
-	},
-	// Mention printed on invoices while the entity is NOT VAT-registered
-	// (`company.vatRegistered` off) — snapshotted into each invoice at issue.
-	'invoice.vatUnregisteredMention': {
-		kind: 'text',
-		default: 'Neplătitor de TVA',
-		launchRequired: false,
-		clientSafe: false
-	},
-
-	// --- shop.* — shipping options offered at checkout (NEXT-8) -------------
-	// Two option slots: `standard` (always offered) and `express` (offered only
-	// while its name is non-empty). Prices are gross bani, charged by Stripe on
-	// top of the goods. The free threshold applies to the STANDARD option only —
-	// express stays a paid upgrade. See modules/shop/shipping.ts.
-	'shop.freeShippingThresholdBani': {
-		kind: 'bani',
-		default: 0,
-		min: 0,
-		launchRequired: false,
-		clientSafe: true
-	},
-	'shop.shippingStandardName': {
-		kind: 'text',
-		default: 'Curier standard',
-		maxLength: SHIPPING_NAME_MAX_LENGTH,
-		launchRequired: false,
-		clientSafe: true
-	},
-	// Launch-required with no placeholder (like invoice.vatStandardRates): shipping
-	// must be a conscious pricing decision, not free by accident — the operator
-	// has to save the rate (0 is a valid, deliberate "we ship free") before
-	// launch:check goes green.
-	'shop.shippingStandardPriceBani': {
-		kind: 'bani',
-		default: 0,
-		min: 0,
-		launchRequired: true,
-		clientSafe: true
-	},
-	'shop.shippingStandardEta': {
-		kind: 'text',
-		default: '1-3 zile lucrătoare',
-		maxLength: SHIPPING_ETA_MAX_LENGTH,
-		launchRequired: false,
-		clientSafe: true
-	},
-	'shop.shippingExpressName': {
-		kind: 'text',
-		default: '',
-		maxLength: SHIPPING_NAME_MAX_LENGTH,
-		launchRequired: false,
-		clientSafe: true
-	},
-	'shop.shippingExpressPriceBani': {
-		kind: 'bani',
-		default: 0,
-		min: 0,
-		launchRequired: false,
-		clientSafe: true
-	},
-	'shop.shippingExpressEta': {
-		kind: 'text',
-		default: '',
-		maxLength: SHIPPING_ETA_MAX_LENGTH,
-		launchRequired: false,
-		clientSafe: true
-	},
-	'shop.shippingNote': { kind: 'multiline', default: '', launchRequired: false, clientSafe: true },
-	// Payment methods Stripe Checkout may offer (FIX-10). Off = every session
-	// is pinned to `card`, so a delayed method (bank debit, voucher…) enabled
-	// in the Stripe dashboard can never put orders on the async-payment path
-	// by accident; on = the dashboard configuration decides (the async events
-	// are handled either way — this is the operator's conscious choice).
-	'shop.allowAllPaymentMethods': {
-		kind: 'boolean',
-		default: false,
-		launchRequired: false,
-		clientSafe: false
 	}
 } as const satisfies Record<string, SettingSpec>;
 
@@ -382,7 +248,7 @@ export const LAUNCH_REQUIRED_SETTING_KEYS: readonly SettingKey[] = KEYS.filter(
 );
 
 /** Form sections, derived from the key prefix before the dot. */
-export const SETTING_GROUPS = ['company', 'legal', 'invoice', 'shop'] as const;
+export const SETTING_GROUPS = ['company', 'legal'] as const;
 export type SettingGroup = (typeof SETTING_GROUPS)[number];
 
 export function isSettingGroup(value: string): value is SettingGroup {
@@ -421,7 +287,8 @@ function isHttpUrl(value: string): boolean {
  * never validate — a stored placeholder must surface, not vanish.
  */
 export function validateSettingValue(key: SettingKey, value: unknown): SettingErrorCode | null {
-	const spec: SettingSpec = SETTINGS_REGISTRY[key];
+	// Widened on purpose: no numeric key is registered today, the kinds stay generic.
+	const spec = SETTINGS_REGISTRY[key] as SettingSpec;
 	switch (spec.kind) {
 		case 'boolean':
 			return typeof value === 'boolean' ? null : 'invalid-value';
@@ -505,7 +372,8 @@ export type ParsedSettingInput =
  * text is trimmed. Bounds/shape checks stay in `validateSettingValue`.
  */
 export function parseSettingInput(key: SettingKey, raw: string | boolean): ParsedSettingInput {
-	const spec: SettingSpec = SETTINGS_REGISTRY[key];
+	// Widened on purpose: no numeric key is registered today, the kinds stay generic.
+	const spec = SETTINGS_REGISTRY[key] as SettingSpec;
 	if (spec.kind === 'boolean') {
 		return typeof raw === 'boolean'
 			? { ok: true, value: raw }

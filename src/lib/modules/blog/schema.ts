@@ -1,3 +1,4 @@
+import { sql } from 'drizzle-orm';
 import {
 	index,
 	integer,
@@ -39,6 +40,14 @@ export const articles = pgTable(
 		 * for admin-authored rows — those import/export by slug only.
 		 */
 		importKey: text('import_key'),
+		/**
+		 * Normalized topic tags (`$lib/modules/affiliate` `normalizeTags`) —
+		 * matched against `products.tags` to place affiliate ads in the page.
+		 */
+		tags: text('tags')
+			.array()
+			.notNull()
+			.default(sql`'{}'::text[]`),
 		createdBy: text('created_by').references(() => users.id, { onDelete: 'set null' }),
 		createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 		updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow()

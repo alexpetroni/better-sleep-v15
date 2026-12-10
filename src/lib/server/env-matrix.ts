@@ -49,10 +49,6 @@ export const ENV_MATRIX: readonly EnvVarSpec[] = [
 	{ name: 'S3_ACCESS_KEY', boot: true, devDefaults: ['better-media'] },
 	{ name: 'S3_SECRET_KEY', boot: true, devDefaults: ['better-media-secret'] },
 	{ name: 'S3_BUCKET', boot: true },
-	// The private fiscal-document bucket (FIX-12). Derived (`<S3_BUCKET>-fiscal`)
-	// when unset; launch-check.ts requires it explicitly under the cloudflare
-	// provider, where the media bucket is publicly bound.
-	{ name: 'S3_INVOICE_BUCKET' },
 	// Image delivery is provider-selected (DEPLOYMENT.md §6), so none of these
 	// can be a flat boot requirement: a Cloudflare deploy has no imgproxy key
 	// and an imgproxy deploy has no public media origin. `boot.ts` validates
@@ -68,14 +64,6 @@ export const ENV_MATRIX: readonly EnvVarSpec[] = [
 	// launch-check.ts and by the live signature probe, not by a value list.
 	{ name: 'IMGPROXY_KEY' },
 	{ name: 'IMGPROXY_SALT' },
-	// Not required at boot (unset selects the mock gateway for dev/tests), but
-	// a LIVE env (EMAIL_DRYRUN=false) requires a present sk_live_ key — the
-	// rule lives in launch-check.ts; it is listed here so the matrix stays the
-	// single declaration of every deploy-relevant variable.
-	{ name: 'STRIPE_SECRET_KEY' },
-	// Not required at boot (only when STRIPE_SECRET_KEY is set — see boot.ts),
-	// but its committed dev value must still never reach a production env:
-	{ name: 'STRIPE_WEBHOOK_SECRET', devDefaults: ['whsec_dev_only_secret_change_me'] },
 	// Read by adapter-node at runtime, never at boot: which request header
 	// carries the real client IP behind the TLS proxy, and how many proxy hops
 	// are trusted. Without them every rate limit keys the proxy's socket IP

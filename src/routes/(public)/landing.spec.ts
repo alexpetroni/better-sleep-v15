@@ -6,30 +6,31 @@ import {
 	filterNightMapSkus,
 	NIGHT_MAP_SKUS,
 	NIGHT_SEGMENT_KEYS
-} from '../../lib/modules/shop/index.ts';
+} from '../../lib/modules/affiliate/index.ts';
 
-// M-5: the load filters night-map slugs against the live catalogue. Unit
-// scope here — the DB-backed query is stubbed to "everything active except
-// one archived SKU"; the real query is covered in shop.spec.ts and the
-// seeded-DB invariant (all 11 slugs active) in sleep-content.spec.ts.
+// M-5: the load filters night-map slugs against the live affiliate catalogue.
+// Unit scope here — the DB-backed query is stubbed to "everything active with
+// a link except one archived SKU"; the real query and the seeded-DB invariant
+// (all 11 slugs live, each with its outbound link) are in sleep-content.spec.ts.
 const INACTIVE_SLUG = 'gaba-750-mg';
 vi.mock('$lib/db', () => ({ getDb: () => ({}) }));
 vi.mock('$lib/server/site', () => ({ getSite: () => ({ pillars: ['somn'] }) }));
-vi.mock('$lib/modules/shop/server', async () => {
-	const nightMap = await import('../../lib/modules/shop/night-map.ts');
-	const all = Object.values(nightMap.NIGHT_MAP_SKUS)
+const linkFor = (slug: string) => `https://merchant.example/${slug}?ref=bs`;
+vi.mock('$lib/modules/affiliate/server', async () => {
+	const nightMap = await import('../../lib/modules/affiliate/night-map.ts');
+	const live = Object.values(nightMap.NIGHT_MAP_SKUS)
 		.flat()
-		.map((sku) => sku.slug);
+		.filter((sku) => sku.slug !== INACTIVE_SLUG)
+		.map((sku) => [sku.slug, linkFor(sku.slug)] as const);
 	return {
-		activeNightMapSkus: async () =>
-			nightMap.filterNightMapSkus(new Set(all.filter((slug) => slug !== INACTIVE_SLUG)))
+		activeNightMapLinks: async () => nightMap.filterNightMapSkus(new Map(live))
 	};
 });
 const { load } = await import('./+page.server.ts');
 
 // The generated load type unions with `void`, so narrow to the actual shape.
 const data = (await load({} as never)) as {
-	nightMapSkus: typeof NIGHT_MAP_SKUS;
+	nightMapSkus: ReturnType<typeof filterNightMapSkus>;
 	patterns: { slug: string; title: string; archetypes: { name: string; slug: string }[] }[];
 };
 
@@ -58,22 +59,24 @@ describe('landing +page.server load', () => {
 
 	it('supplies the night-map SKUs filtered to the visible catalogue (BS-6 seam, M-5)', () => {
 		// Slug/name validity against the committed catalogue is pinned in
-		// modules/shop/night-map.spec.ts — here the DB filter pass-through
+		// modules/affiliate/night-map.spec.ts — here the DB filter pass-through
 		// matters: the archived SKU's chip is gone, everything else survives
 		// in declaration order.
 		expect(data.nightMapSkus).toEqual(
 			filterNightMapSkus(
-				new Set(
+				new Map(
 					Object.values(NIGHT_MAP_SKUS)
 						.flat()
-						.map((sku) => sku.slug)
-						.filter((slug) => slug !== INACTIVE_SLUG)
+						.filter((sku) => sku.slug !== INACTIVE_SLUG)
+						.map((sku) => [sku.slug, linkFor(sku.slug)] as const)
 				)
 			)
 		);
 		const flat = Object.values(data.nightMapSkus).flat();
 		expect(flat.some((sku) => sku.slug === INACTIVE_SLUG)).toBe(false);
 		expect(flat.length).toBe(Object.values(NIGHT_MAP_SKUS).flat().length - 1);
+		// Every chip carries the outbound affiliate link, never an internal shop path.
+		for (const sku of flat) expect(sku.url).toBe(linkFor(sku.slug));
 		for (const key of NIGHT_SEGMENT_KEYS) {
 			expect(data.nightMapSkus[key].length, key).toBeGreaterThanOrEqual(2);
 		}

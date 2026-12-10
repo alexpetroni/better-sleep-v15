@@ -9,8 +9,8 @@ import { storageConfigFromEnv } from '../modules/media/env.ts';
 import { media } from '../modules/media/schema.ts';
 import { createStorage } from '../modules/media/storage.ts';
 import { quizzes } from '../modules/quiz/schema.ts';
-import { productPillars, products } from '../modules/shop/schema.ts';
-import { DEMO_PRODUCTS } from '../modules/shop/seed-products.ts';
+import { productPillars, products } from '../modules/affiliate/schema.ts';
+import { DEMO_PRODUCTS } from '../modules/affiliate/seed-products.ts';
 import { pillars } from './schema/core.ts';
 import {
 	seedArchetypeQuiz,
@@ -122,7 +122,11 @@ describe('seedDemoProducts', () => {
 
 		const rows = await db.select().from(products);
 		expect(rows).toHaveLength(3);
-		expect(rows.every((r) => r.status === 'draft' && r.priceCents > 0)).toBe(true);
+		expect(rows.every((r) => r.status === 'draft')).toBe(true);
+		// Fictional products link only to the reserved example.com domain and
+		// carry tags, so a dev database shows ads once they are activated.
+		expect(rows.every((r) => r.affiliateUrl?.startsWith('https://example.com/'))).toBe(true);
+		expect(rows.every((r) => r.tags.length > 0)).toBe(true);
 		expect(rows.every((r) => r.coverMediaId)).toBe(true);
 		expect(await db.select().from(productPillars)).toHaveLength(3);
 
@@ -200,7 +204,7 @@ describe('seedDemoQuiz', () => {
 
 // BS-7 (review H-9): launch:check had no rule about seeded demo ids —
 // pre-phase this function did not exist and three fictional products sat
-// purchasable in a preflight-green production catalogue.
+// live in a preflight-green production catalogue.
 describe('seededDemoLaunchProblems', () => {
 	it('flags every live demo row and is silent once all are retired', async () => {
 		// Arrange the pre-BS-7 production shape: everything demo is live.
@@ -241,7 +245,7 @@ describe('seededDemoLaunchProblems', () => {
 });
 
 // FIX-15 (audit P1 'db:seed overwrites live data despite "safe to re-run"'):
-// re-running the demo seed reset stock/prices/status and reverted admin
+// re-running the demo seed reset links/tags/status and reverted admin
 // edits. Demo content is create-only now — like ensurePage.
 describe('re-running the demo seed after admin edits', () => {
 	it('leaves an edited article body and status untouched', async () => {
@@ -261,12 +265,12 @@ describe('re-running the demo seed after admin edits', () => {
 		expect(await db.select().from(articles)).toHaveLength(3);
 	});
 
-	it('leaves edited product stock, price and status untouched', async () => {
+	it('leaves an edited product link, tags and status untouched', async () => {
 		const storage = createStorage(storageConfigFromEnv(process.env));
 		await seedDemoProducts(db, storage);
 		await db
 			.update(products)
-			.set({ stock: 1, priceCents: 12345, status: 'archived' })
+			.set({ affiliateUrl: 'https://example.org/editat', tags: ['editat'], status: 'archived' })
 			.where(eq(products.slug, DEMO_PRODUCTS[0].slug));
 		await db
 			.update(media)
@@ -275,7 +279,11 @@ describe('re-running the demo seed after admin edits', () => {
 
 		await expect(seedDemoProducts(db, storage)).resolves.toBe(0);
 		const [row] = await db.select().from(products).where(eq(products.slug, DEMO_PRODUCTS[0].slug));
-		expect(row).toMatchObject({ stock: 1, priceCents: 12345, status: 'archived' });
+		expect(row).toMatchObject({
+			affiliateUrl: 'https://example.org/editat',
+			tags: ['editat'],
+			status: 'archived'
+		});
 		const [cover] = await db.select().from(media).where(eq(media.id, DEMO_PRODUCTS[0].cover.id));
 		expect(cover.alt).toBe('alt editat');
 		expect(await db.select().from(products)).toHaveLength(3);

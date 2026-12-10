@@ -48,9 +48,10 @@ describe('runtimeCspDirectives', () => {
 		expect(publicHalf).not.toContain('r2.cloudflarestorage.com');
 	});
 
-	it('pins form-action to self + Stripe Checkout and forbids framing', () => {
+	it('pins form-action to self (no payment provider any more) and forbids framing', () => {
 		const csp = runtimeCspDirectives(PROD_ENV, { isAdmin: false });
-		expect(csp).toContain("form-action 'self' https://checkout.stripe.com");
+		expect(csp).toContain("form-action 'self';");
+		expect(csp).not.toContain('stripe');
 		expect(csp).toContain("frame-ancestors 'none'");
 		expect(csp).toContain(
 			'frame-src https://www.youtube-nocookie.com https://iframe.mediadelivery.net'

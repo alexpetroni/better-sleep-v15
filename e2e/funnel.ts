@@ -1,34 +1,25 @@
 import { expect, test, type Page } from '@playwright/test';
 import { eq } from 'drizzle-orm';
-import Stripe from 'stripe';
 import { resolveSiteConfig } from '../src/lib/config/index.ts';
 import { createDb } from '../src/lib/db/client.ts';
 import { chatRateLimits } from '../src/lib/modules/chat/schema.ts';
 import { subscribers } from '../src/lib/modules/crm/schema.ts';
 import { emailLog } from '../src/lib/modules/email/schema.ts';
-import { buildCartMetadata } from '../src/lib/modules/shop/checkout.ts';
-import { orders } from '../src/lib/modules/shop/schema.ts';
-import { DEMO_PRODUCTS } from '../src/lib/modules/shop/seed-products.ts';
-import { E2E_STRIPE_WEBHOOK_SECRET, SITE_DB_NAMES, siteDatabaseUrl } from './env.ts';
+import { SITE_DB_NAMES, siteDatabaseUrl } from './env.ts';
 
 /**
  * THE launch-readiness walk: one visitor goes home → pillar page → article →
- * quiz → subscribe (dry-run emails) → shop → cart → mocked checkout (signed
- * webhook creates the order) → chat, plus consent banner, legal pages and the
+ * affiliate ads (outbound, never followed) → quiz → subscribe (dry-run
+ * emails) → chat, plus consent banner, legal pages and the
  * health endpoint. The site's spec file (funnel-sleep) instantiates this
  * against the preview server + database.
  *
  * Everything external is mocked/dry-run by the preview servers' env: email
- * EMAIL_DRYRUN, Stripe mock gateway, mock chat provider.
+ * EMAIL_DRYRUN, mock chat provider. There is no shop: products are affiliate
+ * links, so nothing is bought on this site.
  */
 
-// CEAI is the untracked-stock demo product — the funnel purchase must not
-// race the stock assertions the shop spec makes about the other two.
-const CEAI = DEMO_PRODUCTS[1];
 const QUIZ_SLUG = 'evaluare-somn';
-
-// Constructed only for its offline webhook signing helper.
-const stripeSigner = new Stripe('sk_test_offline_signing_only');
 
 async function pick(page: Page, questionId: string, value: string) {
 	// formComp 0.4.0 prefixes radio names with the form instance id: match the suffix.
@@ -43,9 +34,8 @@ export function defineFunnelSpec(siteId: keyof typeof SITE_DB_NAMES) {
 	const site = resolveSiteConfig(siteId);
 
 	test.describe(`full funnel — ${siteId}`, () => {
-		test('visitor walks the whole funnel: content → quiz → subscribe → buy → chat', async ({
-			page,
-			baseURL
+		test('visitor walks the whole funnel: content → ads → quiz → subscribe → chat', async ({
+			page
 		}) => {
 			test.skip(
 				test.info().project.name !== siteId,
@@ -105,6 +95,10 @@ export function defineFunnelSpec(siteId: keyof typeof SITE_DB_NAMES) {
 				await expect(page).toHaveURL(/\/blog\/[a-z0-9-]+$/);
 				await expect(page.getByTestId('article-title')).toBeVisible();
 				await expect(page.getByTestId('article-body')).not.toBeEmpty();
+				// Ads, when the article's tags match products, link out — sponsored.
+				for (const link of await page.getByTestId('affiliate-ad-link').all()) {
+					await expect(link).toHaveAttribute('rel', /\bsponsored\b/);
+				}
 
 				// --- Quiz: deterministic answers → 20/32, top band.
 				await page.goto(`/quiz/${QUIZ_SLUG}`);
@@ -143,85 +137,6 @@ export function defineFunnelSpec(siteId: keyof typeof SITE_DB_NAMES) {
 					.from(subscribers)
 					.where(eq(subscribers.email, visitorEmail));
 				expect(subscriber.consents.newsletter?.granted).toBe(true);
-
-				// --- Shop: product page → cart.
-				await page.goto('/magazin');
-				await page
-					.locator(`[data-testid="product-card"][data-slug="${CEAI.slug}"] a`)
-					.first()
-					.click();
-				await expect(page.getByTestId('product-title')).toHaveText(CEAI.name);
-				await page.getByTestId('product-add-to-cart').click();
-				await expect(page).toHaveURL(/\/cos$/);
-				await expect(page.locator('[data-testid="cart-line"]')).toHaveCount(1);
-				await expect(page.getByTestId('cart-total')).toHaveText('34,50 lei');
-
-				// --- Checkout (mock gateway): the action 303s to the session URL.
-				const checkout = await page.context().request.post('/cos?/checkout', {
-					headers: { origin: baseURL!, accept: 'text/html' },
-					form: {},
-					maxRedirects: 0
-				});
-				expect(checkout.status()).toBe(303);
-				const location = checkout.headers()['location'];
-				expect(location).toContain('https://checkout.stripe.com/c/pay/cs_test_mock_');
-				const sessionId = location.split('/').pop()!;
-
-				// --- Signed webhook: the order lands, confirmation email dry-runs.
-				const payload = JSON.stringify({
-					id: `evt_funnel_${siteId}`,
-					object: 'event',
-					type: 'checkout.session.completed',
-					data: {
-						object: {
-							id: sessionId,
-							object: 'checkout.session',
-							amount_total: CEAI.priceCents,
-							currency: 'ron',
-							payment_intent: `pi_funnel_${siteId}`,
-							payment_status: 'paid',
-							customer_details: { email: visitorEmail, name: 'E2E Funnel' },
-							collected_information: {
-								shipping_details: {
-									name: 'E2E Funnel',
-									address: {
-										line1: 'Str. Somnului 7',
-										city: 'București',
-										postal_code: '010101',
-										country: 'RO'
-									}
-								}
-							},
-							metadata: {
-								cart: buildCartMetadata([
-									{ productId: CEAI.id, qty: 1, priceCents: CEAI.priceCents }
-								])
-							}
-						}
-					}
-				});
-				const signature = stripeSigner.webhooks.generateTestHeaderString({
-					payload,
-					secret: E2E_STRIPE_WEBHOOK_SECRET
-				});
-				const webhook = await page.context().request.post('/api/stripe/webhook', {
-					headers: { 'content-type': 'application/json', 'stripe-signature': signature },
-					data: payload
-				});
-				expect(webhook.status()).toBe(200);
-				expect(await webhook.json()).toEqual({ received: true, outcome: 'order-created' });
-
-				const [order] = await db.select().from(orders).where(eq(orders.stripeSessionId, sessionId));
-				expect(order.status).toBe('paid');
-				expect(order.amountTotalCents).toBe(CEAI.priceCents);
-
-				await page.goto(`/cos/succes?session_id=${sessionId}`);
-				await expect(page.getByTestId('success-order')).toContainText(visitorEmail);
-				await expect(page.getByTestId('cart-count')).toHaveCount(0);
-
-				const orderLog = await db.select().from(emailLog).where(eq(emailLog.toEmail, visitorEmail));
-				const confirmation = orderLog.find((l) => l.template === 'order-confirmation');
-				expect(confirmation?.status).toBe('dryrun');
 
 				// --- Chat: the widget streams the canned (mock-provider) answer.
 				// The chat spec's rate-limit test exhausts this hour's per-IP budget

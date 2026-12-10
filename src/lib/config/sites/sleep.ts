@@ -34,7 +34,6 @@ export const sleepSite: SiteConfig = {
 		{ label: 'Somn', href: '/sanatate/somn' },
 		{ label: 'Testul de somn', href: '/quiz/arhetip-somn' },
 		{ label: 'Blog', href: '/blog' },
-		{ label: 'Magazin', href: '/magazin' },
 		{ label: 'Asistent', href: '/asistent' }
 	],
 	footerLinks: [
@@ -138,24 +137,6 @@ export const sleepSite: SiteConfig = {
 						'După 3 săptămâni reevaluăm. Dacă tiparul s-a schimbat, se schimbă și protocolul — poți reface testul oricând.'
 					],
 					cta: { label: 'Refă testul de somn', url: '/quiz/arhetip-somn' }
-				}
-			]
-		},
-		{
-			key: 'dupa-prima-comanda',
-			name: 'După prima comandă',
-			trigger: { kind: 'order-paid' },
-			consentKey: 'newsletter',
-			steps: [
-				{
-					offsetDays: 7,
-					hourLocal: 10,
-					templateKey: 'nurture',
-					subject: 'Cum îți merge cu noua rutină?',
-					paragraphs: [
-						'A trecut o săptămână de la comanda ta. Schimbările de somn au nevoie de câteva săptămâni de consecvență — nu te descuraja dacă efectul nu e încă vizibil.',
-						'Dacă ai întrebări despre produs, răspundem cu drag la adresa din footer.'
-					]
 				}
 			]
 		}

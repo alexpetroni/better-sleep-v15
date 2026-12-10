@@ -3,7 +3,7 @@ import { getTableColumns, type Table } from 'drizzle-orm';
 import { articles } from '../blog/schema.ts';
 import { media } from '../media/schema.ts';
 import { quizzes } from '../quiz/schema.ts';
-import { products } from '../shop/schema.ts';
+import { products } from '../affiliate/schema.ts';
 import {
 	BUNDLE_EXCLUDED_COLUMNS,
 	CONTENT_BUNDLE_VERSION,
@@ -84,6 +84,7 @@ const ARTICLE_ROW = {
 	seoTitle: 'SEO',
 	seoDescription: 'SEO desc',
 	importKey: 'topic-1',
+	tags: ['magneziu', 'adormire'],
 	createdBy: 'u-1',
 	createdAt: new Date('2026-06-01T00:00:00Z'),
 	updatedAt: new Date('2026-06-02T00:00:00Z')
@@ -119,6 +120,9 @@ const PRODUCT_ROW = {
 	gallery: ['m-1'],
 	stock: 5,
 	importKey: 'zenyth-un-produs',
+	affiliateUrl: 'https://merchant.example/un-produs?ref=bs',
+	merchant: 'merchant.example',
+	tags: ['magneziu'],
 	createdAt: new Date('2026-06-01T00:00:00Z'),
 	updatedAt: new Date('2026-06-02T00:00:00Z')
 } satisfies typeof products.$inferSelect;
@@ -255,5 +259,26 @@ describe('parseBundle', () => {
 		expect(parsed.ok).toBe(true);
 		const bundle = (parsed as { ok: true; bundle: ContentBundle }).bundle;
 		expect(bundle.pillars).toEqual(['somn']);
+	});
+
+	it('validates the affiliate product fields', () => {
+		const productBundle = (product: Record<string, unknown>) => ({
+			version: CONTENT_BUNDLE_VERSION,
+			type: 'product',
+			pillars: ['somn'],
+			media: [],
+			product
+		});
+		const product = productToContent(PRODUCT_ROW);
+		expect(parseBundle(productBundle(product)).ok).toBe(true);
+		// Only an absolute http(s) link may travel — never a script or relative URL.
+		expect(parseBundle(productBundle({ ...product, affiliateUrl: 'javascript:alert(1)' })).ok).toBe(
+			false
+		);
+		expect(parseBundle(productBundle({ ...product, affiliateUrl: '/magazin/x' })).ok).toBe(false);
+		expect(parseBundle(productBundle({ ...product, tags: 'magneziu' })).ok).toBe(false);
+		// Shop-era columns are legacy: a bundle carrying them is malformed.
+		expect(parseBundle(productBundle({ ...product, stock: 5 })).ok).toBe(false);
+		expect(parseBundle(productBundle({ ...product, vatRateBp: null })).ok).toBe(false);
 	});
 });

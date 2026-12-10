@@ -13,7 +13,7 @@
 export interface CookieInventoryEntry {
 	name: string;
 	/** Suffix of the `cookie_purpose_*` / `cookie_lifetime_*` paraglide messages. */
-	key: 'auth_session' | 'cart' | 'consent' | 'chat_session' | 'locale';
+	key: 'auth_session' | 'consent' | 'chat_session' | 'locale';
 	/** Maximum lifetime in days (display + spec cross-check vs. code constants). */
 	maxAgeDays: number;
 	/** httpOnly cookies never reach client JS — legal nuance worth showing. */
@@ -25,7 +25,6 @@ export const COOKIE_INVENTORY: readonly CookieInventoryEntry[] = [
 	// auth.ts); browsers show `__Secure-`-prefixed on https. 7-day default
 	// session expiry.
 	{ name: 'better-auth.session_token', key: 'auth_session', maxAgeDays: 7, httpOnly: true },
-	{ name: 'cart', key: 'cart', maxAgeDays: 30, httpOnly: true },
 	{ name: 'cookie_consent', key: 'consent', maxAgeDays: 180, httpOnly: false },
 	{ name: 'chat_session', key: 'chat_session', maxAgeDays: 30, httpOnly: true },
 	// Paraglide's locale override — only written if a visitor ever calls

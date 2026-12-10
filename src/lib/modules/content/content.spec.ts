@@ -15,7 +15,7 @@ import { createStorage, type Storage } from '../media/storage.ts';
 import { quizzes } from '../quiz/schema.ts';
 import { SLEEP_QUIZ_SEED } from '../quiz/seed-quiz.ts';
 import type { ScoringConfig } from '../quiz/scoring.ts';
-import { productPillars, products } from '../shop/schema.ts';
+import { productPillars, products } from '../affiliate/schema.ts';
 import type { ContentBundle } from './bundle.ts';
 import { exportContent, type ContentDeps } from './export.ts';
 import { importContent } from './import.ts';
@@ -365,7 +365,7 @@ describe('quiz export → import', () => {
 });
 
 describe('product export → import', () => {
-	it('round-trips cover + gallery and never copies Stripe catalog ids', async () => {
+	it('round-trips cover, gallery and the affiliate fields; legacy shop columns never travel', async () => {
 		const COVER = 'content-a-prod-cover';
 		const GALLERY = 'content-a-prod-gallery';
 		await insertImage(dbA, storageA, COVER, 'uploads/content-spec/prod-cover.png');
@@ -382,7 +382,10 @@ describe('product export → import', () => {
 			status: 'active',
 			coverMediaId: COVER,
 			gallery: [GALLERY],
-			stock: 7
+			stock: 7,
+			affiliateUrl: 'https://merchant.example/produs?ref=bs',
+			merchant: 'merchant.example',
+			tags: ['magneziu', 'adormire']
 		});
 		await dbA.insert(productPillars).values({
 			productId: 'content-a-product',
@@ -404,9 +407,12 @@ describe('product export → import', () => {
 		expect(rows).toHaveLength(1);
 		const row = rows[0];
 		expect(row.priceCents).toBe(12345);
-		expect(row.stock).toBe(7);
 		expect(row.status).toBe('active');
-		// Stripe ids belong to the source site's account — never imported.
+		expect(row.affiliateUrl).toBe('https://merchant.example/produs?ref=bs');
+		expect(row.merchant).toBe('merchant.example');
+		expect(row.tags).toEqual(['magneziu', 'adormire']);
+		// Legacy shop columns are excluded from bundles — never imported.
+		expect(row.stock).toBeNull();
 		expect(row.stripeProductId).toBeNull();
 		expect(row.stripePriceId).toBeNull();
 		expect(row.coverMediaId).toBe(COVER);
@@ -520,7 +526,8 @@ describe('imported SVGs go through the upload finalize step', () => {
 				status: 'draft',
 				publishedAt: null,
 				seoTitle: null,
-				seoDescription: null
+				seoDescription: null,
+				tags: []
 			}
 		};
 		const imported = await importContent(depsB, bundle);

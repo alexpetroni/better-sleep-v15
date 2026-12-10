@@ -72,9 +72,7 @@ export function runtimeCspDirectives(env: SecurityHeadersEnv, opts: { isAdmin: b
 		`img-src ${imgSrc.join(' ')}`,
 		`connect-src ${connectSrc.join(' ')}`,
 		`frame-src ${FRAME_SRC_HOSTS.join(' ')}`,
-		// Chrome enforces form-action on the 303 target of a form POST — the
-		// checkout redirect to Stripe would be blocked without its origin here.
-		`form-action 'self' https://checkout.stripe.com`,
+		`form-action 'self'`,
 		`frame-ancestors 'none'`
 	].join('; ');
 }

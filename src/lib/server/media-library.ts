@@ -8,7 +8,7 @@ import {
 	type MediaReferenceCheck
 } from '$lib/modules/media/server';
 import { quizzesMediaReferenceCheck } from '$lib/modules/quiz/server';
-import { productsMediaReferenceCheck } from '$lib/modules/shop/server';
+import { productsMediaReferenceCheck } from '$lib/modules/affiliate/server';
 
 /**
  * Every table that stores media ids/keys, wired into `deleteMedia` by the

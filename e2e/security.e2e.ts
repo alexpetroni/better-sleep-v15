@@ -8,19 +8,18 @@ import { blurhashFromPng } from '../src/lib/modules/media/blurhash.ts';
 import { storageConfigFromEnv } from '../src/lib/modules/media/env.ts';
 import { media } from '../src/lib/modules/media/schema.ts';
 import { createStorage } from '../src/lib/modules/media/storage.ts';
-import { products } from '../src/lib/modules/shop/schema.ts';
-import { DEMO_PRODUCTS } from '../src/lib/modules/shop/seed-products.ts';
+import { products } from '../src/lib/modules/affiliate/schema.ts';
+import { DEMO_PRODUCTS } from '../src/lib/modules/affiliate/seed-products.ts';
 import { SITE_DB_NAMES, siteDatabaseUrl } from './env.ts';
 import { armCspGuard, assertNoCspViolations } from './helpers.ts';
 
 // FIX-9 (audit 2026-09-03 P0 #1 + security headers): the built app must
 // (1) refuse percent-encoded /admin paths exactly like plain ones,
 // (2) carry the full security-header set with the CSP ENFORCED, and
-// (3) keep the checkout form-action and the blurhash placeholder working
-//     under that CSP — the flows most likely to break under form-action /
-//     img-src. Chat streaming, admin upload, analytics injection and the
-//     shop flow are asserted violation-free in their own specs
-//     (chat / media / analytics-consent / shop).
+// (3) enforce form-action and keep the blurhash placeholder working under
+//     that CSP — the flows most likely to break under form-action / img-src.
+//     Chat streaming, admin upload and analytics injection are asserted
+//     violation-free in their own specs (chat / media / analytics-consent).
 
 const FIXTURE_PNG = path.resolve(import.meta.dirname, '../tests/fixtures/test-image.png');
 
@@ -70,7 +69,9 @@ test('every security header ships, CSP enforced, admin no-store', async ({ reque
 	expect(csp).toContain("object-src 'none'");
 	expect(csp).toContain("base-uri 'self'");
 	expect(csp).toMatch(/img-src [^;]*data:/);
-	expect(csp).toContain("form-action 'self' https://checkout.stripe.com");
+	// No shop, no payment origin: forms may only post to the app itself.
+	expect(csp).toMatch(/form-action 'self'(;|$)/);
+	expect(csp).not.toContain('stripe');
 	expect(csp).toContain("frame-ancestors 'none'");
 	expect(csp).toContain('frame-src https://www.youtube-nocookie.com');
 
@@ -92,49 +93,29 @@ test('every security header ships, CSP enforced, admin no-store', async ({ reque
 	expect(homeHeaders['strict-transport-security']).toBeUndefined();
 });
 
-test('form-action is browser-enforced: foreign origins refused, the Stripe origin admitted', async ({
-	page
-}) => {
-	// The checkout form posts to `/cos?/checkout` (self) and the server 303s
-	// to https://checkout.stripe.com — shop.e2e.ts asserts that Location under
-	// this same header. The browser side of `form-action 'self'
-	// https://checkout.stripe.com` is proven here in both directions, from a
-	// real page of the built app:
-	//   1. a form aimed at ANY other origin is refused before a byte leaves
-	//      (the property that stops an XSS-driven plain-POST off /admin);
-	//   2. a form aimed at the Stripe checkout origin is admitted — the
-	//      navigation is intercepted and stubbed, so real Stripe is never
-	//      contacted.
-	// The checkout 303 itself is not driven through the browser: Playwright
-	// routes only the FIRST request of a redirect chain, so a test following
-	// the redirect would hit real Stripe — which no test may do.
+test('form-action is browser-enforced: a foreign origin is refused', async ({ page }) => {
+	// The browser side of `form-action 'self'`, from a real page of the built
+	// app: a form aimed at any other origin is refused before a byte leaves
+	// (the property that stops an XSS-driven plain-POST off /admin).
 	const guard = await armCspGuard(page);
 	let hitExternal = false;
 	await page.route('https://evil.example/**', (route) => {
 		hitExternal = true;
 		return route.abort();
 	});
-	await page.route('https://checkout.stripe.com/**', (route) =>
-		route.fulfill({ contentType: 'text/html', body: '<h1 data-stub>stripe-checkout</h1>' })
-	);
 
-	const submitTo = (action: string) =>
-		page.evaluate((target) => {
-			const form = document.createElement('form');
-			form.method = 'POST';
-			form.action = target;
-			document.body.appendChild(form);
-			form.submit();
-		}, action);
-
-	// 1. Refused pre-flight: a form-action violation fires, the document stays
-	//    the cart, and no request ever reaches the disallowed origin. (Read
-	//    location.href from the page rather than toHaveURL: Chromium reports
-	//    the blocked submission as a navigation that never commits, which
-	//    leaves Playwright's URL matcher waiting on it forever.)
-	await page.goto('/cos');
+	// Read location.href from the page rather than toHaveURL: Chromium reports
+	// the blocked submission as a navigation that never commits, which leaves
+	// Playwright's URL matcher waiting on it forever.
+	await page.goto('/blog');
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await submitTo('https://evil.example/steal');
+	await page.evaluate((target) => {
+		const form = document.createElement('form');
+		form.method = 'POST';
+		form.action = target;
+		document.body.appendChild(form);
+		form.submit();
+	}, 'https://evil.example/steal');
 	await expect
 		.poll(() =>
 			page.evaluate(
@@ -142,18 +123,8 @@ test('form-action is browser-enforced: foreign origins refused, the Stripe origi
 			)
 		)
 		.toContain('form-action: https://evil.example/steal');
-	expect(await page.evaluate(() => location.href)).toMatch(/\/cos$/);
+	expect(await page.evaluate(() => location.href)).toMatch(/\/blog$/);
 	expect(hitExternal).toBe(false);
-
-	// 2. Admitted: a fresh cart page navigates to the (stubbed) Stripe origin.
-	await page.goto('/cos');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await submitTo('https://checkout.stripe.com/c/pay/e2e-stub');
-	await page.waitForURL(/checkout\.stripe\.com/);
-	await expect(page.locator('[data-stub]')).toHaveText('stripe-checkout');
-	// Exactly one CSP refusal happened in this test, and it was the evil one
-	// (Chromium's message quotes the whole directive, so match the blocked
-	// URL, not the Stripe origin).
 	expect(guard.consoleErrors).toHaveLength(1);
 	expect(guard.consoleErrors[0]).toContain("Sending form data to 'https://evil.example/steal'");
 });
@@ -164,8 +135,9 @@ test('blurhash placeholder renders as a data: background under img-src', async (
 	// The seeded demo covers are SVGs, which never get a placeholder, and
 	// IMAGE_PROVIDER=direct computes no blurhash at upload. So give the first
 	// demo product a real PNG cover (object in the bucket + media row) with a
-	// blurhash from the app's own encoder — the page then serves the genuine
-	// data:-URL placeholder through the normal imgSources → <Img> pipeline.
+	// blurhash from the app's own encoder — its affiliate ad on a demo article
+	// then serves the genuine data:-URL placeholder through the normal
+	// imgSources → <Img> pipeline.
 	const siteId = testInfo.project.name as keyof typeof SITE_DB_NAMES;
 	const db = createDb(siteDatabaseUrl(siteId));
 	const storage = createStorage(storageConfigFromEnv(process.env));
@@ -205,16 +177,17 @@ test('blurhash placeholder renders as a data: background under img-src', async (
 		// The SSR HTML really carries the data:-URL placeholder (the browser
 		// drops it from the live DOM as soon as the full image loads, so the
 		// attribute itself cannot be asserted race-free on the page).
-		const html = await (await page.request.get('/magazin')).text();
+		// The demo article shares the `igiena-somnului` tag with every demo product.
+		const ARTICLE = '/blog/igiena-somnului-7-reguli';
+		const html = await (await page.request.get(ARTICLE)).text();
 		expect(html).toContain('background-image: url(data:image/png;base64');
 
 		const guard = await armCspGuard(page);
-		await page.goto('/magazin');
-		const card = page.locator(`[data-testid="product-card"][data-slug="${product.slug}"]`);
+		await page.goto(ARTICLE);
+		const card = page.locator(`[data-testid="affiliate-ad"][data-slug="${product.slug}"]`);
 		const img = card.locator('img');
-		// The demo card sits below the fold in the 36-product grid (33 catalogue
-		// products, BS-6); the lazy-loaded cover only fetches once scrolled into
-		// view — same fix as shop.e2e.ts.
+		// The ad strip sits below the article body; a lazy-loaded cover only
+		// fetches once scrolled into view.
 		await card.scrollIntoViewIfNeeded();
 		await expect
 			.poll(async () => img.evaluate((el: HTMLImageElement) => el.naturalWidth))

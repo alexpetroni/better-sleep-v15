@@ -19,7 +19,7 @@ import { createAuth } from '../src/lib/modules/auth/auth.ts';
 import { parseBundle } from '../src/lib/modules/content/bundle.ts';
 import { importContent } from '../src/lib/modules/content/import.ts';
 import { upsertStaffUser } from '../src/lib/modules/auth/staff.ts';
-import { invoiceStorageConfigFromEnv, storageConfigFromEnv } from '../src/lib/modules/media/env.ts';
+import { storageConfigFromEnv } from '../src/lib/modules/media/env.ts';
 import { createStorage } from '../src/lib/modules/media/storage.ts';
 import { E2E_ADMIN, E2E_EDITOR, SITE_DB_NAMES, siteDatabaseUrl } from './env.ts';
 
@@ -33,8 +33,6 @@ export default async function globalSetup() {
 	const storage = createStorage(storageConfigFromEnv(process.env));
 	await storage.ensureBucket();
 	await storage.allowPublicRead();
-	// The private fiscal bucket (invoice documents); never public.
-	await createStorage(invoiceStorageConfigFromEnv(process.env)).ensureBucket();
 
 	for (const siteId of Object.keys(SITE_DB_NAMES) as Array<keyof typeof SITE_DB_NAMES>) {
 		const db = createDb(siteDatabaseUrl(siteId));
@@ -62,16 +60,13 @@ export default async function globalSetup() {
 			await db.execute(sql`delete from site_settings`);
 			// Content is created by the tests themselves; leftovers from a failed
 			// earlier run would break slug and filename assumptions. Articles and
-			// shop rows go first — they reference media (FKs + delete-refusal
-			// checks); order_items reference orders and products.
+			// products go first — they reference media (FKs + delete-refusal
+			// checks).
 			await db.execute(sql`delete from articles`);
-			// Order + fiscal tables go via TRUNCATE: invoices are append-only
-			// (row-level triggers reject DELETE, and orders with an invoice are
-			// FK-protected), while TRUNCATE — a maintenance op, not a row
-			// mutation path — resets the lot, invoice numbering included.
-			// processed_events included: the webhook simulation reuses a fixed
-			// event id per site, and a leftover ledger row from a previous run
-			// would turn the first delivery into a duplicate.
+			// The legacy shop/fiscal tables (no longer written — the site links
+			// out to affiliate products) still FK-reference products, and
+			// invoices are append-only (DELETE is trigger-refused): TRUNCATE, a
+			// maintenance op, clears any rows an older checkout left behind.
 			await db.execute(
 				sql`truncate table invoice_submissions, invoice_lines, invoices, invoice_series, shipments, order_events, order_items, pending_refunds, orders, processed_events`
 			);
@@ -88,12 +83,12 @@ export default async function globalSetup() {
 			await db.execute(sql`delete from chat_messages`);
 			await db.execute(sql`delete from chat_sessions`);
 			await db.execute(sql`delete from chat_rate_limits`);
-			// The shop e2e runs against the seeded demo catalog (idempotent; also
-			// restores stock levels consumed by earlier webhook simulations).
+			// The demo affiliate products (example.com links, tags overlapping the
+			// demo articles' tags) — the article-ad e2e runs against them.
 			await seedDemoProducts(db, storage, { status: 'active' });
 			// The 33 BS-6 catalogue products (product bundles only — the article
 			// bundles stay out so the blog e2e keeps its listing assumptions).
-			// The landing night map links into these; the shop e2e counts them.
+			// The landing night map links out through these.
 			const sleepContentDir = path.resolve(import.meta.dirname, '../content/sleep');
 			for (const file of (await readdir(sleepContentDir)).filter((f) => f.endsWith('.json'))) {
 				const parsed = parseBundle(

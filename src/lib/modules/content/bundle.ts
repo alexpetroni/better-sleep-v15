@@ -2,9 +2,9 @@ import { getTableColumns, type Table } from 'drizzle-orm';
 import { articles, type ArticleRow } from '../blog/schema.ts';
 import { media, type MediaRow } from '../media/schema.ts';
 import { quizzes, type QuizRow } from '../quiz/schema.ts';
-import { products, type ProductRow } from '../shop/schema.ts';
+import { products, type ProductRow } from '../affiliate/schema.ts';
 import { isRecord } from '../../util/object.ts';
-import { isAllowedVatRateBp } from '../../util/vat-rates.ts';
+import { isHttpUrl } from '../../util/url.ts';
 
 /**
  * Content bundle format: the JSON produced by `pnpm content export` and
@@ -41,15 +41,24 @@ export function isContentType(value: string): value is ContentType {
  *   because markdown `media:` refs point at them.
  * - `pillarId` / join rows: pillars travel as canonical SLUGS — numeric ids
  *   differ per database.
- * - `stripeProductId`/`stripePriceId`: belong to the source site's Stripe
- *   account; the target re-syncs its own.
+ * - `stripeProductId`/`stripePriceId`, `vatRateBp`, `stock`: legacy shop
+ *   columns (betterSleep has no shop — products are affiliate links); they
+ *   stay in the database but never travel.
  * - `createdBy`: users are site-local.
  * - `createdAt`/`updatedAt`: stamped by the target database.
  */
 export const BUNDLE_EXCLUDED_COLUMNS = {
 	article: ['id', 'createdBy', 'createdAt', 'updatedAt'],
 	quiz: ['id', 'pillarId', 'createdBy', 'createdAt', 'updatedAt'],
-	product: ['id', 'stripeProductId', 'stripePriceId', 'createdAt', 'updatedAt'],
+	product: [
+		'id',
+		'stripeProductId',
+		'stripePriceId',
+		'vatRateBp',
+		'stock',
+		'createdAt',
+		'updatedAt'
+	],
 	media: ['createdBy', 'createdAt']
 } as const satisfies Record<string, readonly string[]>;
 
@@ -98,7 +107,8 @@ export function articleToContent(row: ArticleRow): ArticleContent {
 		publishedAt: row.publishedAt ? row.publishedAt.toISOString() : null,
 		seoTitle: row.seoTitle,
 		seoDescription: row.seoDescription,
-		importKey: row.importKey
+		importKey: row.importKey,
+		tags: row.tags
 	};
 }
 
@@ -121,14 +131,13 @@ export function productToContent(row: ProductRow): ProductContent {
 		descriptionMd: row.descriptionMd,
 		priceCents: row.priceCents,
 		currency: row.currency,
-		// Per-product VAT rate (FIX-12): a reduced-rate product must stay
-		// reduced-rate on the site it is copied to; null = the standard rate.
-		vatRateBp: row.vatRateBp,
 		status: row.status,
 		coverMediaId: row.coverMediaId,
 		gallery: row.gallery,
-		stock: row.stock,
-		importKey: row.importKey
+		importKey: row.importKey,
+		affiliateUrl: row.affiliateUrl,
+		merchant: row.merchant,
+		tags: row.tags
 	};
 }
 
@@ -249,7 +258,9 @@ function validArticle(raw: unknown): raw is ArticleContent {
 		optionalString(raw.seoTitle) &&
 		optionalString(raw.seoDescription) &&
 		// Absent in pre-BS-9 bundles; import treats undefined as null.
-		(raw.importKey === undefined || optionalString(raw.importKey))
+		(raw.importKey === undefined || optionalString(raw.importKey)) &&
+		// Absent in bundles exported before the affiliate tags.
+		(raw.tags === undefined || isStringArray(raw.tags))
 	);
 }
 
@@ -281,11 +292,14 @@ function validProduct(raw: unknown): raw is ProductContent {
 		(raw.status === 'draft' || raw.status === 'active' || raw.status === 'archived') &&
 		optionalString(raw.coverMediaId) &&
 		isStringArray(raw.gallery) &&
-		optionalInt(raw.stock) &&
 		// Absent in pre-BS-9 bundles; import treats undefined as null.
 		(raw.importKey === undefined || optionalString(raw.importKey)) &&
-		// Absent in bundles exported before FIX-12 (= the standard rate).
-		(raw.vatRateBp == null || isAllowedVatRateBp(raw.vatRateBp))
+		// The affiliate fields are absent in bundles exported by the shop.
+		(raw.affiliateUrl === undefined ||
+			raw.affiliateUrl === null ||
+			(typeof raw.affiliateUrl === 'string' && isHttpUrl(raw.affiliateUrl))) &&
+		(raw.merchant === undefined || typeof raw.merchant === 'string') &&
+		(raw.tags === undefined || isStringArray(raw.tags))
 	);
 }
 

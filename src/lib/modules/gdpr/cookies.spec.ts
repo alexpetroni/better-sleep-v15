@@ -4,7 +4,6 @@ import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { selectAnalyticsProvider } from '$lib/modules/analytics';
 import { CHAT_SESSION_COOKIE } from '$lib/modules/chat/server';
-import { CART_COOKIE } from '$lib/modules/shop';
 import { cookieMaxAge, cookieName as paraglideCookieName } from '$lib/paraglide/runtime';
 import { CONSENT_COOKIE, CONSENT_MAX_AGE_SECONDS } from './consent.ts';
 import { COOKIE_INVENTORY, isInventoriedCookie } from './cookies.ts';
@@ -29,7 +28,7 @@ describe('cookie inventory', () => {
 	it('stays in sync with the authoritative cookie-name constants', () => {
 		// The inventory duplicates server-only names as literals (it must stay
 		// client-importable); these assertions pin them to the real constants.
-		for (const name of [CART_COOKIE, CONSENT_COOKIE, CHAT_SESSION_COOKIE, paraglideCookieName]) {
+		for (const name of [CONSENT_COOKIE, CHAT_SESSION_COOKIE, paraglideCookieName]) {
 			expect(isInventoriedCookie(name), `"${name}" missing from COOKIE_INVENTORY`).toBe(true);
 		}
 		expect(isInventoriedCookie('better-auth.session_token')).toBe(true);
@@ -47,7 +46,6 @@ describe('cookie inventory', () => {
 		// An unknown identifier fails too: add it to KNOWN_NAME_CONSTANTS *and*
 		// the inventory (which puts it on the public cookie policy).
 		const KNOWN_NAME_CONSTANTS: Record<string, string> = {
-			CART_COOKIE,
 			CONSENT_COOKIE,
 			CHAT_SESSION_COOKIE
 		};

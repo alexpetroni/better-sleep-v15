@@ -135,10 +135,7 @@ const handleSettings: Handle = ({ event, resolve }) => {
 /**
  * Server-side protection for everything under /admin (except /admin/login):
  * anonymous → redirect to login; editor on an admin-only section → 403.
- * Session lookup is skipped entirely for public routes — except the fiscal
- * document downloads (/api/invoices/…), which serve BOTH audiences: staff by
- * session, customers by signed token. The route itself decides; the hook only
- * resolves who is asking.
+ * Session lookup is skipped entirely for public routes.
  */
 const handleAdminGuard: Handle = async ({ event, resolve }) => {
 	event.locals.user = null;
@@ -150,12 +147,7 @@ const handleAdminGuard: Handle = async ({ event, resolve }) => {
 	// there is no route to protect and the 404 answers it.
 	const pathname = routeIdPathname(event.route.id);
 	const isAdminPath = pathname === '/admin' || pathname.startsWith('/admin/');
-	// /api/shipments serves only staff (AWB labels), so it needs the session too.
-	if (
-		isAdminPath ||
-		pathname.startsWith('/api/invoices/') ||
-		pathname.startsWith('/api/shipments/')
-	) {
+	if (isAdminPath) {
 		const session = await getAuth().api.getSession({ headers: event.request.headers });
 		if (session && isStaffRole(session.user.role)) {
 			const { id, email, name, role } = session.user;

@@ -10,7 +10,8 @@
 // - `.initialData/topics.json` — `slug` is authoritative; `title`/`excerpt`
 //   are ENGLISH working copy and must NEVER reach a bundle.
 // - `scripts/article-meta.ro.json` — the committed Romanian editorial pass:
-//   excerpt + seoTitle + seoDescription per slug.
+//   excerpt + seoTitle + seoDescription per slug, plus the topic `tags`
+//   that select the affiliate ads shown in the article (may be empty).
 //
 // The script fails loudly on any gap: a topic without a file, a file without
 // a topic, a slug without meta, an empty/overlong meta field, or meta text
@@ -26,6 +27,7 @@ import {
 	staleGeneratedFiles,
 	updateGeneratedManifest
 } from '../src/lib/modules/content/generated-manifest.ts';
+import { normalizeTags } from '../src/lib/util/tags.ts';
 import { writeFileAtomic } from './atomic-write.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -53,6 +55,7 @@ interface ArticleMeta {
 	excerpt: string;
 	seoTitle: string;
 	seoDescription: string;
+	tags: string[];
 }
 
 function fail(message: string): never {
@@ -140,6 +143,11 @@ for (const topic of topics.toSorted((a, b) => a.id - b.id)) {
 		if (english) fail(`"${topic.slug}": ${field} contains an English sentence: "${english}"`);
 	}
 
+	const tags = normalizeTags(m.tags ?? []);
+	if (tags.join() !== (m.tags ?? []).join()) {
+		fail(`"${topic.slug}": tags must already be normalized (got ${JSON.stringify(m.tags)})`);
+	}
+
 	const publishedAt = new Date(
 		PUBLISHED_ANCHOR_MS - (topics.length - topic.id) * TWO_DAYS_MS
 	).toISOString();
@@ -163,7 +171,8 @@ for (const topic of topics.toSorted((a, b) => a.id - b.id)) {
 				status: 'published',
 				publishedAt,
 				seoTitle: m.seoTitle,
-				seoDescription: m.seoDescription
+				seoDescription: m.seoDescription,
+				tags
 			}
 		}
 	});

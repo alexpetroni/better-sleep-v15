@@ -7,7 +7,7 @@ import { subscribers } from '../crm/schema.ts';
 import { emailLog } from '../email/schema.ts';
 import { nurtureEnrollments, nurtureSequences } from '../nurture/schema.ts';
 import { quizResults, quizzes } from '../quiz/schema.ts';
-import { orders } from '../shop/schema.ts';
+import { orders } from '../../db/schema/legacy-commerce.ts';
 import { exportSubscriberData } from './export.ts';
 
 // Integration: the GDPR subject-access export behind `pnpm subscriber:export`

@@ -1,11 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { DEMO_PRODUCTS } from '../src/lib/modules/shop/seed-products.ts';
 
 // Accessibility gate (DoD): zero serious/critical axe violations on the
 // customer-facing pages. Runs on both site projects.
-
-const CEAI = DEMO_PRODUCTS[1];
 
 async function expectNoSeriousViolations(page: Page, context: string) {
 	const results = await new AxeBuilder({ page }).analyze();
@@ -56,13 +53,11 @@ test('quiz has no serious a11y violations', async ({ page }) => {
 	await expectNoSeriousViolations(page, '/quiz/evaluare-somn');
 });
 
-test('product page and cart have no serious a11y violations', async ({ page }) => {
-	await gotoHydrated(page, `/magazin/${CEAI.slug}`);
-	await expectNoSeriousViolations(page, `/magazin/${CEAI.slug}`);
-
-	await page.getByTestId('product-add-to-cart').click();
-	await expect(page).toHaveURL(/\/cos$/);
-	await expectNoSeriousViolations(page, '/cos (with one line)');
+test('an article carrying affiliate ads has no serious a11y violations', async ({ page }) => {
+	// A demo article whose tags overlap the seeded demo products' tags.
+	await gotoHydrated(page, '/blog/igiena-somnului-7-reguli');
+	await expect(page.getByTestId('affiliate-ad').first()).toBeVisible();
+	await expectNoSeriousViolations(page, '/blog/igiena-somnului-7-reguli (with ads)');
 });
 
 test('chat page and open widget have no serious a11y violations', async ({ page }) => {

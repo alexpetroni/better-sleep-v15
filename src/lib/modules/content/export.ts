@@ -7,7 +7,7 @@ import { articlePillars, articles } from '../blog/schema.ts';
 import { media, type MediaRow } from '../media/schema.ts';
 import type { Storage } from '../media/storage.ts';
 import { quizzes } from '../quiz/schema.ts';
-import { productPillars, products } from '../shop/schema.ts';
+import { productPillars, products } from '../affiliate/schema.ts';
 import {
 	CONTENT_BUNDLE_VERSION,
 	articleToContent,

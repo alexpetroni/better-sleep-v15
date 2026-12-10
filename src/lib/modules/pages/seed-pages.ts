@@ -34,22 +34,25 @@ export const DEFAULT_PAGES = [
 
 - **Adresa de email** — când te abonezi la newsletter sau ceri rezultatul unui chestionar pe email. Abonarea la newsletter se activează doar după confirmarea prin email (dublu opt-in).
 - **Răspunsurile la chestionare** — pentru a calcula și a-ți afișa rezultatul. Ele nu sunt asociate cu emailul tău decât dacă ni-l dai explicit.
-- **Datele comenzilor** — email și adresa de livrare, colectate de procesatorul de plăți la finalizarea unei comenzi. Nu stocăm date de card; plățile sunt procesate de Stripe.
 - **Conversațiile cu asistentul virtual** — mesajele din chat sunt păstrate cel mult 30 de zile, fără a fi asociate cu o identitate.
 
 ## Cookie-uri
 
-Folosim cookie-uri strict necesare (coșul de cumpărături, sesiunea de chat, sesiunea de administrare). Cookie-uri de analiză sau marketing se activează numai cu acordul tău, exprimat prin bannerul de consimțământ — în lipsa acordului nu se încarcă niciun script de analiză.
+Folosim cookie-uri strict necesare (sesiunea de chat, decizia ta de consimțământ, sesiunea de administrare). Cookie-uri de analiză sau marketing se activează numai cu acordul tău, exprimat prin bannerul de consimțământ — în lipsa acordului nu se încarcă niciun script de analiză.
 
 ## Cui transmitem date
 
-Folosim furnizori de servicii care prelucrează date în numele nostru: procesator de plăți (Stripe), serviciu de trimitere email (Resend), găzduire și stocare media. Nu vindem datele tale.
+Folosim furnizori de servicii care prelucrează date în numele nostru: serviciu de trimitere email (Resend), găzduire și stocare media. Nu vindem datele tale.
+
+## Linkuri afiliate
+
+Unele pagini afișează produse ale altor comercianți, marcate „Publicitate · link afiliat". Linkurile duc pe site-ul comerciantului; nu transmitem acestuia datele tale. Ce se întâmplă după ce ajungi acolo (cookie-uri, comandă, plată) este guvernat de politicile comerciantului respectiv.
 
 ## Cât timp păstrăm datele
 
 - Abonamente la newsletter: până la dezabonare sau la cererea de ștergere.
 - Rezultatele chestionarelor: până la cererea de ștergere a contului de abonat.
-- Comenzile: conform obligațiilor legale de arhivare contabilă.
+- Comenzile plasate pe o versiune anterioară a site-ului: conform obligațiilor legale de arhivare contabilă.
 - Conversațiile de chat: maximum 30 de zile.
 
 ## Drepturile tale
@@ -62,7 +65,7 @@ Ai și dreptul de a depune o plângere la Autoritatea Națională de Supravegher
 		id: 'seed-page-terms',
 		slug: TERMS_PAGE_SLUG,
 		title: 'Termeni și condiții',
-		seoDescription: 'Condițiile de utilizare a acestui site și a magazinului online.',
+		seoDescription: 'Condițiile de utilizare a acestui site și a linkurilor afiliate.',
 		bodyMd: `_Ultima actualizare: iulie 2026. Acest text este un model de lucru și trebuie revizuit de un consilier juridic înainte de lansare._
 
 ## Despre conținut
@@ -73,12 +76,12 @@ Conținutul acestui site (articole, chestionare, răspunsurile asistentului virt
 
 Rezultatele chestionarelor sunt orientative. Asistentul virtual este un sistem automat; răspunsurile lui pot fi incomplete sau inexacte și nu constituie recomandări medicale.
 
-## Magazin
+## Produse recomandate și linkuri afiliate
 
-- Prețurile sunt afișate în lei (RON) și includ TVA.
-- Plata se face online, prin Stripe; nu stocăm datele cardului.
-- Livrarea se face la adresa indicată la finalizarea comenzii.
-- Ai dreptul de retragere din contract în 14 zile de la primirea produselor, conform OUG 34/2014. Pentru retururi și rambursări, folosește adresa de contact a site-ului.
+- Acest site nu vinde produse. Unele pagini afișează produse ale altor comercianți, marcate „Publicitate · link afiliat".
+- Dacă cumperi printr-un astfel de link, putem primi un comision de la comerciant, fără niciun cost suplimentar pentru tine.
+- Comanda, plata, livrarea, garanția și dreptul de retragere se stabilesc exclusiv între tine și comerciant, conform termenilor acestuia.
+- Recomandările nu sunt sfat medical; discută cu medicul înainte de a lua suplimente.
 
 ## Proprietate intelectuală
 
@@ -98,7 +101,7 @@ Putem actualiza acești termeni; versiunea curentă este întotdeauna cea public
 
 ## Ce sunt cookie-urile
 
-Cookie-urile sunt fișiere text de mici dimensiuni stocate de browser la cererea unui site. Acest site folosește cookie-uri strict necesare pentru funcționare (coșul de cumpărături, decizia ta de consimțământ, sesiunea asistentului virtual și sesiunea de administrare pentru personal).
+Cookie-urile sunt fișiere text de mici dimensiuni stocate de browser la cererea unui site. Acest site folosește cookie-uri strict necesare pentru funcționare (decizia ta de consimțământ, sesiunea asistentului virtual și sesiunea de administrare pentru personal).
 
 Lista completă a cookie-urilor pe care le setăm — cu scopul și durata fiecăruia — este afișată automat în tabelul de mai jos și reflectă întotdeauna versiunea curentă a site-ului.
 
@@ -108,6 +111,6 @@ Scripturile de analiză nu se încarcă decât după acordul tău, exprimat prin
 
 ## Cum ștergi cookie-urile din browser
 
-Poți șterge oricând cookie-urile deja stocate din setările browserului tău (Ștergere date de navigare / Clear browsing data). Blocarea cookie-urilor strict necesare poate afecta funcționarea coșului de cumpărături.`
+Poți șterge oricând cookie-urile deja stocate din setările browserului tău (Ștergere date de navigare / Clear browsing data). Blocarea cookie-urilor strict necesare poate afecta funcționarea asistentului virtual și păstrarea deciziei tale de consimțământ.`
 	}
 ] as const;

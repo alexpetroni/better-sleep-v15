@@ -7,14 +7,12 @@
 	// the inventory itself against the source).
 	const PURPOSES: Record<CookieInventoryEntry['key'], () => string> = {
 		auth_session: m.cookie_purpose_auth_session,
-		cart: m.cookie_purpose_cart,
 		consent: m.cookie_purpose_consent,
 		chat_session: m.cookie_purpose_chat_session,
 		locale: m.cookie_purpose_locale
 	};
 	const LIFETIMES: Record<CookieInventoryEntry['key'], () => string> = {
 		auth_session: m.cookie_lifetime_auth_session,
-		cart: m.cookie_lifetime_cart,
 		consent: m.cookie_lifetime_consent,
 		chat_session: m.cookie_lifetime_chat_session,
 		locale: m.cookie_lifetime_locale

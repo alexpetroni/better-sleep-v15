@@ -142,19 +142,6 @@ describe('audited staff surfaces write one admin_audit row each', () => {
 		expect(rows[0].actor).toBe(ADMIN.email);
 	});
 
-	it('monthly orders/invoices zip export → "orders-export" with the month', async () => {
-		const mod = await import('./(shell)/orders/export/+server.ts');
-		const response = await mod.GET({
-			url: new URL('http://localhost/admin/orders/export?month=2026-01'),
-			locals: locals()
-		} as unknown as Parameters<(typeof mod)['GET']>[0]);
-		expect(response.status).toBe(200);
-
-		const rows = await auditRows('orders-export');
-		expect(rows).toHaveLength(1);
-		expect(rows[0].target).toBe('2026-01');
-	});
-
 	it('media delete → "media-delete" with the media id', async () => {
 		await db.insert(media).values({
 			id: 'audit-media',
