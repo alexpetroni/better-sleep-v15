@@ -15,6 +15,11 @@
 		"status": "active",
 		"coverMediaId": null,
 		"gallery": [],
-		"stock": 25
+		"affiliateUrl": "https://zenyth.ro/produse/bacopa-monnieri/",
+		"merchant": "zenyth.ro",
+		"tags": [
+			"memorie",
+			"concentrare"
+		]
 	}
 }

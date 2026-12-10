@@ -15,6 +15,9 @@
 		"status": "published",
 		"publishedAt": "2026-07-01T08:00:00.000Z",
 		"seoTitle": "ADHD și somnul: de ce creierul nu se oprește",
-		"seoDescription": "50-75% dintre adulții cu ADHD dorm prost, iar legătura trece prin dopamină și ceasul intern. De unde vin orele târzii de culcare și ce ajută concret."
+		"seoDescription": "50-75% dintre adulții cu ADHD dorm prost, iar legătura trece prin dopamină și ceasul intern. De unde vin orele târzii de culcare și ce ajută concret.",
+		"tags": [
+			"adhd"
+		]
 	}
 }

@@ -15,6 +15,11 @@
 		"status": "published",
 		"publishedAt": "2026-07-31T08:00:00.000Z",
 		"seoTitle": "De ce iarna dormi altfel decât vara",
-		"seoDescription": "Creierul ajustează ritmul circadian după durata luminii, nu după ceas. Ce se întâmplă când ignori semnalul sezonier și cum îți adaptezi programul realist."
+		"seoDescription": "Creierul ajustează ritmul circadian după durata luminii, nu după ceas. Ce se întâmplă când ignori semnalul sezonier și cum îți adaptezi programul realist.",
+		"tags": [
+			"ritm-circadian",
+			"lumina",
+			"melatonina"
+		]
 	}
 }

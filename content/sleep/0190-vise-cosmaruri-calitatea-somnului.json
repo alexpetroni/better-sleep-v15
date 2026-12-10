@@ -15,6 +15,10 @@
 		"status": "published",
 		"publishedAt": "2026-07-07T08:00:00.000Z",
 		"seoTitle": "Ce spun visele și coșmarurile despre somnul tău",
-		"seoDescription": "Amintirea detaliată a viselor indică adesea treziri din REM, nu somn adânc. Cum se leagă visele și coșmarurile de arhitectura somnului și ce poți regla."
+		"seoDescription": "Amintirea detaliată a viselor indică adesea treziri din REM, nu somn adânc. Cum se leagă visele și coșmarurile de arhitectura somnului și ce poți regla.",
+		"tags": [
+			"vise",
+			"somn-rem"
+		]
 	}
 }

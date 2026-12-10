@@ -15,6 +15,12 @@
 		"status": "active",
 		"coverMediaId": null,
 		"gallery": [],
-		"stock": 25
+		"affiliateUrl": "https://zenyth.ro/produse/b-complex-daily-60-capsule/",
+		"merchant": "zenyth.ro",
+		"tags": [
+			"vitamine-b",
+			"energie",
+			"stres"
+		]
 	}
 }

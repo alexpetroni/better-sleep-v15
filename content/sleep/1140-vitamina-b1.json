@@ -15,6 +15,12 @@
 		"status": "active",
 		"coverMediaId": null,
 		"gallery": [],
-		"stock": 25
+		"affiliateUrl": "https://zenyth.ro/produse/vitamina-b1/",
+		"merchant": "zenyth.ro",
+		"tags": [
+			"vitamine-b",
+			"energie",
+			"oboseala"
+		]
 	}
 }

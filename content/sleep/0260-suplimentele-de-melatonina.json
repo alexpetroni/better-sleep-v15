@@ -15,6 +15,11 @@
 		"status": "published",
 		"publishedAt": "2026-07-21T08:00:00.000Z",
 		"seoTitle": "Melatonina: doza corectă și ora corectă",
-		"seoDescription": "Luată la ora greșită, melatonina poate împinge ceasul biologic în direcția opusă. De ce 0,3-0,5 mg ajung și ce merită făcut înainte de prima pastilă."
+		"seoDescription": "Luată la ora greșită, melatonina poate împinge ceasul biologic în direcția opusă. De ce 0,3-0,5 mg ajung și ce merită făcut înainte de prima pastilă.",
+		"tags": [
+			"melatonina",
+			"adormire",
+			"ritm-circadian"
+		]
 	}
 }

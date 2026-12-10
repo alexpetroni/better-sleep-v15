@@ -15,6 +15,10 @@
 		"status": "published",
 		"publishedAt": "2026-08-16T08:00:00.000Z",
 		"seoTitle": "Cronotipurile sunt reale: matinal sau nocturn",
-		"seoDescription": "Sute de variante genetice îți setează ceasul intern, iar diferența dintre extreme poate fi de 4-6 ore. Ce poți muta realist și ce merită acceptat."
+		"seoDescription": "Sute de variante genetice îți setează ceasul intern, iar diferența dintre extreme poate fi de 4-6 ore. Ce poți muta realist și ce merită acceptat.",
+		"tags": [
+			"ritm-circadian",
+			"cronotip"
+		]
 	}
 }

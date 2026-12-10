@@ -15,6 +15,10 @@
 		"status": "published",
 		"publishedAt": "2026-07-15T08:00:00.000Z",
 		"seoTitle": "Când partenerul lucrează în ture de noapte",
-		"seoDescription": "Munca de noapte desincronizează orarul de lumină, mese și activitate al întregii locuințe. Cum se propagă perturbarea și ce protejează somnul amândurora."
+		"seoDescription": "Munca de noapte desincronizează orarul de lumină, mese și activitate al întregii locuințe. Cum se propagă perturbarea și ce protejează somnul amândurora.",
+		"tags": [
+			"munca-in-ture",
+			"ritm-circadian"
+		]
 	}
 }

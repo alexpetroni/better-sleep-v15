@@ -15,6 +15,9 @@
 		"status": "published",
 		"publishedAt": "2026-07-09T08:00:00.000Z",
 		"seoTitle": "Somnul în sarcină, trimestru cu trimestru",
-		"seoDescription": "De la somnolența din primul trimestru la trezirile din al treilea: ce se schimbă biologic în somn pe parcursul sarcinii și ce funcționează în fiecare etapă."
+		"seoDescription": "De la somnolența din primul trimestru la trezirile din al treilea: ce se schimbă biologic în somn pe parcursul sarcinii și ce funcționează în fiecare etapă.",
+		"tags": [
+			"sarcina"
+		]
 	}
 }

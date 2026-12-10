@@ -15,6 +15,12 @@
 		"status": "active",
 		"coverMediaId": null,
 		"gallery": [],
-		"stock": 25
+		"affiliateUrl": "https://zenyth.ro/produse/melatonin-3-mg/",
+		"merchant": "zenyth.ro",
+		"tags": [
+			"melatonina",
+			"adormire",
+			"ritm-circadian"
+		]
 	}
 }

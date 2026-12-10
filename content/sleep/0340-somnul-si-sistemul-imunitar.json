@@ -15,6 +15,9 @@
 		"status": "published",
 		"publishedAt": "2026-08-06T08:00:00.000Z",
 		"seoTitle": "Somnul și imunitatea: o noapte contează",
-		"seoDescription": "Cine doarme sub 6 ore răcește de 4 ori mai des după expunerea la virus, iar vaccinurile prind mai slab. Ce face somnul pentru apărarea imunitară."
+		"seoDescription": "Cine doarme sub 6 ore răcește de 4 ori mai des după expunerea la virus, iar vaccinurile prind mai slab. Ce face somnul pentru apărarea imunitară.",
+		"tags": [
+			"imunitate"
+		]
 	}
 }
