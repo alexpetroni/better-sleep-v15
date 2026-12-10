@@ -93,7 +93,7 @@ chatPersonaKey, email }`.
   stripping — keep script imports relative with explicit `.ts` extensions).
   Its final step imports the initial-content bundles from `content/` — see the
   `pnpm content:init` entry under CLI scripts.
-- **Modules**: `src/lib/modules/{blog,quiz,shop,chat,email,media,auth}/` with barrel
+- **Modules**: `src/lib/modules/{blog,quiz,shop,chat,email,media,auth}/` (`shop` → `affiliate` on branch `shopless`) with barrel
   `index.ts` each. ESLint `no-restricted-imports` forbids importing
   `$lib/modules/<name>/<anything deeper>` — cross-module imports go through the barrel,
   within a module use relative imports.
@@ -362,6 +362,17 @@ filename, mime, size}` (validates, returns `{key, uploadUrl}`) → browser PUTs
   `Pathname` union; `resolve(x as Pathname)` no longer typechecks (union
   defeats the overloads). Nav/config hrefs now cast to a single static route
   (`as '/'` / `as '/admin'`) — value is unchanged at runtime.
+
+## Affiliate products (branch `shopless`, 2026-12-10)
+
+On the `shopless` branch the shop below no longer exists. `modules/affiliate`
+replaces `modules/shop`: products are outbound affiliate links with `tags`,
+and articles carry `tags`. `/blog/[slug]` renders the products that share a tag
+as labelled `rel="sponsored"` ads (inline + end strip). Orders, invoices,
+shipping, Stripe, `/magazin` and `/cos` are gone. The legacy tables stay
+declared in `src/lib/db/schema/legacy-commerce.ts`. Design:
+`src/lib/modules/affiliate/README.md`; what changed and what was deferred:
+`docs/STATE.md` § "Shopless". The section below describes `main`.
 
 ## Shop (Phase 5)
 
