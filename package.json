@@ -36,6 +36,7 @@
 		"chat:prune": "node scripts/chat-prune.ts",
 		"media:blurhash": "node scripts/media-blurhash.ts",
 		"content": "node scripts/content.ts",
+		"advertiser:catalog": "node scripts/advertiser-catalog.ts",
 		"articles:from-initialdata": "node scripts/articles-from-initialdata.ts",
 		"content:init": "node scripts/content.ts import-dir",
 		"products:from-initialdata": "node scripts/products-from-initialdata.ts",

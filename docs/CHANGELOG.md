@@ -5,6 +5,245 @@ records what that phase built, its verification results and what it
 deliberately deferred. For the current picture read `docs/STATE.md` (short),
 `docs/ARCHITECTURE.md`, `docs/RUNBOOK.md` and `docs/TESTING.md`.
 
+## Article cover photos — one graded CC0 set for the 40 articles (2026-12-11)
+
+**What changed**
+
+- **`.initialData/article-images/`** (new) holds `<slug>.jpg` for each
+  article, plus `credits.json`: the Romanian alt text, the blurhash, and the
+  record of each photo (title, author, source page, licence, original URL).
+  The treatment is described in its `about` field.
+  - All photos are **CC0** (public-domain dedication; no attribution
+    needed). They come from the Openverse API, filtered to `license=cc0` and
+    the StockSnap / Rawpixel sources. 32 are StockSnap, 8 are Rawpixel.
+    Unsplash's site search could not be used from here.
+  - The direction: quiet, warm, natural-light scenes (beds, linen, windows,
+    tea, hands, night skies), no clinical or "smiling stock" imagery. Each
+    photo is cropped to 16:10 at 960×600, then graded the same way:
+    saturation ×0.78, contrast ×0.96, then levels from rgb(34,26,20) to
+    rgb(250,243,230). That is ~55 KB per photo, 2.2 MB in all.
+- **`pnpm articles:from-initialdata`** now embeds the cover in each bundle
+  (`media[0]` plus `coverMediaId`). It fails if an article has no cover, a
+  cover has no article, the alt text is empty, or the file is not a JPEG.
+  - The media id is derived from the slug and the bytes, and the key follows
+    `mediaKeyFor` (`uploads/2026/12/<slug>-<id8>.jpg`). Replacing a photo
+    therefore creates a new immutable key, as the importer requires, and
+    reruns are byte-identical.
+  - All 40 article bundles are regenerated (`content/sleep` is now 3.3 MB).
+- **`sleep-content.spec`**: a new test checks that every imported article
+  has its own cover row (JPEG, 960×600, alt text, blurhash, unique key) and
+  that the bytes are in the bucket.
+
+**Deferred**
+
+- **Production.** The import is create-only, so the articles already in the
+  production DB do not get their covers from a plain seed. Someone has to
+  run `pnpm content import-dir content/sleep --overwrite` against
+  production deliberately. Not run from here.
+- **Resolution.** The CC0 sources serve about 1000 px wide, so the photos
+  are 960 px. That is sharp on cards and normal screens, and slightly soft
+  on the article header on retina screens. Higher-resolution originals
+  would have to be downloaded by hand from the StockSnap pages listed in
+  `credits.json`, then put through the same grade.
+- The landing page and the `/somn` pillar page do not use covers (unchanged).
+
+**Verification (2026-12-11, local 5434 stack only)**
+
+- `pnpm lint`: pass. `pnpm check`: 0 errors / 0 warnings.
+- `pnpm test:unit`: 129 files, 1117 passed, 4 skipped, 1 failed. The failure
+  is the same pre-existing `hooks.server.spec` HSTS test (root `.env`).
+- Both builds exit 0.
+- Built node server on a fresh local DB (`better_adsim_smoke`, dropped
+  afterwards): `seed:base` imports the 40 covers. On `/blog`, 9 card images
+  load and none are broken. The article header shows the cover with its alt
+  text from local MinIO. Screenshots checked, no console errors.
+
+## Advertiser simulator — article ads from an advertiser API (2026-12-10)
+
+**What changed**
+
+- **`src/lib/modules/advertiser/`** (new) holds the protocol, the matching
+  engine and the providers.
+  - **Protocol v1** (`protocol.ts`): `GET {base}/v1/ads?tags=…&exclude=…
+    &limit=1|2&placement=…&publisher=…` returns `{version, requestId,
+    advertiser, offers[]}`. Responses are validated as untrusted
+    (`parseAdResponse`).
+  - **Matching** (`match.ts`, pure): brand-safety `exclude`, then an
+    inverse-frequency tag score, normalised by product breadth (`tags^¼`).
+    No two offers from one product line. The second offer only appears if it
+    scores at least half the first. Out-of-stock products are skipped. Links
+    get `utm_source=<domain>&utm_medium=affiliate&utm_content=<placement>`.
+  - **Providers**: `mock` (default; in process) and `http` (`ADVERTISER_API_URL`,
+    optional bearer key, 1.5 s timeout). The HTTP provider never throws: any
+    failure means no ads. Boot rejects `http` without a URL, and rejects an
+    unknown kind.
+- **The catalogue.**
+  - The source is `.initialData/advertiser/zenyth-shop-2026-12-10.json`, a
+    one-time capture of all 15 zenyth.ro shop pages: 164 products with
+    name, link, blurb, packshot and the shop's own taxonomy (health
+    problems, categories, ingredients).
+  - `scripts/advertiser-tag-map.json` maps that taxonomy to the site's tags,
+    with per-product overrides. For example, Black Cohosh is not a sleep
+    product for us, and SinusHelp is tagged to the mouth-breathing articles.
+  - `pnpm advertiser:catalog` writes `src/lib/modules/advertiser/mock-catalog.json`:
+    159 products. 4 are left out because they map to no site tag, and the
+    pill organiser is excluded.
+- **Article tags.** I enriched `scripts/article-meta.ro.json` so every
+  non-sensitive article has something to match (`congestie-nazala`,
+  `alergii`, `electroliti`, `vitamina-d`, `durere-de-spate`, `inima`, `zinc`
+  and a few more), then regenerated the 40 article bundles.
+- **Article page.** It now calls `getAdvertiser().match()` with
+  `site.adBlockedTags` (`sarcina`, `copii`, `adhd`, `canabis`) and limit 2:
+  one offer goes inline, one at the end.
+  - `AffiliateAd.svelte` renders the advertiser's packshot.
+  - CSP `img-src` gains the advertiser image origin: the mock catalogue's
+    origin by default, `ADVERTISER_IMAGE_ORIGIN` to override, `none` to turn
+    pictures off.
+  - `listAdsForTags` and `rankAds`, the DB matcher, are removed. The products
+    table now feeds only the night map.
+- **`/api/advertiser/v1/ads`**: the simulated advertiser over HTTP. It is
+  public, read-only catalogue data, served with `no-store`.
+- **`/admin/advertiser`** (staff, new nav entry "Simulator reclame") shows
+  three things:
+  - every article with the tags it sends and the offers it gets (scores,
+    matched tags, links, packshots); blocked topics are flagged;
+  - a free-form request box showing the equivalent API call and the raw JSON;
+  - the tag vocabulary, with article and product counts per tag.
+- **Result on the real corpus.** All 36 non-sensitive articles get 1–2
+  offers; the 4 sensitive ones get none. Examples:
+  - melatonin article → Melatonină 3 mg
+  - glycine article → Glicină 1000 mg + GABA
+  - mouth-breathing article → SinusHelp + Quercetină Bromelaină
+  - perimenopause article → Black Cohosh + Vitex
+  - hydration article → Cârcel Complex + Base Powder
+  - altitude article → Cordyceps
+
+**Deferred**
+
+- The affiliate programme's own tracking id (see Next 6).
+- Click tracking, and a real network's reporting.
+- Refreshing the snapshot (rerun the capture, then `pnpm advertiser:catalog`).
+
+**Verification (2026-12-10, against the local 5434 stack, never the root `.env`)**
+
+- `pnpm lint`: pass. `pnpm check`: 0 errors / 0 warnings in both projects.
+  The Svelte autofixer reports no issues on the new page or the ad card.
+- `pnpm test:unit`: 128 files, 1113 passed, 4 skipped, 1 failed. The
+  failure is `hooks.server.spec` HSTS, the same pre-existing failure as on
+  `main`, caused by the https `PUBLIC_SITE_URL` in the root `.env`. New
+  specs: advertiser `match`, `protocol`, `provider` (selection, mock,
+  catalogue invariants, HTTP client with fake fetch), the
+  `/admin/advertiser` load, and a real-corpus test in `sleep-content.spec`.
+- Both builds (`pnpm build`, `DEPLOY_TARGET=vercel DB_DRIVER=neon pnpm build`)
+  exit 0.
+- Built node server on a fresh local DB (`better_adsim_smoke`, dropped
+  afterwards):
+  - `/api/advertiser/v1/ads` answers as documented;
+  - the article pages show 1–2 ads with packshots (0 on sensitive articles);
+  - CSP `img-src` includes `https://zenyth.ro`;
+  - screenshots checked, no console errors.
+- Playwright (blog, security, a11y, landing, funnel): 12 passed, 6 failed;
+  all 6 failures are pre-existing. 5 are axe `color-contrast` on the footer's
+  "© Better Sleep" line and on quiz text; neither line is touched by this
+  branch, and the ad cards are clean. 1 is the HSTS assertion (root `.env`).
+  `e2e/landing.e2e.ts` now imports `night-map.ts` directly; the barrel
+  re-exports a `.svelte` file, which Playwright cannot load. The blurhash
+  CSP test now uses the demo article's cover.
+
+## Shopless — affiliate products instead of a shop (2026-12-10)
+
+Asked for: "the site will not have a shop by itself, it will show affiliate
+products. Based on the article tags and a list of products with same tags,
+they will be inserted in the page as adds."
+
+### What changed
+
+- **Migration 0029** (`drizzle/0029_affiliate_tags.sql`, additive):
+  `articles.tags text[]`, `products.affiliate_url`, `products.merchant`,
+  `products.tags text[]` + GIN index `products_tags_gin_idx`. The tables are
+  small, so the index is a plain `CREATE INDEX` (`docs/MIGRATIONS.md`).
+- **New module `modules/affiliate`** replaces `modules/shop`: schema
+  (the `products` table, shop columns kept as LEGACY), `service.ts`
+  (CRUD, `listAdsForTags` via `&&` overlap, `activeNightMapLinks`), pure
+  `ads.ts` (`rankAds`, `splitHtmlForAd`, `placeAds`), `blurb.ts`,
+  `night-map.ts`, `AffiliateAd.svelte`. `$lib/util/tags.ts` normalises tags;
+  `$lib/util/url.ts` is the shared http(s) check.
+- **Article page** (`/blog/[slug]`): the body is split for the inline ad, and
+  an end strip with a heading and disclosure is added. `/admin/articles/[id]` has a tags field.
+- **Admin products** became affiliate editing: link, merchant, status, tags,
+  description, cover, pillars, and a "placeable" badge. Orders are gone from the
+  nav, the dashboard, `ADMIN_ONLY_SECTIONS` and the audit actions.
+- **Content**: `scripts/article-meta.ro.json` and
+  `scripts/product-descriptions.ro.json` carry tags. Both generators were re-run,
+  so the 40 article bundles carry `tags` and the 33 product bundles carry
+  `affiliateUrl` / `merchant` / `tags` with no stock. Sensitive topics
+  (pregnancy, children, ADHD, cannabis) got no supplement tags, so they show
+  no ads. The bundle format refuses the legacy shop keys.
+- **Removed**: `modules/shop`, `modules/invoice`, `/magazin`, `/cos`,
+  `/admin/orders`, `/api/stripe`, `/api/invoices`, `/api/shipments`, the
+  `shipment-sync` / `efactura-submit` crons (also from `vercel.json`),
+  `server/cart.ts`, the `efactura:requeue` / `storage:fiscal-migrate`
+  scripts, the Stripe / courier / ANAF / `S3_INVOICE_BUCKET` env and their
+  boot / launch-check rules, the fiscal privacy probe, the cart cookie,
+  the order / invoice / shipping email templates, the `invoice.*` / `shop.*`
+  settings (with the auto-migrated VAT-schedule warning), the
+  `order-paid` nurture sequence, `util/vat-rates.ts`, ~190 message keys, and
+  the deps `stripe`, `pdf-lib`, `@pdf-lib/fontkit`, `fast-xml-parser`, `unpdf`.
+  The CSP `form-action` is now `'self'` only.
+- **Kept on purpose**: the orders / shipments / refunds / invoice tables are
+  declared in `src/lib/db/schema/legacy-commerce.ts`, so drizzle generates no
+  DROP. Fiscal rows are append-only, and an older deployment may hold some.
+  GDPR erase / export still anonymise and export them. The `company.*`
+  settings stay, because the legal identity block needs them.
+- **Sitemap**: no product URLs (products have no pages any more).
+
+### Deferred
+
+- **Backup and CI still know the fiscal bucket**: `scripts/backup.sh`,
+  `.github/workflows/backup.yml`, `deploy/sites.json` `fiscalBucket` and the
+  `ci.yml` env (`S3_INVOICE_BUCKET`, `COURIER_PROVIDER`, `STRIPE_SECRET_KEY`).
+  These are harmless to the app, and `migrate-workflow.spec.ts` /
+  `backup-script.spec.ts` pin them. Retiring them is a separate infra change.
+- **Legacy columns and tables**: drop them in a later, deliberate migration
+  once no deployment holds shop data (fiscal retention first).
+- **Click tracking** of affiliate links (an `/out/<slug>` redirect with a
+  counter) was not built. The links go straight to the merchant.
+- **The docs still describe the shop**: `ARCHITECTURE.md` § Shop, `DEPLOYMENT.md`,
+  `LAUNCH-CHECKLIST.md` and `RUNBOOK.md` were not rewritten. `ARCHITECTURE.md`
+  carries a pointer to this section.
+
+### Verification
+
+Run on this box against the local compose stack only: Postgres 5434 and MinIO
+9010, with `DATABASE_URL` / `S3_*` overridden, never the production values in
+`.env`.
+
+- `pnpm lint` clean; `pnpm check` 0 errors 0 warnings (web + formcomp); the
+  e2e files type-check with `tsc` (not part of `pnpm check`).
+- `pnpm test:unit`: web 125 files, 1094 passed, 4 skipped, **1 failed**:
+  `hooks.server.spec.ts` "sets the header set…" expects no HSTS, but `.env`
+  `PUBLIC_SITE_URL` is https. A clean `main` worktree under the same env fails
+  the same single test (152 files, 1467 passed, 1 failed). So the branch adds
+  no failure, and the env causes the HSTS one. formcomp: 9 files, 146 passed.
+- `pnpm audit --prod --audit-level=high` **fails on `main` as well**: advisories
+  published since BS-11 (better-auth incl. a critical, SvelteKit form-data DoS,
+  devalue, undici, cross-spawn, zod…). `main` has 51 findings (18 high, 2
+  critical) and this branch 49, because removing `stripe` / `pdf-lib` / … took
+  two away. Upgrading those dependencies is a separate task.
+- Builds: `pnpm build` (adapter-node) and
+  `DEPLOY_TARGET=vercel DB_DRIVER=neon pnpm build` both exit 0.
+- Smoke on the built node server (fresh local DB, `db:migrate` → `storage:init`
+  → `db:seed` → `content:init content/sleep`: 73 imported, 0 failed):
+  `/`, `/blog`, three articles, `/sanatate/somn`, `/quiz/arhetip-somn`,
+  `/pagini/termeni-si-conditii`, `/sitemap.xml`, `/admin/login` and `/api/health`
+  answer 200, and `/magazin` and `/cos` answer 404. The melatonin article shows
+  `melatonin-3-mg` inline plus `melatonin-forte-10-mg` and
+  `glicina-1000-mg-60-capsule` at the end; the glycine article shows 4 ads; the
+  pregnancy article shows none. The landing has 11 night-map chips, each an
+  `https://zenyth.ro/produse/…` link with `rel="sponsored noopener noreferrer"`.
+- Not run: `pnpm test:e2e` (Playwright suite; updated, not executed here) and
+  `pnpm test:neon`.
+
 ## BS-11 — upstream sync: merge FIX-9…FIX-18, formComp 0.4.0 (2026-09-07)
 
 Plan: `docs/phases/BS-11-UPSTREAM-SYNC.md`. Commits: the merge `cd0b58f`,

@@ -12,23 +12,27 @@ to another merchant's page, placed where the reader's topic matches it.
   additive. They are unused and excluded from content bundles.
 - **Placeable** means `status = 'active'`, an affiliate URL is set and the
   product is tagged to a pillar the site activates (`placeable()` in
-  `service.ts`). A product without a link never appears anywhere.
+  `service.ts`). A product without a link never appears anywhere. Since the
+  advertiser simulator, the products table feeds only the landing night
+  map.
 - **Tags** are normalised by `$lib/util/tags` (slugified, deduped, ≤ 20 × 40
   chars). Articles carry the same `tags` column, so editors type tags in
   `/admin/articles/[id]` and `/admin/products/[id]`.
-- **Matching** (`listAdsForTags`): Postgres `products.tags && article.tags`
-  (overlap), then `rankAds` orders by the number of shared tags (most first),
-  then by name. No shared tag means no ad. Sensitive topics (pregnancy,
-  children, ADHD, cannabis) get no supplement tags in
-  `scripts/article-meta.ro.json`, so they show no ads.
-- **Placement** (`splitHtmlForAd`, `placeAds`): the best match goes inline
+- **Article ads come from the advertiser** (`$lib/modules/advertiser`), not
+  from this table. The article page sends the article's tags to
+  `getAdvertiser().match()` and gets 1–2 offers, each linking to the
+  advertiser's product page with tracking parameters. Brand-safety tags
+  (`adBlockedTags` in the site config: pregnancy, children, ADHD, cannabis)
+  mean no ad.
+- **Placement** (`splitHtmlForAd`, `placeAds`): the first offer goes inline
   before the middle `<h2>` of the article (only when the body has at least
-  two); up to 3 more go into the end-of-article strip with the disclosure.
+  two); the second goes into the end-of-article strip with the disclosure.
 - **Rendering** (`AffiliateAd.svelte`): every card is labelled
   "Publicitate · link afiliat" and links with
   `rel="sponsored noopener noreferrer" target="_blank"`. No price is shown,
-  because a captured price goes stale on someone else's site. The blurb is
-  the description's first sentences (`adBlurb`, ≤ 160 chars).
+  because a captured price goes stale on someone else's site. The picture is
+  the advertiser's packshot (`imageUrl`, only from the origin CSP allows) or
+  a media-library cover. The blurb is shortened by `adBlurb` (≤ 160 chars).
 - **Landing night map** (`night-map.ts`): the 11 hand-picked SKUs are
   filtered to placeable products, and each chip links out to its affiliate
   URL (`activeNightMapLinks`).

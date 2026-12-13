@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { ARCHETYPE_PAGES } from '../src/lib/modules/quiz/index.ts';
-import { NIGHT_MAP_SKUS, NIGHT_SEGMENT_KEYS } from '../src/lib/modules/affiliate/index.ts';
+import { NIGHT_MAP_SKUS, NIGHT_SEGMENT_KEYS } from '../src/lib/modules/affiliate/night-map.ts';
 
 // BS-5 landing gate: the ten deck blocks (and ONLY those — Authority and
 // Testimonials are deliberately absent), the hero CTA into the quiz, the

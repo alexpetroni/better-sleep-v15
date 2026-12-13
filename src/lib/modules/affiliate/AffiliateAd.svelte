@@ -28,6 +28,18 @@
 				? 'aspect-[8/5] sm:aspect-auto sm:w-56 sm:shrink-0'
 				: 'aspect-[8/5]'}"
 		/>
+	{:else if ad.imageUrl}
+		<!-- The advertiser's own packshot (a bottle on white): contained, not cropped. -->
+		<img
+			src={ad.imageUrl}
+			alt=""
+			loading="lazy"
+			decoding="async"
+			data-testid="affiliate-ad-image"
+			class="w-full bg-white object-contain p-3 {variant === 'inline'
+				? 'aspect-[8/5] sm:aspect-auto sm:w-56 sm:shrink-0'
+				: 'aspect-[8/5]'}"
+		/>
 	{/if}
 	<div class="flex flex-col gap-2 p-5">
 		<p class="text-[11px] font-bold tracking-[0.14em] text-(--color-ink)/60 uppercase">

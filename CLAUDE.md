@@ -8,7 +8,7 @@ better-base's FIX-* phases and betterSleep's BS-* phases — is
 `docs/CHANGELOG.md`.
 
 This repository is the **betterSleep** product on the better-base platform:
-one site (`SITE_ID=sleep`, `bettersleep.ro`), one locale (`ro`), synced with
+one site (`SITE_ID=sleep`, `somnulconteaza.ro`, displayed as "Somnul Contează"), one locale (`ro`), synced with
 upstream `feat/vercel-neon` up to FIX-18 (BS-11, 2026-09-07).
 
 ## Boundary rules that reviewers check

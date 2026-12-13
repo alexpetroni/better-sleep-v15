@@ -1,0 +1,7344 @@
+{
+	"source": "https://zenyth.ro/shop/ (pages 1-15, listing markup: name, link, promo blurb, image, WooCommerce taxonomy classes)",
+	"capturedAt": "2026-12-10",
+	"advertiser": {
+		"id": "zenyth",
+		"name": "zenyth.ro",
+		"origin": "https://zenyth.ro"
+	},
+	"products": [
+		{
+			"name": "Vitamin D3 Junior 500 UI Spray, 25 ml",
+			"url": "https://zenyth.ro/produse/vitamin-d3-junior-500-ui-spray-25-ml/",
+			"blurb": "Vitamin D3 Junior 500 UI Spray este un supliment alimentar cu vitamina D3, solubilizată în MCT din ulei de cocos. Un puf conține 500 UI (12,5 mcg) vitamina D3. Flacon de 25 ml, 125 pufuri.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/new-rb.png",
+			"ingredients": [],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"dermatita-atopica-si-eczeme",
+				"imunitate-scazuta",
+				"raceala-si-gripa"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"sanatatea-muschilor",
+				"oase-sanatoase",
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"copii",
+				"vitamine",
+				"vitamina-d"
+			],
+			"shopTags": [
+				"mtc",
+				"produs-nou",
+				"nw",
+				"ulei",
+				"vitamine"
+			],
+			"inStock": true
+		},
+		{
+			"name": "PQQ Active 10 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/pqq-active-10-mg-60-capsule/",
+			"blurb": "",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/new-rb.png",
+			"ingredients": [
+				"pqq"
+			],
+			"healthProblems": [
+				"antiaging",
+				"brain-fog",
+				"energie",
+				"epuizare",
+				"inflamatie",
+				"lipsa-de-atentie-si-concentrare",
+				"memorie-slaba",
+				"oboseala-cronica",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului"
+			],
+			"categories": [
+				"antioxidanti",
+				"memorie-concentrare",
+				"lipsa-energie-oboseala",
+				"memorie",
+				"concentrare",
+				"sistem-cardiovascular",
+				"inima",
+				"longevitate"
+			],
+			"shopTags": [
+				"antioxidant",
+				"blackfriday",
+				"energie-celulara",
+				"mitocondrii",
+				"produs-nou",
+				"nw",
+				"pqq",
+				"sanatatea-creierului",
+				"sanatatea-inimii",
+				"sistem-nervos",
+				"stres-oxidativ"
+			],
+			"inStock": true
+		},
+		{
+			"name": "ParaHerb Complex, 60 capsule",
+			"url": "https://zenyth.ro/produse/paraherb-complex-60-capsule/",
+			"blurb": "ParaHerb Complex susține echilibrul digestiv și procesul natural de eliminare a paraziților intestinali. Formulă originală ce contribuie la sănătatea microbiomului și la detoxifierea organismului. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/new-rb.png",
+			"ingredients": [],
+			"healthProblems": [
+				"balonare",
+				"detoxifiere",
+				"disconfort-gastric",
+				"gastrita",
+				"gaze-intestinale",
+				"indigestie",
+				"inflamatie",
+				"sibo",
+				"sindromul-intestinului-iritabil",
+				"tranzit-lent"
+			],
+			"categories": [
+				"sistem-digestiv"
+			],
+			"shopTags": [
+				"blackfriday",
+				"deparazitare",
+				"produs-nou",
+				"nw",
+				"paraziti"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Cârcel Complex Magtein, 30 capsule",
+			"url": "https://zenyth.ro/produse/carcel-complex-30-capsule/",
+			"blurb": "Cârcel Complex Magtein, formulă unică cu trei forme de magneziu, electroliți, taurină și vitamina B6, pentru susținerea funcției neuromusculare și în caz de crampe musculare. Susține echilibrul electrolitic, metabolismul energetic și reducerea oboselii. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/new-rb.png",
+			"ingredients": [],
+			"healthProblems": [
+				"carcei",
+				"crampe-musculare",
+				"energie",
+				"epuizare",
+				"sanatatea-creierului"
+			],
+			"categories": [
+				"sanatatea-muschilor",
+				"sportivi",
+				"minerale",
+				"magneziu"
+			],
+			"shopTags": [
+				"carcei",
+				"carcel",
+				"crampe-musculare",
+				"electroliti",
+				"energie",
+				"minerale",
+				"produs-nou",
+				"nw",
+				"saruri-minerale"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Complex de săruri minerale și electroliți Base Powder, 150 g pulbere",
+			"url": "https://zenyth.ro/produse/base-powder/",
+			"blurb": "Base Powder este un complex de săruri minerale alcalinizante care susține echilibrul acido-bazic al organismului, aportul de electroliți și funcționarea normală a proceselor metabolice. 150 g pulbere",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/new-rb.png",
+			"ingredients": [
+				"calciu",
+				"magneziu"
+			],
+			"healthProblems": [
+				"carcei",
+				"crampe-musculare",
+				"energie",
+				"picioare-grele",
+				"picioare-obosite",
+				"reflux-gastroesofagian"
+			],
+			"categories": [
+				"sanatatea-muschilor",
+				"digestie",
+				"metabolism",
+				"sportivi",
+				"minerale"
+			],
+			"shopTags": [
+				"alcalinizant",
+				"blackfriday",
+				"electroliti",
+				"energie",
+				"minerale",
+				"produs-nou",
+				"nw",
+				"saruri-minerale"
+			],
+			"inStock": true
+		},
+		{
+			"name": "L-Teanină 100 mg, 90 capsule",
+			"url": "https://zenyth.ro/produse/l-teanina-100-mg-90-capsule/",
+			"blurb": "L-Teanină 100 mg, extract de ceai verde cu 98% L-teanină. Îmbunătățește concentrarea, activitatea cerebrală și reduce stresul. 90 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/new-rb.png",
+			"ingredients": [
+				"l-teanina"
+			],
+			"healthProblems": [
+				"anxietate",
+				"lipsa-de-atentie-si-concentrare",
+				"memorie-slaba"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"concentrare",
+				"echilibru-emotional",
+				"stres-somn",
+				"adaptogene",
+				"anxietate",
+				"stres"
+			],
+			"shopTags": [
+				"adaptogen",
+				"anxietate",
+				"blackfriday",
+				"imunitate",
+				"produs-nou",
+				"nw",
+				"somn",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Magneziu Citrat 1200 mg, 90 capsule",
+			"url": "https://zenyth.ro/produse/magneziu-citrat-1200-mg-90-capsule/",
+			"blurb": "Magneziu Citrat 1200 mg pentru relaxare nervoasă și musculară. Reduce oboseala, anxietatea și stresul. Util în constipație și hipoaciditate gastrică. 90 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/new-rb.png",
+			"ingredients": [
+				"magneziu"
+			],
+			"healthProblems": [
+				"anxietate",
+				"constipatie",
+				"crampe-musculare",
+				"oboseala-cronica",
+				"stres"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"sanatatea-muschilor",
+				"oase-sanatoase",
+				"sistem-digestiv",
+				"constipatie",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"lipsa-energie-oboseala",
+				"echilibru-emotional",
+				"stres-somn",
+				"anxietate",
+				"astenie",
+				"stres",
+				"sistem-cardiovascular",
+				"inima",
+				"sportivi",
+				"minerale",
+				"magneziu"
+			],
+			"shopTags": [
+				"antistres",
+				"anxietate",
+				"astenie",
+				"blackfriday",
+				"colesterol",
+				"constipatie",
+				"gama-magneziu",
+				"magneziu",
+				"produs-nou",
+				"nw",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-inimii",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Hair & Nails Complex, 30 capsule",
+			"url": "https://zenyth.ro/produse/hair-nails-complex-30-capsule/",
+			"blurb": "Hair & Nails Complex susține sănătatea și rezistența părului, unghiilor și pielii, printr-o formulă unică ce contribuie la formarea keratinei, oferă protecție antioxidantă și aport de nutrienți esențiali. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/new-rb.png",
+			"ingredients": [
+				"zinc"
+			],
+			"healthProblems": [
+				"caderea-parului",
+				"unghii-fragile"
+			],
+			"categories": [
+				"produse-frumusete",
+				"piele-par-si-unghii"
+			],
+			"shopTags": [
+				"antioxidant",
+				"frumusete",
+				"produs-nou",
+				"nutritie-pentru-piele",
+				"nw",
+				"par",
+				"par-si-unghii",
+				"piele",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Crom picolinat 200 mcg, 60 capsule",
+			"url": "https://zenyth.ro/produse/chromium-picolinate/",
+			"blurb": "",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/new-rb.png",
+			"ingredients": [],
+			"healthProblems": [
+				"apetit-crescut",
+				"glicemie-marita",
+				"kilograme-in-plus",
+				"rezistenta-la-insulina",
+				"supraponderalitate"
+			],
+			"categories": [
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"metabolism",
+				"rezistenta-insulina",
+				"control-glicemie",
+				"sportivi",
+				"minerale"
+			],
+			"shopTags": [
+				"glicemie",
+				"metabolism",
+				"produs-nou",
+				"nw",
+				"rezistenta-la-insulina",
+				"slabire"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Colostru 650 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/colostrum-60-capsule/",
+			"blurb": "Colostru 650 mg pentru susținerea imunității, regenerării musculare și protecția sistemului digestiv. Contribuie la echilibrul mental și vitalitate. Luptă natural împotriva infecțiilor și reduce inflamația. 60 capsule",
+			"image": "https://zenyth.ro/wp-content/uploads/2025/11/Colostrum-–-Cu-reflexie.webp",
+			"ingredients": [
+				"colostru"
+			],
+			"healthProblems": [
+				"imunitate-scazuta",
+				"leaky-gut",
+				"raceala-si-gripa"
+			],
+			"categories": [
+				"imunitate",
+				"sistem-digestiv",
+				"copii"
+			],
+			"shopTags": [
+				"back-to-school",
+				"digestie",
+				"flora-intestinala",
+				"imunitate",
+				"inflamatie",
+				"leaky-gut",
+				"nw",
+				"piele",
+				"recuperare"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Magneziu Malat Optimum 1000 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/magnesium-malate-optimum-30-capsule/",
+			"blurb": "Magneziu Malat Optimum 1000 mg susține energia celulară, funcția musculară și metabolismul normal. Indicat în dureri cronice și fibromialgie. Ingredient fully reacted, cu absorbție și toleranță digestivă ridicată. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2025/11/Magnesium-Malate-Optimum-–-Cu-reflexie.webp",
+			"ingredients": [
+				"magneziu"
+			],
+			"healthProblems": [
+				"anxietate",
+				"durere-de-cap",
+				"durere-de-spate",
+				"energie",
+				"migrene",
+				"oboseala-cronica",
+				"picioare-nelinistite",
+				"picioare-obosite",
+				"sanatatea-creierului",
+				"stres",
+				"tinitus",
+				"tulburari-de-somn",
+				"vertij"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"sanatatea-muschilor",
+				"memorie-concentrare",
+				"lipsa-energie-oboseala",
+				"relaxare",
+				"minerale",
+				"magneziu"
+			],
+			"shopTags": [
+				"anxietate",
+				"blackfriday",
+				"energie",
+				"magneziu",
+				"nw",
+				"oboseala",
+				"sistem-muscular",
+				"sistem-nervos",
+				"somn",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Lactoferină 200 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/lactoferrin-30-capsule/",
+			"blurb": "",
+			"image": "https://zenyth.ro/wp-content/uploads/2025/11/Lactoferrin-–-Cu-reflexie.webp",
+			"ingredients": [
+				"lactoferina"
+			],
+			"healthProblems": [
+				"disconfort-gastric",
+				"helicobacter-pylori",
+				"imunitate-scazuta",
+				"inflamatie"
+			],
+			"categories": [
+				"imunitate",
+				"sistem-digestiv",
+				"produse-frumusete"
+			],
+			"shopTags": [
+				"back-to-school",
+				"blackfriday",
+				"digestie",
+				"flora-intestinala",
+				"imunitate",
+				"metabolismul-fierului",
+				"nw",
+				"piele"
+			],
+			"inStock": true
+		},
+		{
+			"name": "B Complex Daily, 60 capsule",
+			"url": "https://zenyth.ro/produse/b-complex-daily-60-capsule/",
+			"blurb": "B Complex Daily pentru energia zilnică și buna funcționare a sistemului nervos. Susține sănătatea pielii, părului, funcțiile cognitive și metabolismul macronutrienților. Vitamine B esențiale într-o formulă completă. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [
+				"colina",
+				"paba",
+				"vitamina-b1",
+				"vitamina-b12",
+				"vitamina-b2",
+				"vitamina-b3",
+				"vitamina-b5",
+				"vitamina-b6",
+				"vitamina-b7",
+				"vitamina-b9"
+			],
+			"healthProblems": [
+				"burnout",
+				"energie",
+				"epuizare",
+				"lipsa-de-atentie-si-concentrare",
+				"memorie-slaba",
+				"oboseala-cronica",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului",
+				"tinitus",
+				"vertij"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"lipsa-energie-oboseala",
+				"memorie",
+				"concentrare",
+				"stres-somn",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"vitamine",
+				"vitamine-b"
+			],
+			"shopTags": [
+				"antioxidanti",
+				"bestseller",
+				"blackfriday",
+				"energie",
+				"inima",
+				"nw",
+				"oboseala",
+				"par",
+				"piele",
+				"sistem-nervos",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina D3 5000 UI + K2 Forte, 120 capsule",
+			"url": "https://zenyth.ro/produse/vitamin-d3-k2-forte-120-capsule/",
+			"blurb": "",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [
+				"vitamina-d",
+				"vitamina-k2"
+			],
+			"healthProblems": [
+				"artrita-si-artroza",
+				"caderea-parului",
+				"dermatita-atopica-si-eczeme",
+				"hipotiroidism",
+				"imunitate-scazuta",
+				"inflamatie",
+				"oboseala-cronica",
+				"osteoporoza",
+				"sanatatea-tiroidei"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"hormoni-aparat-genital",
+				"menopauza",
+				"glanda-tiroida",
+				"sportivi",
+				"vitamine",
+				"vitamina-d",
+				"vitamina-k2"
+			],
+			"shopTags": [
+				"absorbtia-calciului",
+				"bestseller",
+				"blackfriday",
+				"d3-k2-forte",
+				"imunitate",
+				"nw",
+				"sanatatea-oaselor",
+				"sanatatea-tiroidei",
+				"tiroida",
+				"tiroidita-hashimoto"
+			],
+			"inStock": true
+		},
+		{
+			"name": "LiverHelp Forte 700 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/liverhelp-forte-60-capsule/",
+			"blurb": "LiverHelp Forte 700 mg, formulă complexă pentru sănătatea ficatului. Recomandat în hepatită, ficat gras, ficat obosit și ciroză. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [
+				"acid-alfa-lipoic",
+				"armurariu",
+				"fosfolipide",
+				"l-cisteina",
+				"lecitina",
+				"seleniu",
+				"silimarina"
+			],
+			"healthProblems": [
+				"colita",
+				"detoxifiere",
+				"ficat-gras",
+				"steatoza-hepatica"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"hepatoprotectoare",
+				"ficat-gras",
+				"bila-lenesa",
+				"sistem-cardiovascular",
+				"colesterol-trigliceride"
+			],
+			"shopTags": [
+				"bestseller",
+				"blackfriday",
+				"colesterol",
+				"detoxifiere",
+				"digestie",
+				"glicemie",
+				"nw",
+				"sanatatea-ficatului",
+				"slabire"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina D3 2000 UI + K2, 120 capsule",
+			"url": "https://zenyth.ro/produse/vitamin-d3-k2-120-capsule/",
+			"blurb": "Vitamina D3 2000 UI + K2 pentru absorbția corectă a calciului. Sănătatea oaselor, prevenția osteoporozei și imunitate puternică. 120 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2025/09/Vitamin-D3-K2-120-CPS-–-Cu-reflexie.webp",
+			"ingredients": [],
+			"healthProblems": [
+				"artrita-si-artroza",
+				"caderea-parului",
+				"dermatita-atopica-si-eczeme",
+				"hipotiroidism",
+				"imunitate-scazuta",
+				"inflamatie",
+				"oboseala-cronica",
+				"osteoporoza",
+				"raceala-si-gripa",
+				"sanatatea-tiroidei"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"hormoni-aparat-genital",
+				"menopauza",
+				"glanda-tiroida",
+				"vitamine",
+				"vitamina-d",
+				"vitamina-k2"
+			],
+			"shopTags": [
+				"absorbtia-calciului",
+				"back-to-school",
+				"blackfriday",
+				"d3-k2",
+				"imunitate",
+				"nw",
+				"sanatatea-oaselor",
+				"sanatatea-tiroidei",
+				"tiroida",
+				"tiroidita-hashimoto"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Omega 3 Marin 1000 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/omega-3-marine-30-capsule/",
+			"blurb": "Omega 3 1000 mg super-concentrat, cu ulei de pește sălbatic, EPA 400 mg și DHA 300 mg. Susține sănătatea inimii, creierului și ochilor. 30 capsule moi.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [],
+			"healthProblems": [
+				"inflamatie",
+				"piele-uscata",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului",
+				"vedere-slaba"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"articulatii-oase-muschi",
+				"articulatii-sanatoase",
+				"memorie-concentrare",
+				"memorie",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"circulatie-sange",
+				"tensiune",
+				"sanatatea-ochilor",
+				"sportivi"
+			],
+			"shopTags": [
+				"anxietate",
+				"bestseller",
+				"blackfriday",
+				"colesterol",
+				"creier",
+				"depresie",
+				"detoxifiere",
+				"inflamatie",
+				"inima",
+				"nw",
+				"piele",
+				"sanatatea-ficatului",
+				"sistem-nervos",
+				"tensiune"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Magneziu Treonat Magtein, 90 capsule",
+			"url": "https://zenyth.ro/produse/magtein-magneziu-treonat-90-capsule/",
+			"blurb": "Magneziu Treonat Magtein® pentru sănătatea creierului și a sistemului nervos. Reduce stresul și oboseala fizică și psihică. Formulă avansată cu absorbție superioară. Fără excipienți. 90 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [],
+			"healthProblems": [
+				"anxietate",
+				"brain-fog",
+				"burnout",
+				"energie",
+				"epuizare",
+				"insomnie",
+				"lipsa-de-atentie-si-concentrare",
+				"memorie-slaba",
+				"oboseala-cronica",
+				"sanatatea-creierului",
+				"tinitus",
+				"tulburari-de-somn",
+				"vertij"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"articulatii-oase-muschi",
+				"articulatii-sanatoase",
+				"sanatatea-muschilor",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"lipsa-energie-oboseala",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"anxietate",
+				"astenie",
+				"somn-odihnitor",
+				"stres",
+				"sistem-cardiovascular",
+				"inima",
+				"tensiune",
+				"metabolism",
+				"rezistenta-insulina",
+				"sportivi",
+				"minerale",
+				"magneziu"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"antistres",
+				"anxietate",
+				"bestseller",
+				"blackfriday",
+				"gama-magneziu",
+				"magneziu",
+				"nw",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-inimii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Glicină 1000 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/glicina-1000-mg-60-capsule/",
+			"blurb": "Glicină 1000 mg, formulă cu 100% L-glicină pentru relaxare, somn odihnitor și susținerea sistemului nervos. Acțiune neuroprotectoare și antistres. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2025/06/Glycine-1000-mg-–-Cu-reflexie.webp",
+			"ingredients": [
+				"glicina"
+			],
+			"healthProblems": [
+				"burnout",
+				"epuizare",
+				"insomnie",
+				"oboseala-cronica",
+				"stres",
+				"tulburari-de-somn"
+			],
+			"categories": [
+				"detoxifiere-ficat",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"lipsa-energie-oboseala",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"anxietate",
+				"astenie",
+				"somn-odihnitor",
+				"stres",
+				"sistem-cardiovascular",
+				"obezitate"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"antistres",
+				"anxietate",
+				"blackfriday",
+				"nw",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-inimii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "EnergyHelp, 14 plicuri x 6 g",
+			"url": "https://zenyth.ro/produse/energyhelp-14-plicuri-5-g/",
+			"blurb": "EnergyHelp, formulă originală, ultra complexă pentru minte și corp. Suport cognitiv, metabolism echilibrat, energie de durată. Reduce stresul. 14 plicuri x 6 g.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/new-rb.png",
+			"ingredients": [
+				"carnitina",
+				"coenzyma-q10",
+				"creatina",
+				"glicina",
+				"magneziu",
+				"inozitol",
+				"taurina",
+				"vitamina-b1",
+				"vitamina-b2",
+				"vitamina-b5",
+				"vitamina-b6"
+			],
+			"healthProblems": [
+				"anxietate",
+				"burnout",
+				"epuizare",
+				"oboseala-cronica"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"memorie",
+				"concentrare",
+				"stres-somn",
+				"astenie",
+				"stres",
+				"sistem-cardiovascular",
+				"inima",
+				"tensiune",
+				"sportivi",
+				"minerale",
+				"magneziu"
+			],
+			"shopTags": [
+				"blackfriday",
+				"energie",
+				"gama-magneziu",
+				"produs-nou",
+				"nw"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Berberina Optimum cu Berbevis® extract 550 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/berberine-optimum/",
+			"blurb": "Berberină Optimum cu Berbevis® extract 550 mg, activator natural al metabolismului. Controlul glicemiei, colesterolului și trigliceridelor. Extract patentat cu absorbție crescută. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [],
+			"healthProblems": [
+				"apetit-crescut",
+				"glicemie-marita",
+				"kilograme-in-plus",
+				"rezistenta-la-insulina",
+				"supraponderalitate"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"sistem-cardiovascular",
+				"colesterol-trigliceride",
+				"obezitate",
+				"metabolism",
+				"rezistenta-insulina",
+				"control-glicemie",
+				"uncategorized"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"bestseller",
+				"blackfriday",
+				"colesterol",
+				"glicemie",
+				"nw",
+				"rezistenta-la-insulina",
+				"slabire"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina D3 5000 UI, 60 capsule",
+			"url": "https://zenyth.ro/produse/vitamina-d3-5000-ui-60-capsule/",
+			"blurb": "Vitamina D3 5000 UI cu ulei de cocos pentru imunitate puternică, oase, mușchi și dinți sănătoși. Doza ideală în caz de deficit sever. 60 capsule moi, uleioase.",
+			"image": "https://zenyth.ro/wp-content/uploads/2025/04/Vitamin-D3-5000-UI-–-Cu-reflexie.webp",
+			"ingredients": [],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"artrita-si-artroza",
+				"disconfort-articular",
+				"hipotiroidism",
+				"imunitate-scazuta",
+				"inflamatie",
+				"osteoporoza",
+				"raceala-si-gripa",
+				"sanatatea-tiroidei"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"articulatii-sanatoase",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"glanda-tiroida",
+				"sportivi",
+				"vitamine",
+				"vitamina-d"
+			],
+			"shopTags": [
+				"absorbtia-calciului",
+				"blackfriday",
+				"imunitate",
+				"nw",
+				"sanatate-musculara",
+				"sanatatea-inimii",
+				"sanatatea-oaselor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "PentaMag, 90 capsule",
+			"url": "https://zenyth.ro/produse/pentamag-90-capsule/",
+			"blurb": "PentaMag, 5 săruri de magneziu + B6, pentru energie, sănătatea inimii și a sistemului nervos. Reduce oboseala și extenuarea. 90 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2025/02/PentaMag-90-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"calciu",
+				"carnitina",
+				"magneziu",
+				"potasiu",
+				"vitamina-b6"
+			],
+			"healthProblems": [
+				"burnout",
+				"crampe-musculare",
+				"epuizare",
+				"lipsa-de-atentie-si-concentrare",
+				"memorie-slaba",
+				"oboseala-cronica",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului",
+				"stres"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"memorie",
+				"concentrare",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"anxietate",
+				"astenie",
+				"somn-odihnitor",
+				"stres",
+				"sistem-cardiovascular",
+				"inima",
+				"tensiune",
+				"sportivi",
+				"vitamine",
+				"vitamine-b",
+				"minerale",
+				"magneziu"
+			],
+			"shopTags": [
+				"antistres",
+				"blackfriday",
+				"energizare",
+				"gama-magneziu",
+				"imunitate",
+				"magneziu",
+				"nw",
+				"oboseala",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-inimii",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Zinc Bisglicinat, 60 capsule",
+			"url": "https://zenyth.ro/produse/zinc-bisglicinat-60-capsule/",
+			"blurb": "Zinc bisglicinat, zinc asociat cu glicină pentru absorbție crescută. Imunitate și protecție antioxidantă. Susține sănătatea oaselor, pielii și părului. 15 mg zinc/capsula. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2025/01/Zinc-Bisglycinate-–-Cu-reflexie.webp",
+			"ingredients": [],
+			"healthProblems": [
+				"antiaging",
+				"caderea-parului",
+				"celulita",
+				"dermatita-atopica-si-eczeme",
+				"imunitate-scazuta",
+				"piele-uscata",
+				"prostata",
+				"riduri",
+				"unghii-fragile"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"imunitate",
+				"alergii",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"anti-aging",
+				"sanatatea-ochilor",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"tonice-sexuale",
+				"tract-urinar",
+				"prostata",
+				"minerale",
+				"zinc"
+			],
+			"shopTags": [
+				"back-to-school",
+				"blackfriday",
+				"fertilitate",
+				"frumusete",
+				"imun10",
+				"imunitate",
+				"nw",
+				"par",
+				"piele",
+				"sanatatea-oaselor",
+				"sistem-imunitar",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Citrulină 750 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/citrulina-750-mg-60-capsule/",
+			"blurb": "Citrulină 750 mg, supliment alimentar cu 100% L-citrulină, pentru producția de oxid nitric, circulație sangvină și disfuncții erectile. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2025/01/Citrulline-750-mg-–-Cu-reflexie.webp",
+			"ingredients": [
+				"citrulina"
+			],
+			"healthProblems": [
+				"disfunctie-erectila",
+				"libidou-scazut",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"sanatatea-muschilor",
+				"circulatie-sange",
+				"tensiune",
+				"sportivi"
+			],
+			"shopTags": [
+				"blackfriday",
+				"circulatie",
+				"nw"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Magneziu Bisglicinat Optimum 900 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/magnesium-bisglycinate-optimum-60-cps/",
+			"blurb": "Magneziu Bisglicinat Optimum 900 mg pentru calm, relaxare, somn de calitate. Util în depresie, anxietate, stres, migrene. Reduce oboseala. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [],
+			"healthProblems": [
+				"anxietate",
+				"depresie",
+				"insomnie",
+				"oboseala-cronica",
+				"picioare-nelinistite",
+				"sanatatea-creierului",
+				"stres",
+				"tinitus",
+				"tulburari-de-somn",
+				"vertij"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"articulatii-sanatoase",
+				"sanatatea-muschilor",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"lipsa-energie-oboseala",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"anxietate",
+				"astenie",
+				"somn-odihnitor",
+				"stres",
+				"sistem-cardiovascular",
+				"inima",
+				"tensiune",
+				"metabolism",
+				"rezistenta-insulina",
+				"sportivi",
+				"minerale",
+				"magneziu",
+				"uncategorized"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"antistres",
+				"anxietate",
+				"back-to-school",
+				"bestseller",
+				"blackfriday",
+				"gama-magneziu",
+				"magneziu",
+				"nw",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-inimii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Ashwagandha KSM-66 Forte 500 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/ashwagandha-ksm-66-forte/",
+			"blurb": "Ashwagandha KSM-66 Forte 500 mg, extract BIO pentru reducerea stresului, anxietății și echilibru interior. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2024/07/Ashwagandha-Forte-–-Cu-reflexie.webp",
+			"ingredients": [],
+			"healthProblems": [
+				"anxietate",
+				"burnout",
+				"depresie",
+				"energie",
+				"epuizare",
+				"insomnie",
+				"lipsa-de-atentie-si-concentrare",
+				"oboseala-cronica",
+				"stres"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"memorie",
+				"concentrare",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"adaptogene",
+				"anxietate",
+				"astenie",
+				"somn-odihnitor",
+				"stres",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"menopauza",
+				"tonice-sexuale",
+				"sportivi",
+				"uncategorized"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antistres",
+				"blackfriday",
+				"energizare",
+				"imunitate",
+				"memorie",
+				"nw",
+				"respiratie",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatate-respiratorie",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Magneziu Bisglicinat 1000 mg, 90 capsule",
+			"url": "https://zenyth.ro/produse/magnesium-bisglycinate-90-capsule/",
+			"blurb": "Magneziu bisglicinat 1000 mg pentru calm, relaxare, somn de calitate. Util în depresie, anxietate, stres și migrene. Reduce oboseala. 90 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [
+				"magneziu"
+			],
+			"healthProblems": [
+				"anxietate",
+				"depresie",
+				"insomnie",
+				"oboseala-cronica",
+				"picioare-nelinistite",
+				"sanatatea-creierului",
+				"stres",
+				"tinitus",
+				"tulburari-de-somn",
+				"vertij"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"articulatii-sanatoase",
+				"sanatatea-muschilor",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"lipsa-energie-oboseala",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"anxietate",
+				"astenie",
+				"somn-odihnitor",
+				"stres",
+				"sistem-cardiovascular",
+				"inima",
+				"tensiune",
+				"metabolism",
+				"rezistenta-insulina",
+				"sportivi",
+				"minerale",
+				"magneziu",
+				"uncategorized"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"antistres",
+				"anxietate",
+				"bestseller",
+				"blackfriday",
+				"gama-magneziu",
+				"magneziu",
+				"magneziu-bisglicinat",
+				"nw",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-inimii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Lion’s Mane 500 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/lions-mane/",
+			"blurb": "Lion’s Mane, extract din ciuperca Coama leului pentru protecția sistemului nervos și a creierului. Reduce oboseala mentală. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2023/07/Lions-Mane-–-Cu-reflexie-1.webp",
+			"ingredients": [
+				"coama-leului",
+				"lions-mane"
+			],
+			"healthProblems": [
+				"anxietate",
+				"brain-fog",
+				"burnout",
+				"depresie",
+				"memorie-slaba",
+				"oboseala-cronica",
+				"sanatatea-creierului"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"memorie",
+				"concentrare",
+				"stres-somn",
+				"anxietate",
+				"stres"
+			],
+			"shopTags": [
+				"back-to-school",
+				"blackfriday",
+				"chaga-lions-mane",
+				"lions-mane",
+				"nw"
+			],
+			"inStock": true
+		},
+		{
+			"name": "RiboMag, 14 plicuri x 5 g",
+			"url": "https://zenyth.ro/produse/ribomag/",
+			"blurb": "RiboMag, formulă ultra puternică cu D-riboză și magneziu pidolat pentru energie fizică și psihică. Acțiune rapidă. 14 plicuri x 5 g.",
+			"image": "https://zenyth.ro/wp-content/uploads/2023/07/RiboMag-–-Fata-cu-reflexie.webp",
+			"ingredients": [
+				"d-riboza",
+				"magneziu"
+			],
+			"healthProblems": [
+				"brain-fog",
+				"energie",
+				"epuizare",
+				"lipsa-de-atentie-si-concentrare",
+				"oboseala-cronica",
+				"sanatatea-creierului",
+				"stres"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"memorie",
+				"concentrare",
+				"stres-somn",
+				"astenie",
+				"stres",
+				"sistem-cardiovascular",
+				"inima",
+				"tensiune",
+				"sportivi",
+				"minerale",
+				"magneziu",
+				"uncategorized"
+			],
+			"shopTags": [
+				"gama-magneziu",
+				"nw",
+				"promotie-lunara"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Chaga 500 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/chaga-500-mg/",
+			"blurb": "Chaga 500 mg, extract din ciuperca Chaga, pentru susținerea imunității. Antioxidant puternic. Tonic fizic și psihic cu efect rapid. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2023/07/Chaga-–-Cu-reflexie.webp",
+			"ingredients": [
+				"chaga"
+			],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"burnout",
+				"detoxifiere",
+				"energie",
+				"epuizare",
+				"imunitate-scazuta",
+				"raceala-si-gripa"
+			],
+			"categories": [
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"memorie-concentrare",
+				"tonice"
+			],
+			"shopTags": [
+				"chaga-lions-mane",
+				"nw",
+				"promotie-lunara"
+			],
+			"inStock": true
+		},
+		{
+			"name": "DaoHelp, 30 capsule",
+			"url": "https://zenyth.ro/produse/daohelp/",
+			"blurb": "DaoHelp, diaminoxidază naturală pentru degradarea excesului de histamină din alimente. Recomandat în intoleranța la histamină. 30 capsule gastrorezistente.",
+			"image": "https://zenyth.ro/wp-content/uploads/2023/05/DaoHelp-–-Cu-reflexie.webp",
+			"ingredients": [
+				"diaminoxidaza"
+			],
+			"healthProblems": [
+				"balonare",
+				"constipatie",
+				"diaree",
+				"disconfort-gastric",
+				"intoleranta-la-histamina"
+			],
+			"categories": [
+				"sistem-digestiv",
+				"digestie"
+			],
+			"shopTags": [
+				"back-to-school",
+				"blackfriday",
+				"nw"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Baicalin Complex, 30 capsule",
+			"url": "https://zenyth.ro/produse/baicalin-complex-zenyth/",
+			"blurb": "Baicalin Complex, formulă unică pentru imunitate și combaterea infecțiilor virale sau bacteriene. 100% natural. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2023/05/Baicalin-Complex-–-Cu-reflexie.webp",
+			"ingredients": [
+				"baicalin",
+				"chaga",
+				"soc"
+			],
+			"healthProblems": [
+				"imunitate-scazuta",
+				"raceala-si-gripa",
+				"tuse"
+			],
+			"categories": [
+				"imunitate",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"raceala-gripa"
+			],
+			"shopTags": [
+				"back-to-school",
+				"blackfriday",
+				"nw"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Oțet din cidru de mere, 60 capsule",
+			"url": "https://zenyth.ro/produse/apple-cider-vinegar/",
+			"blurb": "Oțet din cidru de mere pentru îmbunătățirea digestiei, detoxifiere și arderea grăsimilor. 100% natural. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2023/05/Apple-Cider-Vinegar-–-Cu-reflexie.webp",
+			"ingredients": [
+				"otet-din-cidru-de-mere"
+			],
+			"healthProblems": [
+				"apetit-crescut",
+				"diabet",
+				"glicemie-marita",
+				"hipoaciditate",
+				"kilograme-in-plus",
+				"rezistenta-la-insulina",
+				"sanatatea-cardiovasculara",
+				"tranzit-lent"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"slabire-control-greutate",
+				"sistem-digestiv",
+				"digestie",
+				"flora-intestinala",
+				"hipoaciditate",
+				"sistem-cardiovascular",
+				"colesterol-trigliceride",
+				"metabolism",
+				"control-glicemie",
+				"uncategorized"
+			],
+			"shopTags": [
+				"blackfriday",
+				"nw"
+			],
+			"inStock": true
+		},
+		{
+			"name": "HelicoBiotic, 30 capsule",
+			"url": "https://zenyth.ro/produse/helicobiotic/",
+			"blurb": "HelicoBiotic, formulă avansată, 100% naturală, recomandată în infecția cu Helicobacter pylori, gastrită și ulcer gastric. Protejează mucoasa gastrică. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2023/05/HelicoBiotic-–-Cu-reflexie.webp",
+			"ingredients": [
+				"guma-de-mastic",
+				"lactobacillus-reuteri",
+				"propolis"
+			],
+			"healthProblems": [
+				"balonare",
+				"disconfort-gastric",
+				"gastrita",
+				"helicobacter-pylori",
+				"reflux-gastroesofagian"
+			],
+			"categories": [
+				"sistem-digestiv",
+				"digestie",
+				"flora-intestinala",
+				"hipoaciditate",
+				"leaky-gut"
+			],
+			"shopTags": [
+				"aciditate-gastrica",
+				"blackfriday",
+				"digestie",
+				"flora-intestinala",
+				"gastroprotector",
+				"helicobacter-pylori",
+				"nw"
+			],
+			"inStock": true
+		},
+		{
+			"name": "GastriHelp, 30 capsule",
+			"url": "https://zenyth.ro/produse/gastrihelp/",
+			"blurb": "GastriHelp, formulă complexă cu efect gastroprotector. Previne recurența infecțiilor cu Helicobacter pylori. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2023/05/GastriHelp-–-Cu-reflexie.webp",
+			"ingredients": [
+				"coama-leului",
+				"lemn-dulce",
+				"lions-mane"
+			],
+			"healthProblems": [
+				"disconfort-gastric",
+				"gastrita",
+				"helicobacter-pylori",
+				"inflamatie",
+				"reflux-gastroesofagian",
+				"sindromul-intestinului-iritabil",
+				"ulcer-gastric"
+			],
+			"categories": [
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze"
+			],
+			"shopTags": [
+				"aciditate-gastrica",
+				"blackfriday",
+				"digestie",
+				"gastroprotector",
+				"helicobacter-pylori",
+				"nw",
+				"reflux"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Calciu marin, 60 capsule",
+			"url": "https://zenyth.ro/produse/calciu-marin/",
+			"blurb": "Calciu Marin, complex din alge marine 100% vegetal. Susține sănătatea oaselor și mușchilor. Potrivit pentru copii, adulți, vârstnici. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2023/05/Calciu-Marin-–-Cu-reflexie.webp",
+			"ingredients": [
+				"calciu",
+				"magneziu"
+			],
+			"healthProblems": [
+				"crampe-musculare",
+				"imunitate-scazuta",
+				"osteoporoza",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"articulatii-sanatoase",
+				"sanatatea-muschilor",
+				"oase-sanatoase",
+				"imunitate",
+				"alergii",
+				"sportivi",
+				"copii",
+				"minerale",
+				"calciu"
+			],
+			"shopTags": [
+				"back-to-school",
+				"blackfriday",
+				"calciu",
+				"minerale",
+				"nw",
+				"sanatatea-oaselor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Magneziu Pidolat 550 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/magnesium-pidolate/",
+			"blurb": "Magneziu Pidolat 550 mg cu acțiune rapidă pentru sistemul nervos, oboseală și migrene. Reduce durerile de cap tensionale la copii. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2023/05/Magnesium-Pidolate-–-Cu-reflexie.webp",
+			"ingredients": [
+				"magneziu"
+			],
+			"healthProblems": [
+				"crampe-musculare",
+				"durere-de-cap",
+				"dureri-menstruale",
+				"epuizare",
+				"lipsa-de-atentie-si-concentrare",
+				"migrene",
+				"oboseala-cronica",
+				"picioare-nelinistite",
+				"sanatatea-cardiovasculara",
+				"stres",
+				"tinitus",
+				"vertij"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"lipsa-energie-oboseala",
+				"concentrare",
+				"stres-somn",
+				"relaxare",
+				"astenie",
+				"somn-odihnitor",
+				"stres",
+				"sportivi",
+				"copii",
+				"minerale",
+				"magneziu"
+			],
+			"shopTags": [
+				"back-to-school",
+				"blackfriday",
+				"gama-magneziu",
+				"magneziu",
+				"nw"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Creatină 1000 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/creatine-1000-mg-zenyth/",
+			"blurb": "Creatină 1000 mg sub formă de monohidrat, „gold standard” pentru performanță fizică, forță și masă musculară. Potrivită pentru sportivi și adulți. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2023/05/Creatine-–-Cu-reflexie.webp",
+			"ingredients": [
+				"creatina"
+			],
+			"healthProblems": [
+				"crampe-musculare",
+				"oboseala-cronica",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului"
+			],
+			"categories": [
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"metabolism",
+				"rezistenta-insulina",
+				"control-glicemie",
+				"sportivi",
+				"uncategorized"
+			],
+			"shopTags": [
+				"blackfriday",
+				"nw"
+			],
+			"inStock": true
+		},
+		{
+			"name": "PHGG, 150 g pulbere",
+			"url": "https://zenyth.ro/produse/phgg/",
+			"blurb": "Gumă guar parțial hidrolizată Sunfiber®, pentru confort digestiv și reglarea tranzitului intestinal. 150 g pulbere.",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/10/PHGG-–-Cu-reflexie-1.webp",
+			"ingredients": [
+				"phgg-guma-guar-partial-hidrolizata"
+			],
+			"healthProblems": [
+				"balonare",
+				"constipatie",
+				"diaree",
+				"disconfort-gastric",
+				"gaze-intestinale",
+				"sibo",
+				"tranzit-lent"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"colon-iritabil",
+				"constipatie",
+				"diaree",
+				"flora-intestinala",
+				"leaky-gut",
+				"probiotice-si-prebiotice",
+				"prebiotice",
+				"metabolism",
+				"control-glicemie",
+				"uncategorized"
+			],
+			"shopTags": [
+				"blackfriday",
+				"nw"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Ox Bile 100 mg, 20 capsule",
+			"url": "https://zenyth.ro/produse/ox-bile/",
+			"blurb": "Ox Bile 100 mg, ajutor în digestie lentă și deficit de bilă. Elimină balonarea, greața și indigestia. Util în lipsa colecistului sau bilă leneșă. 20 capsule gastrorezistente.",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/09/OX-Bile-–-Cu-reflexie.webp",
+			"ingredients": [],
+			"healthProblems": [
+				"balonare",
+				"bila-lenesa",
+				"indigestie"
+			],
+			"categories": [
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"constipatie",
+				"ficat-gras",
+				"flora-intestinala",
+				"bila-lenesa"
+			],
+			"shopTags": [
+				"balonari",
+				"bila",
+				"blackfriday",
+				"colesterol",
+				"constipatie",
+				"digestie",
+				"flora-intestinala",
+				"indigestie",
+				"nw",
+				"sanatatea-ficatului"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Monolaurin 500 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/monolaurin/",
+			"blurb": "Monolaurin 500 mg, extract din nucă de cocos cu efect antibacterian, antifungic, antiviral. Imunitate în răceli, gripe sau alergii. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/08/Monolaurin-–-Cu-reflexie.webp",
+			"ingredients": [
+				"cocos",
+				"monolaurina"
+			],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"imunitate-scazuta",
+				"raceala-si-gripa"
+			],
+			"categories": [
+				"imunitate",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"sistem-digestiv",
+				"flora-intestinala"
+			],
+			"shopTags": [
+				"back-to-school",
+				"balonari",
+				"blackfriday",
+				"constipatie",
+				"digestie",
+				"gripa",
+				"imunitate",
+				"nw",
+				"raceala"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Motility Help, 30 capsule",
+			"url": "https://zenyth.ro/produse/motility-help/",
+			"blurb": "Motility Help, formulă complexă pentru stimularea digestiei, motilității și secreției de bilă. Ajută la îmbunătățirea tranzitului. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/07/Motility-Help-–-Cu-reflexie.webp",
+			"ingredients": [
+				"anghinare",
+				"carnitina",
+				"ghimbir",
+				"vitamina-b1"
+			],
+			"healthProblems": [
+				"bila-lenesa",
+				"constipatie",
+				"disconfort-gastric",
+				"hipotiroidism"
+			],
+			"categories": [
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"constipatie",
+				"bila-lenesa"
+			],
+			"shopTags": [
+				"balonari",
+				"bila",
+				"blackfriday",
+				"constipatie",
+				"digestie",
+				"nw"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Coenzima Q10 Kaneka™ 100 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/coenzyme-q10-kaneka/",
+			"blurb": "Coenzima Q10 Kaneka™ 100 mg, cea mai studiată Coenzima Q10. Calitate și puritate ridicată. Protejează inima și vasele de sânge. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/07/Coenzyme-Q10-Kaneka-–-Cu-reflexie.webp",
+			"ingredients": [
+				"coenzyma-q10"
+			],
+			"healthProblems": [
+				"antiaging",
+				"energie",
+				"epuizare",
+				"riduri",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului",
+				"tinitus",
+				"vedere-slaba",
+				"vertij"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"memorie-concentrare",
+				"lipsa-energie-oboseala",
+				"produse-frumusete",
+				"anti-aging",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"circulatie-sange",
+				"tensiune",
+				"sanatatea-ochilor",
+				"sportivi",
+				"longevitate"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antioxidanti",
+				"blackfriday",
+				"creier",
+				"energie",
+				"frumusete",
+				"inima",
+				"nw",
+				"oboseala"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Magneziu Taurat 1000 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/magnesium-taurate/",
+			"blurb": "Magneziu Taurat 1000 mg, util în boli de inimă, hipertensiune și anxietate. Reduce oboseala și extenuarea. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/07/Magnesium-Taurate-–-Cu-reflexie.webp",
+			"ingredients": [
+				"magneziu"
+			],
+			"healthProblems": [
+				"anxietate",
+				"crampe-musculare",
+				"epuizare",
+				"hipertensiune-arteriala",
+				"oboseala-cronica",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului",
+				"tinitus",
+				"vertij"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"stres",
+				"sistem-cardiovascular",
+				"inima",
+				"tensiune",
+				"rezistenta-insulina",
+				"sportivi",
+				"minerale",
+				"magneziu",
+				"uncategorized"
+			],
+			"shopTags": [
+				"anxietate",
+				"blackfriday",
+				"creier",
+				"energizare",
+				"gama-magneziu",
+				"inima",
+				"magneziu",
+				"nw",
+				"oboseala",
+				"sistem-nervos",
+				"sistem-osos",
+				"tensiune"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Leaky Gut Help, 150 g pulbere",
+			"url": "https://zenyth.ro/produse/leaky-gut-help/",
+			"blurb": "Leaky Gut Help, formulă unică pentru sănătate gastrointestinală și combaterea sindromului intestinului hiperpermeabil (leaky gut). 150 g pulbere.",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/07/Leaky-Gut-Help-–-Cu-reflexie.webp",
+			"ingredients": [
+				"aloe-vera",
+				"glucozamina",
+				"glutamina",
+				"hesperidina",
+				"lemn-dulce",
+				"msm",
+				"nalba-mare",
+				"ulm-rosu"
+			],
+			"healthProblems": [
+				"disconfort-gastric",
+				"inflamatie",
+				"leaky-gut",
+				"sindromul-intestinului-iritabil",
+				"ulcer-gastric"
+			],
+			"categories": [
+				"sistem-digestiv",
+				"digestie",
+				"colon-iritabil",
+				"leaky-gut",
+				"uncategorized"
+			],
+			"shopTags": [
+				"digestie",
+				"inflamatie",
+				"nw",
+				"promotie-lunara",
+				"sanatatea-colonului",
+				"stomac",
+				"tranzit-intestinal"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Omega 3 Marin 1000 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/omega-3-marine/",
+			"blurb": "Omega 3 1000 mg super-concentrat, cu ulei de pește sălbatic, EPA 400 mg și DHA 300 mg. Susține sănătatea inimii, creierului și ochilor. 60 capsule moi.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [
+				"vitamina-e"
+			],
+			"healthProblems": [
+				"inflamatie",
+				"piele-uscata",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului",
+				"vedere-slaba"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"articulatii-oase-muschi",
+				"articulatii-sanatoase",
+				"memorie-concentrare",
+				"memorie",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"circulatie-sange",
+				"tensiune",
+				"sanatatea-ochilor",
+				"sportivi",
+				"uncategorized"
+			],
+			"shopTags": [
+				"anxietate",
+				"bestseller",
+				"blackfriday",
+				"colesterol",
+				"creier",
+				"depresie",
+				"detoxifiere",
+				"inflamatie",
+				"inima",
+				"nw",
+				"piele",
+				"sanatatea-ficatului",
+				"sistem-nervos",
+				"tensiune"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina B1 100 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/vitamina-b1/",
+			"blurb": "Vitamina B1 100 mg, vitamină antistres pentru sănătatea inimii și a sistemului nervos. Tiamina crește capacitatea de concentrare și învățare. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/06/Vitamina-B1-–-Cu-reflexie.webp",
+			"ingredients": [
+				"vitamina-b1"
+			],
+			"healthProblems": [
+				"hipoaciditate",
+				"lipsa-de-atentie-si-concentrare",
+				"memorie-slaba",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului",
+				"stres",
+				"vertij"
+			],
+			"categories": [
+				"sistem-digestiv",
+				"hipoaciditate",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"concentrare",
+				"stres-somn",
+				"stres",
+				"sistem-cardiovascular",
+				"inima",
+				"tensiune",
+				"vitamine",
+				"vitamine-b"
+			],
+			"shopTags": [
+				"blackfriday",
+				"energie",
+				"inima",
+				"nw",
+				"sanatatea-inimii",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Nattokinază 2000 FU, 30 capsule",
+			"url": "https://zenyth.ro/produse/nattokinase-2000-fu/",
+			"blurb": "Nattokinaza 2000 FU susține sănătatea cardiovasculară și reduce riscul formării trombilor. Util în caz de hemoroizi, varice sau polipi nazali. 30 capsule gastrorezistente.",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/06/Nattokinase-–-Cu-reflexie-1.webp",
+			"ingredients": [
+				"nattokinaza"
+			],
+			"healthProblems": [
+				"hemoroizi",
+				"picioare-grele",
+				"sanatatea-cardiovasculara",
+				"varice"
+			],
+			"categories": [
+				"sistem-cardiovascular",
+				"varice-hemoroizi",
+				"colesterol-trigliceride",
+				"circulatie-sange",
+				"tensiune"
+			],
+			"shopTags": [
+				"anticoagulant",
+				"antiinflamator",
+				"blackfriday",
+				"circulatie",
+				"inflamatie",
+				"inima",
+				"nw",
+				"tensiune",
+				"trombi",
+				"tromboza",
+				"vasoprotector"
+			],
+			"inStock": true
+		},
+		{
+			"name": "VasoProtect, 30 capsule",
+			"url": "https://zenyth.ro/produse/vasoprotect/",
+			"blurb": "VasoProtect, formulă unică pentru protecție și circulație venoasă. Recomandat în afecțiuni vasculare, varice și hemoroizi. Reduce inflamația și durerea. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/06/VasoProtect-–-Cu-reflexie.webp",
+			"ingredients": [
+				"bromelaina",
+				"hesperidina",
+				"nattokinaza",
+				"polifenoli",
+				"rodie"
+			],
+			"healthProblems": [
+				"hemoroizi",
+				"picioare-grele",
+				"picioare-umflate",
+				"sanatatea-cardiovasculara",
+				"varice"
+			],
+			"categories": [
+				"sistem-cardiovascular",
+				"varice-hemoroizi",
+				"colesterol-trigliceride",
+				"circulatie-sange",
+				"tensiune"
+			],
+			"shopTags": [
+				"anticoagulant",
+				"blackfriday",
+				"circulatie",
+				"inima",
+				"nw",
+				"trombi",
+				"tromboza",
+				"vasoprotector"
+			],
+			"inStock": true
+		},
+		{
+			"name": "SinusHelp",
+			"url": "https://zenyth.ro/produse/sinushelp/",
+			"blurb": "Irigator nazal din ceramică, pentru combaterea congestiei nazale",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/05/s1.jpg",
+			"ingredients": [],
+			"healthProblems": [],
+			"categories": [
+				"imunitate",
+				"alergii",
+				"raceala-gripa",
+				"tuse",
+				"diverse"
+			],
+			"shopTags": [
+				"blackfriday",
+				"imunitate",
+				"respiratie",
+				"sanatate-respiratorie",
+				"sistem-imunitar",
+				"viroza-respiratorie"
+			],
+			"inStock": true
+		},
+		{
+			"name": "TMG (Trimetilglicină) 500 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/tmg-500-mg/",
+			"blurb": "Trimetilglicina 500 mg pentru metabolismul normal al homocisteinei. Susține sănătatea inimii și a ficatului. Efect detoxifiant și osmolitic. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/04/TMG-500-mg-–-Cu-reflexie.webp",
+			"ingredients": [
+				"betaina",
+				"trimetilglicina"
+			],
+			"healthProblems": [
+				"balonare",
+				"detoxifiere",
+				"disconfort-gastric",
+				"ficat-gras",
+				"hipoaciditate",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"slabire-control-greutate",
+				"sistem-digestiv",
+				"digestie",
+				"hepatoprotectoare",
+				"hipoaciditate",
+				"sistem-cardiovascular",
+				"inima",
+				"sportivi",
+				"uncategorized"
+			],
+			"shopTags": [
+				"colesterol",
+				"detoxifiere",
+				"digestie",
+				"inflamatie",
+				"nw",
+				"promotie-lunara",
+				"sanatatea-ficatului"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Glutation 100 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/glutathione/",
+			"blurb": "Glutation 100 mg, formulă cu S-acetil L-glutation cu absorbție crescută. Antioxidant și detoxifiant celular. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/04/Glutathione-S-acetil-L-glutation-–-Cu-reflexie.webp",
+			"ingredients": [
+				"glutation"
+			],
+			"healthProblems": [
+				"antiaging",
+				"detoxifiere",
+				"energie",
+				"inflamatie",
+				"oboseala-cronica",
+				"stres"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"imunitate",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"memorie-concentrare",
+				"lipsa-energie-oboseala",
+				"memorie",
+				"concentrare"
+			],
+			"shopTags": [
+				"antiaging",
+				"blackfriday",
+				"detoxifiere",
+				"energie",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"sanatatea-ficatului",
+				"sistem-imunitar",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Berberină 500 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/berberine-500-mg/",
+			"blurb": "Berberină 500 mg, pentru controlul glicemiei, colesterolului și trigliceridelor. Reduce inflamația și rezistența la insulină. Natural. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [
+				"berberina"
+			],
+			"healthProblems": [
+				"apetit-crescut",
+				"glicemie-marita",
+				"kilograme-in-plus",
+				"rezistenta-la-insulina",
+				"supraponderalitate"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"sistem-cardiovascular",
+				"colesterol-trigliceride",
+				"obezitate",
+				"metabolism",
+				"rezistenta-insulina",
+				"control-glicemie",
+				"uncategorized"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"antioxidanti",
+				"bestseller",
+				"blackfriday",
+				"colesterol",
+				"glicemie",
+				"imunitate",
+				"nw",
+				"sanatatea-colonului"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Cordyceps CS-4 500 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/cordyceps-cs-4/",
+			"blurb": "Cordyceps CS-4 500 mg, extract cu 30% polizaharide. Efect antioxidant și tonic. Imunitate puternică. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2022/04/Cordyceps-CS-4-–-Cu-reflexie.webp",
+			"ingredients": [
+				"cordyceps"
+			],
+			"healthProblems": [
+				"energie",
+				"imunitate-scazuta",
+				"inflamatie",
+				"memorie-slaba",
+				"oboseala-cronica",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"imunitate",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"memorie-concentrare",
+				"tonice",
+				"sistem-cardiovascular",
+				"inima",
+				"sportivi"
+			],
+			"shopTags": [
+				"adaptogen",
+				"antiinflamator",
+				"antioxidanti",
+				"blackfriday",
+				"depresie",
+				"glicemie",
+				"imunitate",
+				"memorie",
+				"nw",
+				"sanatatea-inimii",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Quercetină Immune Complex, 90 capsule",
+			"url": "https://zenyth.ro/produse/quercetin-immune-complex-90-capsule/",
+			"blurb": "Quercetina Immune Complex, formulă unică pentru imunitate puternică și prevenirea infecțiilor virale. Reduce durata și simptomele răcelii și gripei. 90 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/12/Quercetin-Immune-Complex-90-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"quercetina",
+				"vitamina-c",
+				"vitamina-d",
+				"zinc"
+			],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"imunitate-scazuta",
+				"raceala-si-gripa",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"imunitate",
+				"antioxidanti",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"raceala-gripa"
+			],
+			"shopTags": [
+				"alergii",
+				"antiinflamator",
+				"antioxidanti",
+				"blackfriday",
+				"gripa",
+				"imun10",
+				"imunitate",
+				"nw",
+				"raceala",
+				"raceli",
+				"sistem-imunitar"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Ashwagandha KSM-66 300 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/ashwagandha-ksm-66-30-capsule/",
+			"blurb": "Ashwagandha KSM-66 300 mg, adaptogen puternic pentru reducerea stresului și simptomelor sindromului burnout. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/12/Ashwagandha-KSM-66-30-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"ashwagandha"
+			],
+			"healthProblems": [
+				"anxietate",
+				"burnout",
+				"depresie",
+				"energie",
+				"insomnie",
+				"lipsa-de-atentie-si-concentrare",
+				"oboseala-cronica",
+				"stres"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"concentrare",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"adaptogene",
+				"anxietate",
+				"somn-odihnitor",
+				"stres",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"anti-aging",
+				"hormoni-aparat-genital",
+				"fertilitate"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antistres",
+				"blackfriday",
+				"energizare",
+				"imunitate",
+				"memorie",
+				"nw",
+				"respiratie",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatate-respiratorie",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "GABA 750 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/gaba-750-mg/",
+			"blurb": "GABA 750 mg, 100% acid gama-aminobutiric. Reduce stresul, susține relaxarea și îmbunătățește somnul. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/12/Gaba-750-mg-–-Cu-reflexie-2.webp",
+			"ingredients": [
+				"gaba"
+			],
+			"healthProblems": [
+				"anxietate",
+				"depresie",
+				"insomnie",
+				"stres"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"memorie",
+				"echilibru-emotional",
+				"stres-somn",
+				"anxietate",
+				"somn-odihnitor",
+				"stres"
+			],
+			"shopTags": [
+				"antistres",
+				"back-to-school",
+				"blackfriday",
+				"creier",
+				"gaba",
+				"gaba-750-mg-si-stress-help",
+				"insomnie",
+				"melatonin",
+				"melatonin-3-mg",
+				"melatonin-forte",
+				"nw",
+				"sistem-nervos",
+				"somn",
+				"stres",
+				"stress-help"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Glucozamină, Condroitină și Acid Hialuronic, 60 capsule",
+			"url": "https://zenyth.ro/produse/glucosamine-chondroitin-hyaluronic-acid/",
+			"blurb": "Glucozamină, Condroitină și Acid Hialuronic, formulă complexă pentru mobilitatea și flexibilitatea articulațiilor. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/12/Glucosamine-Chondroitin-Hyaluronic-acid-–-Cu-reflexie.webp",
+			"ingredients": [
+				"acid-hialuronic",
+				"colagen",
+				"condroitina",
+				"glucozamina",
+				"vitamina-c"
+			],
+			"healthProblems": [
+				"artrita-si-artroza",
+				"disconfort-articular",
+				"durere-de-spate",
+				"inflamatie",
+				"osteoporoza",
+				"tendinita"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"sportivi"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"articulatii",
+				"blackfriday",
+				"dureri-articulare",
+				"inflamatie",
+				"artro",
+				"nw",
+				"sanatatea-articulatiilor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Quercetină Bromelaină Vitamina C, 30 capsule",
+			"url": "https://zenyth.ro/produse/quercetin-bromelain-vitamin-c/",
+			"blurb": "Quercetină Bromelaină Vitamina C, formulă antioxidantă pentru controlul alergiilor și imunitate în infecții respiratorii. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/12/Quercetin-Bromelain-Vitamin-C-–-Cu-reflexie.webp",
+			"ingredients": [
+				"bromelaina",
+				"quercetina",
+				"vitamina-c"
+			],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"imunitate-scazuta",
+				"raceala-si-gripa",
+				"tuse"
+			],
+			"categories": [
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"raceala-gripa"
+			],
+			"shopTags": [
+				"alergii",
+				"antioxidanti",
+				"back-to-school",
+				"gripa",
+				"imunitate",
+				"nw",
+				"raceala",
+				"sanatate-respiratorie",
+				"sistem-imunitar",
+				"viroza-respiratorie"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Silimarină Forte 300 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/silymarin-forte/",
+			"blurb": "Silimarină Forte 300 mg, acțiune hepatoprotectoare, susține regenerarea și detoxifierea ficatului. Utilă în hepatită, steatoză hepatică sau ciroză. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/12/Silymarin-Forte-–-Cu-reflexie.webp",
+			"ingredients": [
+				"armurariu",
+				"silibina",
+				"silimarina"
+			],
+			"healthProblems": [
+				"detoxifiere",
+				"ficat-gras",
+				"steatoza-hepatica"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"sistem-digestiv",
+				"hepatoprotectoare",
+				"ficat-gras",
+				"bila-lenesa",
+				"sistem-cardiovascular",
+				"colesterol-trigliceride",
+				"obezitate",
+				"metabolism",
+				"control-glicemie"
+			],
+			"shopTags": [
+				"blackfriday",
+				"ciroza",
+				"colesterol",
+				"digestie",
+				"glicemie",
+				"hepatita",
+				"hepatoprotector",
+				"imunitate",
+				"indigestie",
+				"inflamatie",
+				"nw",
+				"sanatatea-ficatului"
+			],
+			"inStock": true
+		},
+		{
+			"name": "ColonHelp, 480 g pulbere",
+			"url": "https://zenyth.ro/produse/colonhelp-480-g-pulbere/",
+			"blurb": "ColonHelp, formulă unică 100% naturală cu fibre, pentru detoxifiere, slăbire, reglarea tranzitului intestinal. 480 g pulbere.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/09/ColonHelp-480-g-–-Cu-reflexie-3-768x1077.webp",
+			"ingredients": [
+				"chimen",
+				"coriandru",
+				"omega3",
+				"oregano",
+				"patrunjel",
+				"psyllium",
+				"seminte-de-in"
+			],
+			"healthProblems": [
+				"balonare",
+				"constipatie",
+				"detoxifiere",
+				"diaree",
+				"kilograme-in-plus",
+				"tranzit-lent"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"detoxifiere-colon",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"colon-iritabil",
+				"constipatie",
+				"diaree",
+				"ficat-gras",
+				"flora-intestinala",
+				"probiotice-si-prebiotice",
+				"prebiotice",
+				"sistem-cardiovascular",
+				"varice-hemoroizi",
+				"colesterol-trigliceride",
+				"obezitate",
+				"rezistenta-insulina",
+				"control-glicemie",
+				"uncategorized"
+			],
+			"shopTags": [
+				"balonari",
+				"colesterol",
+				"colon-iritabil",
+				"constipatie",
+				"detoxifiere",
+				"diaree",
+				"digestie",
+				"flora-intestinala",
+				"frumusete",
+				"glicemie",
+				"imunitate",
+				"nw",
+				"prebiotice",
+				"sanatatea-colonului",
+				"sanatatea-ficatului",
+				"slabire",
+				"tranzit-intestinal"
+			],
+			"inStock": true
+		},
+		{
+			"name": "5-HTP 100 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/5-htp-100-mg/",
+			"blurb": "5-HTP 100 mg, creșterea nivelului de serotonină, util în depresie, anxietate și insomnie. Natural. 30 capsule gastrorezistente.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/08/5-HTP-–-Cu-reflexie-1.webp",
+			"ingredients": [
+				"5-htp"
+			],
+			"healthProblems": [
+				"anxietate",
+				"apetit-crescut",
+				"depresie",
+				"insomnie",
+				"lipsa-de-atentie-si-concentrare",
+				"memorie-slaba",
+				"stres"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"reducerea-apetitului",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"memorie",
+				"concentrare",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"adaptogene",
+				"anxietate",
+				"astenie",
+				"somn-odihnitor",
+				"stres",
+				"uncategorized"
+			],
+			"shopTags": [
+				"anxietate",
+				"blackfriday",
+				"creier",
+				"depresie",
+				"insomnie",
+				"insomnii",
+				"nw",
+				"oboseala",
+				"slabire",
+				"somn",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Black Cohosh 40 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/black-cohosh/",
+			"blurb": "Black Cohosh 40 mg, pentru reducerea simptomelor menopauzei și sindromului ovarelor polichistice. Natural. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/08/Black-Cohosh-–-Cu-reflexie.webp",
+			"ingredients": [
+				"black-cohosh"
+			],
+			"healthProblems": [
+				"menopauza",
+				"ovar-polichistic",
+				"tulburari-de-somn"
+			],
+			"categories": [
+				"hormoni-aparat-genital",
+				"menopauza",
+				"ovare-polichistice"
+			],
+			"shopTags": [
+				"blackfriday",
+				"menopauza",
+				"nw",
+				"osteoporoza",
+				"ovar-polichistic"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitex 225 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/vitex-agnus-castus/",
+			"blurb": "Vitex Agnus-Castus, remediu natural în sindromul premenstrual și menopauză. Susține fertilitatea. Nu conține hormoni. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/08/Vitex-Agnus-Castus-–-Cu-reflexie.webp",
+			"ingredients": [
+				"vitex-agnus-castus"
+			],
+			"healthProblems": [
+				"dureri-menstruale",
+				"infertilitate",
+				"libidou-scazut",
+				"menopauza",
+				"menstruatie-neregulata",
+				"ovar-polichistic"
+			],
+			"categories": [
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"menopauza",
+				"ovare-polichistice",
+				"sindrom-premenstrual",
+				"tract-urinar",
+				"prostata"
+			],
+			"shopTags": [
+				"blackfriday",
+				"ciclu-menstrual",
+				"infertilitate",
+				"menopauza",
+				"nw",
+				"ovar-polichistic",
+				"sindrom-premenstrual"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Shilajit Fulvic Complex 250 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/nou-shilajit-fulvic-complex/",
+			"blurb": "Shilajit Fulvic Complex 250 mg, extract purificat cu acțiune tonică, adaptogenă și antiaging. Indicat în efort fizic și psihic prelungit. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/08/Shilajit-Fulvic-Complex-–-Cu-reflexie.webp",
+			"ingredients": [
+				"acid-fulvic",
+				"shilajit"
+			],
+			"healthProblems": [
+				"detoxifiere",
+				"energie",
+				"epuizare",
+				"imunitate-scazuta"
+			],
+			"categories": [
+				"sistem-digestiv",
+				"digestie",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"echilibru-emotional",
+				"stres-somn",
+				"adaptogene",
+				"metabolism",
+				"rezistenta-insulina",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"uncategorized"
+			],
+			"shopTags": [
+				"adaptogen",
+				"antiaging",
+				"antistres",
+				"blackfriday",
+				"detoxifiere",
+				"imunitate",
+				"nw",
+				"primavie",
+				"sistem-imunitar"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Boswellia 500 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/boswellia/",
+			"blurb": "Boswellia 500 mg, extract cu acțiune antiinflamatoare pentru reducerea disconfortului articular. Susține mobilitatea și flexibilitatea articulațiilor. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/08/Boswellia-–-Cu-reflexie.webp",
+			"ingredients": [
+				"boswellia"
+			],
+			"healthProblems": [
+				"disconfort-articular",
+				"durere-de-spate",
+				"inflamatie",
+				"tendinita"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"artroza-artrita",
+				"antiinflamatoare",
+				"sistem-cardiovascular",
+				"colesterol-trigliceride"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"articulatii",
+				"blackfriday",
+				"colesterol",
+				"dureri-articulare",
+				"inflamatie",
+				"nw",
+				"sanatatea-articulatiilor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina D și Cofactori, 30 capsule",
+			"url": "https://zenyth.ro/produse/nou-vitamin-d-cofactors/",
+			"blurb": "Vitamina D și Cofactori pentru sănătatea sistemului osos, muscular și a dinților. Utilă în oboseală cronică, anxietate și boli autoimune. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/06/Vitamin-D-Cofactors-–-Cu-reflexie.webp",
+			"ingredients": [
+				"magneziu",
+				"vitamina-d",
+				"vitamina-k2"
+			],
+			"healthProblems": [
+				"antiaging",
+				"artrita-si-artroza",
+				"crampe-musculare",
+				"disconfort-articular",
+				"imunitate-scazuta",
+				"osteoporoza",
+				"raceala-si-gripa",
+				"sanatatea-tiroidei"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"imunitate",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"hormoni-aparat-genital",
+				"glanda-tiroida",
+				"vitamine",
+				"vitamina-d",
+				"vitamina-k2",
+				"uncategorized"
+			],
+			"shopTags": [
+				"gama-magneziu",
+				"imun10",
+				"imunitate",
+				"nw",
+				"promotie-lunara",
+				"sistem-osos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Magneziu Malat 1200 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/magnesium-malate/",
+			"blurb": "Magneziu Malat 1200 mg susține sistemul nervos și muscular. Indicat în fibromialgie și dureri cronice. Reduce oboseala și extenuarea. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/06/Magnesium-malate-–-Cu-reflexie.webp",
+			"ingredients": [
+				"magneziu"
+			],
+			"healthProblems": [
+				"anxietate",
+				"durere-de-cap",
+				"durere-de-spate",
+				"energie",
+				"migrene",
+				"oboseala-cronica",
+				"picioare-nelinistite",
+				"picioare-obosite",
+				"sanatatea-creierului",
+				"stres",
+				"tinitus",
+				"vertij"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"dureri-articulare",
+				"sanatatea-muschilor",
+				"oase-sanatoase",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"lipsa-energie-oboseala",
+				"concentrare",
+				"sistem-cardiovascular",
+				"inima",
+				"minerale",
+				"magneziu",
+				"uncategorized"
+			],
+			"shopTags": [
+				"adaptogen",
+				"anxietate",
+				"blackfriday",
+				"energie",
+				"gama-magneziu",
+				"imunitate",
+				"magneziu",
+				"nw",
+				"oboseala",
+				"sistem-muscular",
+				"sistem-nervos",
+				"somn",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "L-Teanină 100 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/l-theanine-100-mg/",
+			"blurb": "L-Teanină 100 mg, extract de ceai verde cu 98% L-teanină. Îmbunătățește concentrarea, activitatea cerebrală și reduce stresul. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/02/L-Theanine-–-Cu-reflexie-2-768x1077.webp",
+			"ingredients": [
+				"ceai-verde",
+				"l-teanina"
+			],
+			"healthProblems": [
+				"anxietate",
+				"burnout",
+				"lipsa-de-atentie-si-concentrare",
+				"memorie-slaba",
+				"oboseala-cronica",
+				"stres"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"concentrare",
+				"echilibru-emotional",
+				"stres-somn",
+				"adaptogene",
+				"anxietate",
+				"stres"
+			],
+			"shopTags": [
+				"adaptogen",
+				"anxietate",
+				"back-to-school",
+				"blackfriday",
+				"imunitate",
+				"nw",
+				"somn",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Rhodiola Rosavins 500 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/rhodiola-rosavins/",
+			"blurb": "Rhodiola Rosavins 500 mg, adaptogen pentru creșterea rezistenței la stres psihic și fizic. Tonic, nootropic și anxiolitic natural. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/02/Rhodiola-Rosavins-–-Cu-reflexie.webp",
+			"ingredients": [
+				"rhodiola"
+			],
+			"healthProblems": [
+				"anxietate",
+				"burnout",
+				"energie",
+				"lipsa-de-atentie-si-concentrare",
+				"oboseala-cronica",
+				"stres"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"memorie",
+				"concentrare",
+				"echilibru-emotional",
+				"stres-somn",
+				"adaptogene",
+				"anxietate",
+				"astenie",
+				"stres",
+				"hormoni-aparat-genital",
+				"tonice-sexuale",
+				"sportivi"
+			],
+			"shopTags": [
+				"adaptogen",
+				"antiaging",
+				"antistres",
+				"anxietate",
+				"blackfriday",
+				"depresie",
+				"inima",
+				"nw",
+				"sistem-imunitar",
+				"sistem-nervos",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Rhodiola Salidrosides 500 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/rhodiola-salidrosides/",
+			"blurb": "Rhodiola Salidrosides 500 mg, antiinflamator, antioxidant, cardio și neuroprotector. Reduce stresul, util în anxietate și depresie. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/02/Rhodiola-Salidrosides-–-Cu-reflexie.webp",
+			"ingredients": [
+				"rhodiola"
+			],
+			"healthProblems": [
+				"anxietate",
+				"burnout",
+				"energie",
+				"lipsa-de-atentie-si-concentrare",
+				"oboseala-cronica",
+				"stres"
+			],
+			"categories": [
+				"imunitate",
+				"intarirea-imunitatii",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"memorie",
+				"concentrare",
+				"echilibru-emotional",
+				"stres-somn",
+				"adaptogene",
+				"anxietate",
+				"astenie",
+				"stres",
+				"hormoni-aparat-genital",
+				"tonice-sexuale",
+				"sportivi"
+			],
+			"shopTags": [
+				"adaptogen",
+				"antiaging",
+				"antistres",
+				"anxietate",
+				"blackfriday",
+				"depresie",
+				"imunitate",
+				"inima",
+				"nw",
+				"oboseala",
+				"sistem-imunitar",
+				"sistem-nervos",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Quercetină Immune Complex, 30 capsule",
+			"url": "https://zenyth.ro/produse/quercetin-immune-complex/",
+			"blurb": "Quercetina Immune Complex, formulă unică pentru imunitate puternică și prevenirea infecțiilor virale. Reduce durata și simptomele răcelii și gripei. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/02/Quercetin-Immune-Complex-30-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"quercetina",
+				"vitamina-c",
+				"vitamina-d",
+				"zinc"
+			],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"imunitate-scazuta",
+				"raceala-si-gripa",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"raceala-gripa"
+			],
+			"shopTags": [
+				"alergii",
+				"antiinflamator",
+				"antioxidanti",
+				"blackfriday",
+				"gripa",
+				"imun10",
+				"imunitate",
+				"nw",
+				"raceala",
+				"raceli",
+				"sistem-imunitar"
+			],
+			"inStock": true
+		},
+		{
+			"name": "AdaptoHelp Complex, 30 capsule",
+			"url": "https://zenyth.ro/produse/adaptohelp-complex/",
+			"blurb": "",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/01/AdaptoHelp-–-Cu-reflexie.webp",
+			"ingredients": [
+				"ashwagandha",
+				"bacopa-monnieri",
+				"carnitina",
+				"curcumina",
+				"ginseng-siberian",
+				"rhodiola",
+				"seleniu",
+				"valeriana",
+				"vitamina-b6"
+			],
+			"healthProblems": [
+				"anxietate",
+				"brain-fog",
+				"burnout",
+				"energie",
+				"epuizare",
+				"lipsa-de-atentie-si-concentrare",
+				"memorie-slaba",
+				"oboseala-cronica",
+				"stres"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"memorie",
+				"concentrare",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"adaptogene",
+				"anxietate",
+				"somn-odihnitor",
+				"stres",
+				"copii"
+			],
+			"shopTags": [
+				"adaptogen",
+				"antistres",
+				"back-to-school",
+				"concentrare",
+				"insomnii",
+				"memorie",
+				"nw",
+				"oboseala",
+				"promotie-lunara",
+				"relaxare",
+				"somn",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Ginseng siberian 150 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/ginseng-siberian/",
+			"blurb": "Ginseng siberian, adaptogen și tonic natural. Crește rezistența la stres, îmbunătățește imunitatea și vitalitatea. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/01/Ginseng-Siberian-–-Cu-reflexie.webp",
+			"ingredients": [
+				"ginseng-siberian"
+			],
+			"healthProblems": [
+				"energie",
+				"epuizare",
+				"imunitate-scazuta",
+				"lipsa-de-atentie-si-concentrare",
+				"memorie-slaba",
+				"oboseala-cronica",
+				"sanatatea-creierului",
+				"stres"
+			],
+			"categories": [
+				"imunitate",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"memorie-concentrare",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"memorie",
+				"concentrare",
+				"echilibru-emotional",
+				"stres-somn",
+				"adaptogene",
+				"astenie",
+				"stres",
+				"hormoni-aparat-genital",
+				"tonice-sexuale"
+			],
+			"shopTags": [
+				"adaptogen",
+				"antistres",
+				"blackfriday",
+				"imunitate",
+				"memorie",
+				"nw",
+				"oboseala",
+				"raceala",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Ceai verde – Extract EGCG 200 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/green-tea-egcg-extract/",
+			"blurb": "Extract de ceai verde – EGCG 200 mg cu 98% polifenoli. Antioxidant, antiinflamator, antiviral, antialergic și imunomodulator natural. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/01/Green-Tea-Extract-–-Cu-reflexie.webp",
+			"ingredients": [
+				"ceai-verde"
+			],
+			"healthProblems": [
+				"antiaging",
+				"detoxifiere",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului"
+			],
+			"categories": [
+				"imunitate",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"detoxifiere-slabire",
+				"slabire-control-greutate",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"obezitate",
+				"metabolism",
+				"control-glicemie",
+				"uncategorized"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"antioxidanti",
+				"blackfriday",
+				"colesterol",
+				"glicemie",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"sanatatea-inimii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Melatonină 3 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/melatonin-3-mg/",
+			"blurb": "Melatonină 3 mg pentru reducerea tulburărilor de somn, îmbunătățirea calității somnului și reducerea timpului necesar adormirii. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/01/Melatonin-3-mg-–-Cu-reflexie.webp",
+			"ingredients": [
+				"melatonina"
+			],
+			"healthProblems": [
+				"insomnie",
+				"sanatatea-creierului",
+				"stres",
+				"tulburari-de-somn"
+			],
+			"categories": [
+				"imunitate",
+				"intarirea-imunitatii",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"somn-odihnitor"
+			],
+			"shopTags": [
+				"anxietate",
+				"blackfriday",
+				"creier",
+				"gaba",
+				"gaba-750-mg-si-stress-help",
+				"imunitate",
+				"insomnie",
+				"melatonin",
+				"melatonin-3-mg",
+				"melatonin-forte",
+				"nw",
+				"sanatatea-inimii",
+				"somn",
+				"stress-help"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina C +D3 +Zn, 60 capsule",
+			"url": "https://zenyth.ro/produse/vitamina-c-d3-zn/",
+			"blurb": "Vitamina C + D3 + Zn, complex pentru imunitate și reducerea simptomelor în infecții virale respiratorii. Acțiune de la primele semne de răceală. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/01/Vitamina-CD3Zn-–-Cu-reflexie-2-768x1077.webp",
+			"ingredients": [
+				"vitamina-c",
+				"vitamina-d",
+				"zinc"
+			],
+			"healthProblems": [
+				"imunitate-scazuta",
+				"inflamatie",
+				"piele-uscata",
+				"raceala-si-gripa",
+				"unghii-fragile"
+			],
+			"categories": [
+				"imunitate",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"vitamine",
+				"vitamina-c",
+				"vitamina-d",
+				"minerale",
+				"zinc"
+			],
+			"shopTags": [
+				"blackfriday",
+				"frumusete",
+				"gripa",
+				"imunitate",
+				"nw",
+				"par",
+				"piele",
+				"raceala",
+				"sanatate-respiratorie",
+				"sanatatea-inimii",
+				"sanatatea-oaselor",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "PentaMag, 30 capsule",
+			"url": "https://zenyth.ro/produse/pentamag/",
+			"blurb": "PentaMag, 5 săruri de magneziu + B6, pentru energie, sănătatea inimii și a sistemului nervos. Reduce oboseala și extenuarea. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/01/PentaMag-30-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"calciu",
+				"carnitina",
+				"magneziu",
+				"potasiu",
+				"vitamina-b6"
+			],
+			"healthProblems": [
+				"burnout",
+				"crampe-musculare",
+				"epuizare",
+				"lipsa-de-atentie-si-concentrare",
+				"memorie-slaba",
+				"oboseala-cronica",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului",
+				"stres"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"memorie",
+				"concentrare",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"anxietate",
+				"astenie",
+				"somn-odihnitor",
+				"stres",
+				"sistem-cardiovascular",
+				"inima",
+				"tensiune",
+				"sportivi",
+				"minerale",
+				"magneziu"
+			],
+			"shopTags": [
+				"antistres",
+				"back-to-school",
+				"blackfriday",
+				"energizare",
+				"gama-magneziu",
+				"imunitate",
+				"magneziu",
+				"nw",
+				"oboseala",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-inimii",
+				"stres"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Melatonină Forte 10 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/melatonin-forte-10-mg/",
+			"blurb": "Melatonină Forte 10 mg, formulă ultra puternică utilă în tulburări de somn și pentru întărirea imunității. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2021/01/Melatonin-10-mg-–-Cu-reflexie.webp",
+			"ingredients": [
+				"melatonina"
+			],
+			"healthProblems": [
+				"insomnie",
+				"sanatatea-creierului",
+				"stres",
+				"tulburari-de-somn"
+			],
+			"categories": [
+				"imunitate",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"somn-odihnitor",
+				"stres"
+			],
+			"shopTags": [
+				"anxietate",
+				"blackfriday",
+				"creier",
+				"gaba",
+				"gaba-750-mg-si-stress-help",
+				"imunitate",
+				"insomnie",
+				"melatonin",
+				"melatonin-3-mg",
+				"melatonin-forte",
+				"nw",
+				"sanatatea-inimii",
+				"somn",
+				"stress-help"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Zinc 25 mg, 90 capsule",
+			"url": "https://zenyth.ro/produse/zinc-25-90-capsule/",
+			"blurb": "Zinc 25 mg, sulfat de zinc pentru imunitate și protecție antioxidantă. Menține sănătatea pielii, părului și unghiilor. 90 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/11/Zinc-25-90-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"zinc"
+			],
+			"healthProblems": [
+				"antiaging",
+				"caderea-parului",
+				"celulita",
+				"dermatita-atopica-si-eczeme",
+				"imunitate-scazuta",
+				"piele-uscata",
+				"prostata",
+				"riduri",
+				"unghii-fragile",
+				"vedere-slaba"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"oase-sanatoase",
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"anti-aging",
+				"sanatatea-ochilor",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"tonice-sexuale",
+				"tract-urinar",
+				"prostata",
+				"minerale",
+				"zinc"
+			],
+			"shopTags": [
+				"blackfriday",
+				"fertilitate",
+				"frumusete",
+				"imunitate",
+				"nw",
+				"par",
+				"piele",
+				"sanatatea-oaselor",
+				"sistem-imunitar",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Quercetină 500 mg, 90 capsule",
+			"url": "https://zenyth.ro/produse/quercetin-90-capsule/",
+			"blurb": "Quercetina 500 mg, antioxidant 100% natural pentru imunitate și controlul alergiilor. Util în rinite alergice și astm bronșic. 90 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/10/Quercetin-90-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"quercetina"
+			],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"imunitate-scazuta",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"imunitate",
+				"alergii",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"raceala-gripa"
+			],
+			"shopTags": [
+				"alergii",
+				"antioxidanti",
+				"blackfriday",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"sanatatea-inimii",
+				"tiroida"
+			],
+			"inStock": true
+		},
+		{
+			"name": "DigestHelp, 20 capsule",
+			"url": "https://zenyth.ro/produse/digesthelp/",
+			"blurb": "DigestHelp, formulă cu enzime, probiotice și plante aromatice pentru digestie ușoară. Util în intoleranțe alimentare. Recomandat de la 10 ani. 20 capsule gastrorezistente.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/07/DigestHelp-–-Cu-reflexie.webp",
+			"ingredients": [
+				"anason",
+				"fenicul",
+				"ghimbir",
+				"menta"
+			],
+			"healthProblems": [
+				"balonare",
+				"disconfort-gastric",
+				"indigestie"
+			],
+			"categories": [
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"enzime-digestive",
+				"flora-intestinala",
+				"probiotice-si-prebiotice",
+				"probiotice"
+			],
+			"shopTags": [
+				"balonari",
+				"blackfriday",
+				"colon-iritabil",
+				"constipatie",
+				"digestie",
+				"enzime-digestive",
+				"greata",
+				"indigestie",
+				"probiotice",
+				"sanatatea-colonului",
+				"tranzit-intestinal"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Astragalus 450 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/astragalus/",
+			"blurb": "Astragalus 450 mg pentru imunitate puternică. Tonic și adaptogen natural. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/07/Astragalus-–-Cu-reflexie.webp",
+			"ingredients": [
+				"astragalus"
+			],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"epuizare",
+				"imunitate-scazuta",
+				"raceala-si-gripa",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"imunitate",
+				"alergii",
+				"intarirea-imunitatii",
+				"memorie-concentrare",
+				"tonice",
+				"stres-somn",
+				"adaptogene",
+				"astenie"
+			],
+			"shopTags": [
+				"adaptogen",
+				"alergii",
+				"antistres",
+				"blackfriday",
+				"gripa",
+				"imunitate",
+				"nw",
+				"raceala",
+				"sanatate-mentala",
+				"sanatate-respiratorie",
+				"sanatatea-inimii",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Schisandra 540 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/schisandra/",
+			"blurb": "Schisandra 540 mg pentru reducerea stresului și anxietății. Antioxidant, adaptogen, tonic general și sexual, protector hepatic. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/07/Schisandra-–-Cu-reflexie.webp",
+			"ingredients": [
+				"schisandra"
+			],
+			"healthProblems": [
+				"anxietate",
+				"burnout",
+				"oboseala-cronica",
+				"sanatatea-creierului",
+				"stres"
+			],
+			"categories": [
+				"imunitate",
+				"intarirea-imunitatii",
+				"memorie-concentrare",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"adaptogene",
+				"astenie",
+				"somn-odihnitor",
+				"stres",
+				"hormoni-aparat-genital",
+				"fertilitate"
+			],
+			"shopTags": [
+				"adaptogen",
+				"antistres",
+				"energizare",
+				"imunitate",
+				"memorie",
+				"nw",
+				"sanatate-mentala",
+				"sanatate-sexuala",
+				"sanatatea-ficatului",
+				"sistem-nervos"
+			],
+			"inStock": false
+		},
+		{
+			"name": "LiverHelp Forte 700 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/liverhelp-forte/",
+			"blurb": "LiverHelp Forte 700 mg, formulă complexă pentru sănătatea ficatului. Recomandat în hepatită, ficat gras, ficat obosit și ciroză. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [
+				"acid-alfa-lipoic",
+				"armurariu",
+				"fosfolipide",
+				"l-cisteina",
+				"lecitina",
+				"seleniu",
+				"silimarina"
+			],
+			"healthProblems": [
+				"colita",
+				"detoxifiere",
+				"ficat-gras",
+				"steatoza-hepatica"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"hepatoprotectoare",
+				"ficat-gras",
+				"bila-lenesa",
+				"sistem-cardiovascular",
+				"colesterol-trigliceride",
+				"uncategorized"
+			],
+			"shopTags": [
+				"bestseller",
+				"blackfriday",
+				"colesterol",
+				"detoxifiere",
+				"digestie",
+				"glicemie",
+				"nw",
+				"sanatatea-ficatului",
+				"slabire"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Echinacea cu Soc si Mușcată africană, 30 capsule",
+			"url": "https://zenyth.ro/produse/echinacea-soc-muscata-africana/",
+			"blurb": "Echinacea cu Soc și Mușcată africană 700 mg, pentru infecții respiratorii, calmarea gâtului, faringelui și corzilor vocale. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/07/Echinacea-cu-Soc-si-Muscata-africana-–-Cu-reflexie.webp",
+			"ingredients": [
+				"andrographis",
+				"echinacea",
+				"goldenseal",
+				"muscata-africana",
+				"soc",
+				"vitamina-c",
+				"zinc"
+			],
+			"healthProblems": [
+				"imunitate-scazuta",
+				"raceala-si-gripa"
+			],
+			"categories": [
+				"imunitate",
+				"antioxidanti",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"tuse",
+				"tract-urinar",
+				"infectii-urinare",
+				"copii"
+			],
+			"shopTags": [
+				"back-to-school",
+				"imunitate",
+				"nw",
+				"promotie-lunara",
+				"sanatate-respiratorie"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Super Vitamina D3 2000 UI, 120 capsule",
+			"url": "https://zenyth.ro/produse/super-vitamin-d3-2000-ui-120-cps/",
+			"blurb": "Vitamina D3 2000 UI cu ulei de cocos pentru imunitate puternică. Susține sănătatea oaselor, mușchilor și a dinților. 120 capsule moi, uleioase.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/06/Super-Vitamin-D3-120-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"cocos",
+				"vitamina-d"
+			],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"artrita-si-artroza",
+				"disconfort-articular",
+				"osteoporoza",
+				"raceala-si-gripa",
+				"sanatatea-tiroidei"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"articulatii-sanatoase",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"glanda-tiroida",
+				"sportivi",
+				"vitamine",
+				"vitamina-d"
+			],
+			"shopTags": [
+				"absorbtia-calciului",
+				"imunitate",
+				"nw",
+				"sanatate-musculara",
+				"sanatatea-inimii",
+				"sanatatea-oaselor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Zinc 25 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/zinc-25/",
+			"blurb": "Zinc 25 mg, sulfat de zinc pentru imunitate și protecție antioxidantă. Menține sănătatea pielii, părului și unghiilor. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/06/Zinc-25-30-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"zinc"
+			],
+			"healthProblems": [
+				"antiaging",
+				"caderea-parului",
+				"celulita",
+				"dermatita-atopica-si-eczeme",
+				"imunitate-scazuta",
+				"piele-uscata",
+				"prostata",
+				"riduri",
+				"unghii-fragile",
+				"vedere-slaba"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"oase-sanatoase",
+				"imunitate",
+				"alergii",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"anti-aging",
+				"sanatatea-ochilor",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"tonice-sexuale",
+				"tract-urinar",
+				"prostata",
+				"minerale",
+				"zinc"
+			],
+			"shopTags": [
+				"back-to-school",
+				"blackfriday",
+				"fertilitate",
+				"frumusete",
+				"imun10",
+				"imunitate",
+				"nw",
+				"par",
+				"piele",
+				"sanatatea-oaselor",
+				"sistem-imunitar",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Collagen + Hyaluron, 150 g pulbere",
+			"url": "https://zenyth.ro/produse/collagen-hyaluron/",
+			"blurb": "Collagen + Hyaluron, colagen hidrolizat de tip I și III Verisol® și acid hialuronic, pentru piele, păr, unghii și articulații. Aromă naturală de căpșuni. 150 g pulbere.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [
+				"acid-hialuronic",
+				"colagen"
+			],
+			"healthProblems": [
+				"antiaging",
+				"caderea-parului",
+				"celulita",
+				"piele-uscata",
+				"riduri",
+				"unghii-fragile"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"oase-sanatoase",
+				"acid-hialuronic",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"celulita",
+				"colagen",
+				"anti-aging",
+				"sportivi",
+				"uncategorized"
+			],
+			"shopTags": [
+				"bestseller",
+				"blackfriday",
+				"carmen20",
+				"colagen",
+				"frumusete",
+				"nw",
+				"par",
+				"piele",
+				"sanatatea-articulatiilor",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Collagen Strawberry, 150 g pulbere",
+			"url": "https://zenyth.ro/produse/collagen-strawberry/",
+			"blurb": "Collagen Strawberry, colagen hidrolizat de tip I și III Verisol® pentru piele, păr, unghii și articulații. Aromă naturală de căpșuni. 150 g pulbere.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/05/Collagero-Collagen-Strawberry-–-Cu-reflexie.webp",
+			"ingredients": [
+				"colagen"
+			],
+			"healthProblems": [
+				"antiaging",
+				"caderea-parului",
+				"celulita",
+				"piele-uscata",
+				"riduri",
+				"unghii-fragile"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"celulita",
+				"colagen",
+				"anti-aging",
+				"sportivi"
+			],
+			"shopTags": [
+				"blackfriday",
+				"carmen20",
+				"colagen",
+				"frumusete",
+				"nw",
+				"par",
+				"piele",
+				"sanatatea-articulatiilor",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Collagen Pure, 150 g pulbere",
+			"url": "https://zenyth.ro/produse/collagen-pure/",
+			"blurb": "Collagen Pure, colagen hidrolizat de tip I și III Verisol® pentru piele, păr, unghii și articulații. Fără aromă. 150 g pulbere.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [
+				"colagen"
+			],
+			"healthProblems": [
+				"antiaging",
+				"caderea-parului",
+				"celulita",
+				"piele-uscata",
+				"riduri",
+				"unghii-fragile"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"sistem-digestiv",
+				"leaky-gut",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"celulita",
+				"colagen",
+				"anti-aging",
+				"sportivi",
+				"uncategorized"
+			],
+			"shopTags": [
+				"bestseller",
+				"blackfriday",
+				"carmen20",
+				"colagen",
+				"frumusete",
+				"nw",
+				"par",
+				"piele",
+				"sanatatea-articulatiilor",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Colobiotic, 20 miliarde CFU, 10 capsule",
+			"url": "https://zenyth.ro/produse/colobiotic-10-capsule/",
+			"blurb": "Colobiotic, 8 culturi probiotice și inulină, 20 miliarde CFU/capsulă. Sănătate digestivă și echilibrul florei intestinale. 100% natural. 10 capsule gastrorezistente.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/05/Colobiotic-10-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"inulina",
+				"lactobacili",
+				"prebiotice",
+				"probiotice"
+			],
+			"healthProblems": [
+				"balonare",
+				"constipatie",
+				"diaree",
+				"disconfort-gastric",
+				"indigestie",
+				"sindromul-intestinului-iritabil"
+			],
+			"categories": [
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"colon-iritabil",
+				"constipatie",
+				"diaree",
+				"flora-intestinala",
+				"leaky-gut",
+				"probiotice-si-prebiotice",
+				"probiotice",
+				"prebiotice",
+				"tract-urinar",
+				"infectii-urinare",
+				"copii"
+			],
+			"shopTags": [
+				"balonari",
+				"constipatie",
+				"diaree",
+				"digestie",
+				"imunitate",
+				"nw",
+				"prebiotice",
+				"probiotice",
+				"tranzit-intestinal"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Acid hialuronic și Colagen complex, 30 capsule",
+			"url": "https://zenyth.ro/produse/hyaluronic-acid-30-capsule/",
+			"blurb": "Acid hialuronic și Colagen complex pentru frumusețea și sănătatea pielii, părului și unghiilor. Menține mobilitatea articulațiilor. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/05/Hyaluronic-Acid-30-CPS-–-Cu-reflexie-1.webp",
+			"ingredients": [
+				"acid-hialuronic",
+				"colagen"
+			],
+			"healthProblems": [
+				"antiaging",
+				"caderea-parului",
+				"celulita",
+				"disconfort-articular",
+				"piele-uscata",
+				"riduri",
+				"unghii-fragile"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"acid-hialuronic",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"celulita",
+				"colagen",
+				"anti-aging",
+				"sportivi"
+			],
+			"shopTags": [
+				"anti-aging",
+				"articulatii",
+				"frumusete",
+				"nw",
+				"par",
+				"piele",
+				"riduri",
+				"sanatatea-articulatiilor",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Seleniu 200 mcg, 60 capsule",
+			"url": "https://zenyth.ro/produse/seleniu-200-mcg-60-capsule/",
+			"blurb": "Seleniu 200 mcg pentru funcționarea normală a glandei tiroide. Susține sănătatea părului și unghiilor. Potrivit pentru femei și bărbați. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/05/Seleniu-60-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"inozitol",
+				"seleniu"
+			],
+			"healthProblems": [
+				"caderea-parului",
+				"hipotiroidism",
+				"menopauza",
+				"prostata",
+				"sanatatea-tiroidei",
+				"unghii-fragile"
+			],
+			"categories": [
+				"imunitate",
+				"antioxidanti",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"anti-aging",
+				"varice-hemoroizi",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"menopauza",
+				"ovare-polichistice",
+				"glanda-tiroida",
+				"minerale",
+				"seleniu"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antioxidanti",
+				"frumusete",
+				"imunitate",
+				"nw",
+				"sanatate-sexuala",
+				"sanatatea-tiroidei",
+				"tiroida"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Andrographis, 30 capsule",
+			"url": "https://zenyth.ro/produse/andrographis/",
+			"blurb": "Andrographis, suport pentru imunitate puternică și reducereasimptomelor virozelor respiratorii. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/04/Andrographis-–-Cu-reflexie-1.webp",
+			"ingredients": [
+				"andrographis"
+			],
+			"healthProblems": [
+				"raceala-si-gripa",
+				"tuse"
+			],
+			"categories": [
+				"imunitate",
+				"alergii",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"tuse",
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"sistem-digestiv",
+				"diaree",
+				"hepatoprotectoare",
+				"tract-urinar",
+				"infectii-urinare"
+			],
+			"shopTags": [
+				"blackfriday",
+				"imunitate",
+				"infectii-urinare",
+				"nw",
+				"raceala",
+				"sanatate-respiratorie",
+				"sanatatea-tractului-urinar",
+				"sistem-imunitar",
+				"tuse"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina C 1000 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/vitamina-c-1000-mg-30-capsule/",
+			"blurb": "Vitamina C 1000 mg, 100% acid ascorbic pur pentru întărirea imunității în infecții virale. Protecție antioxidantă. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/04/Vitamina-C-Acid-ascorbic-30-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"vitamina-c"
+			],
+			"healthProblems": [
+				"antiaging",
+				"energie",
+				"imunitate-scazuta",
+				"oboseala-cronica",
+				"piele-uscata",
+				"raceala-si-gripa",
+				"riduri",
+				"unghii-fragile"
+			],
+			"categories": [
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"anti-aging",
+				"tract-urinar",
+				"infectii-urinare",
+				"vitamine",
+				"vitamina-c"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antiinflamator",
+				"antioxidanti",
+				"antistres",
+				"imunitate",
+				"nw",
+				"promotie-lunara",
+				"raceala",
+				"sanatate-respiratorie",
+				"sanatatea-oaselor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina D3 + K2 + Ca + Mg Complex, 30 capsule",
+			"url": "https://zenyth.ro/produse/vitamin-d3-k2-ca-mg-complex/",
+			"blurb": "Vitamina D3 + K2 + Ca + Mg Complex pentru sănătatea oaselor, inimii și imunitate puternică. Reduce oboseala. Previne osteoporoza. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/02/Vitamin-D3-K2-Ca-Mg-–-Cu-reflexie.webp",
+			"ingredients": [
+				"calciu",
+				"magneziu",
+				"vitamina-d",
+				"vitamina-k2"
+			],
+			"healthProblems": [
+				"artrita-si-artroza",
+				"disconfort-articular",
+				"hipotiroidism",
+				"imunitate-scazuta",
+				"inflamatie",
+				"osteoporoza",
+				"raceala-si-gripa",
+				"sanatatea-tiroidei",
+				"tendinita"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"articulatii-sanatoase",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"imunitate",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"hormoni-aparat-genital",
+				"menopauza",
+				"sportivi",
+				"vitamine",
+				"vitamina-d",
+				"vitamina-k2",
+				"uncategorized"
+			],
+			"shopTags": [
+				"absorbtia-calciului",
+				"back-to-school",
+				"blackfriday",
+				"gama-magneziu",
+				"imunitate",
+				"nw",
+				"sanatatea-oaselor",
+				"sanatatea-tiroidei",
+				"tiroida",
+				"tiroidita-hashimoto"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina D3 2000 UI + K2, 30 capsule",
+			"url": "https://zenyth.ro/produse/vitamin-d3-k2/",
+			"blurb": "Vitamina D3 2000 UI + K2 pentru absorbția corectă a calciului. Sănătatea oaselor, prevenția osteoporozei și imunitate puternică. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/02/Vitamin-D3-K2-30-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"vitamina-d",
+				"vitamina-k2"
+			],
+			"healthProblems": [
+				"artrita-si-artroza",
+				"caderea-parului",
+				"dermatita-atopica-si-eczeme",
+				"hipotiroidism",
+				"imunitate-scazuta",
+				"inflamatie",
+				"oboseala-cronica",
+				"osteoporoza",
+				"raceala-si-gripa",
+				"sanatatea-tiroidei"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"hormoni-aparat-genital",
+				"menopauza",
+				"glanda-tiroida",
+				"vitamine",
+				"vitamina-d",
+				"vitamina-k2",
+				"uncategorized"
+			],
+			"shopTags": [
+				"absorbtia-calciului",
+				"back-to-school",
+				"blackfriday",
+				"d3-k2",
+				"imunitate",
+				"nw",
+				"sanatatea-oaselor",
+				"sanatatea-tiroidei",
+				"tiroida",
+				"tiroidita-hashimoto"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina D3 5000 UI + K2 Forte, 30 capsule",
+			"url": "https://zenyth.ro/produse/vitamin-d3-k2-forte/",
+			"blurb": "",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [
+				"vitamina-d",
+				"vitamina-k2"
+			],
+			"healthProblems": [
+				"artrita-si-artroza",
+				"caderea-parului",
+				"dermatita-atopica-si-eczeme",
+				"hipotiroidism",
+				"imunitate-scazuta",
+				"inflamatie",
+				"oboseala-cronica",
+				"osteoporoza",
+				"sanatatea-tiroidei"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"hormoni-aparat-genital",
+				"menopauza",
+				"glanda-tiroida",
+				"sportivi",
+				"vitamine",
+				"vitamina-d",
+				"vitamina-k2",
+				"uncategorized"
+			],
+			"shopTags": [
+				"absorbtia-calciului",
+				"bestseller",
+				"blackfriday",
+				"d3-k2-forte",
+				"imunitate",
+				"nw",
+				"sanatatea-oaselor",
+				"sanatatea-tiroidei",
+				"tiroida",
+				"tiroidita-hashimoto"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Quercetină 500 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/quercetin/",
+			"blurb": "Quercetina 500 mg, antioxidant 100% natural pentru imunitate și controlul alergiilor. Util în rinite alergice și astm bronșic. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/01/Quercetin-30-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"quercetina"
+			],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"imunitate-scazuta",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"imunitate",
+				"alergii",
+				"antivirale-naturale",
+				"intarirea-imunitatii"
+			],
+			"shopTags": [
+				"alergii",
+				"antioxidanti",
+				"blackfriday",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"sanatatea-inimii",
+				"tiroida"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Myo-Inositol + Seleniu, 30 capsule",
+			"url": "https://zenyth.ro/produse/myo-inositol-selenium/",
+			"blurb": "Myo-Inositol + Seleniu pentru funcționarea normală a glandei tiroide și echilibru hormonal. Recomandat pentru femei și bărbați. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/01/Myo-Inositol-cu-Seleniu-–-Cu-reflexie.webp",
+			"ingredients": [
+				"inozitol",
+				"seleniu"
+			],
+			"healthProblems": [
+				"caderea-parului",
+				"hipotiroidism",
+				"infertilitate",
+				"ovar-polichistic",
+				"unghii-fragile"
+			],
+			"categories": [
+				"metabolism",
+				"rezistenta-insulina",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"ovare-polichistice",
+				"sindrom-premenstrual",
+				"glanda-tiroida",
+				"tonice-sexuale",
+				"minerale",
+				"seleniu"
+			],
+			"shopTags": [
+				"anxietate",
+				"blackfriday",
+				"frumusete",
+				"imunitate",
+				"nw",
+				"sanatatea-reproducerii",
+				"sanatatea-tiroidei",
+				"tiroida",
+				"tiroidita-hashimoto"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Magneziu Citrat 1200 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/magnesium-citrate/",
+			"blurb": "Magneziu Citrat 1200 mg pentru relaxare nervoasă și musculară. Reduce oboseala, anxietatea și stresul. Util în constipație și hipoaciditate gastrică. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/01/Magnesium-Citrate-–-Cu-reflexie.webp",
+			"ingredients": [
+				"magneziu"
+			],
+			"healthProblems": [
+				"anxietate",
+				"constipatie",
+				"crampe-musculare",
+				"oboseala-cronica",
+				"stres"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"sanatatea-muschilor",
+				"oase-sanatoase",
+				"sistem-digestiv",
+				"constipatie",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"lipsa-energie-oboseala",
+				"echilibru-emotional",
+				"stres-somn",
+				"anxietate",
+				"astenie",
+				"stres",
+				"sistem-cardiovascular",
+				"inima",
+				"sportivi",
+				"minerale",
+				"magneziu",
+				"uncategorized"
+			],
+			"shopTags": [
+				"antistres",
+				"anxietate",
+				"astenie",
+				"back-to-school",
+				"blackfriday",
+				"colesterol",
+				"constipatie",
+				"gama-magneziu",
+				"magneziu",
+				"nw",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-inimii",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Magneziu Bisglicinat 1000 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/magnesium-bisglycinate/",
+			"blurb": "Magneziu bisglicinat 1000 mg pentru calm, relaxare, somn de calitate. Util în depresie, anxietate, stres și migrene. Reduce oboseala. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/06/bestseller-rb.png",
+			"ingredients": [
+				"magneziu"
+			],
+			"healthProblems": [
+				"anxietate",
+				"depresie",
+				"insomnie",
+				"oboseala-cronica",
+				"picioare-nelinistite",
+				"sanatatea-creierului",
+				"stres",
+				"tinitus",
+				"tulburari-de-somn",
+				"vertij"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"articulatii-sanatoase",
+				"sanatatea-muschilor",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"lipsa-energie-oboseala",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"anxietate",
+				"astenie",
+				"somn-odihnitor",
+				"stres",
+				"sistem-cardiovascular",
+				"inima",
+				"tensiune",
+				"metabolism",
+				"rezistenta-insulina",
+				"sportivi",
+				"minerale",
+				"magneziu"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"antistres",
+				"anxietate",
+				"back-to-school",
+				"bestseller",
+				"blackfriday",
+				"gama-magneziu",
+				"magneziu",
+				"magneziu-bisglicinat",
+				"nw",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-inimii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "D-Manoză 550 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/d-mannose/",
+			"blurb": "D-Manoză 550 mg, soluție 100% naturală în infecții urinare cu E. coli. Util în infecții urinare și cistite. Susține sănătatea tractului urinar. 30 cps.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/01/D-Mannose-–-Cu-reflexie.webp",
+			"ingredients": [
+				"d-manoza"
+			],
+			"healthProblems": [
+				"cistita-si-infectii-urinare"
+			],
+			"categories": [
+				"tract-urinar",
+				"infectii-urinare"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"blackfriday",
+				"infectii-urinare",
+				"inflamatie",
+				"nw",
+				"urohelp-d-mannose"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Bacopa monnieri, 30 capsule",
+			"url": "https://zenyth.ro/produse/bacopa-monnieri/",
+			"blurb": "Bacopa monnieri, adaptogen pentru reducerea stresului, memorie și concentrare, ideal și pentru adolescenți. 100% natural. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2020/01/Bacopa-Monnieri-–-Cu-reflexie.webp",
+			"ingredients": [
+				"bacopa-monnieri"
+			],
+			"healthProblems": [
+				"anxietate",
+				"lipsa-de-atentie-si-concentrare",
+				"memorie-slaba",
+				"sanatatea-creierului",
+				"stres"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"memorie",
+				"concentrare",
+				"stres-somn",
+				"relaxare",
+				"adaptogene",
+				"anxietate",
+				"stres",
+				"copii"
+			],
+			"shopTags": [
+				"adaptogen",
+				"anti-aging",
+				"antistres",
+				"anxietate",
+				"back-to-school",
+				"blackfriday",
+				"imunitate",
+				"memorie",
+				"nw",
+				"sanatate-mentala"
+			],
+			"inStock": true
+		},
+		{
+			"name": "ImmunoHelp 700 mg, 45 capsule",
+			"url": "https://zenyth.ro/produse/immunohelp-45-capsule-700-mg/",
+			"blurb": "ImmunoHelp 700 mg, formulă complexă pentru susținerea imunității, utilă în răceală, gripă și alergii. 45 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/11/ImmunoHelp-–-Cu-reflexie.webp",
+			"ingredients": [
+				"astragalus",
+				"berberina",
+				"ceai-verde",
+				"curcumina",
+				"ghimbir",
+				"goldenseal",
+				"lecitina",
+				"maslin-frunze",
+				"propolis",
+				"turmeric"
+			],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"imunitate-scazuta",
+				"raceala-si-gripa"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"imunitate",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"tuse",
+				"tract-urinar",
+				"infectii-urinare"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"antioxidanti",
+				"antistres",
+				"back-to-school",
+				"blackfriday",
+				"energizare",
+				"imunitate",
+				"inflamatie",
+				"nw"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina C 1000 mg cu rodie, 60 capsule",
+			"url": "https://zenyth.ro/produse/vitamina-c-premium-cu-rodie-1000-mg-60-cps/",
+			"blurb": "Vitamina C 1000 mg cu rodie, formulă unică cu antioxidanți. Imunitate puternică, regenerare celulară și metabolism energetic normal. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/10/Vitamina-C-Rodie-60-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"curcumina",
+				"morcov",
+				"resveratrol",
+				"rodie",
+				"turmeric",
+				"vitamina-c"
+			],
+			"healthProblems": [
+				"antiaging",
+				"energie",
+				"imunitate-scazuta",
+				"oboseala-cronica",
+				"piele-uscata",
+				"raceala-si-gripa",
+				"riduri",
+				"unghii-fragile"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"anti-aging",
+				"sanatatea-ochilor",
+				"tract-urinar",
+				"infectii-urinare",
+				"vitamine",
+				"vitamina-c"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antiinflamator",
+				"antistres",
+				"astenie",
+				"back-to-school",
+				"crestere-rezistenta-fizica",
+				"frumusete",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"recuperare-dupa-efort",
+				"sanatate-musculara",
+				"sanatate-respiratorie",
+				"sanatatea-articulatiilor",
+				"sanatatea-inimii",
+				"sanatatea-oaselor",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Curcumin și Piperină 500 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/curcumin-piperine-60-cps/",
+			"blurb": "Curcumin și Piperină 500 mg, antiinflamator și antioxidant 100% natural. Reduce inflamația acută și disconfortul articular. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/10/CurcuminPiperin-60-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"curcumina",
+				"piperina",
+				"turmeric"
+			],
+			"healthProblems": [
+				"artrita-si-artroza",
+				"disconfort-articular",
+				"imunitate-scazuta",
+				"inflamatie",
+				"picioare-grele",
+				"picioare-umflate",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"articulatii-oase-muschi",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"antiinflamatoare",
+				"imunitate",
+				"antioxidanti",
+				"varice-hemoroizi"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antiinflamator",
+				"articulatii",
+				"dureri-articulare",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"recuperare-dupa-efort",
+				"sanatate-musculara",
+				"sanatatea-articulatiilor",
+				"sanatatea-ficatului",
+				"sanatatea-inimii",
+				"sanatatea-oaselor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Super Vitamina D3 2000 UI, 60 capsule",
+			"url": "https://zenyth.ro/produse/super-vitamin-d3-2000-ui-60-cps/",
+			"blurb": "Vitamina D3 2000 UI cu ulei de cocos pentru imunitate puternică. Susține sănătatea oaselor, mușchilor și a dinților. 60 capsule moi, uleioase.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/10/Super-Vitamin-D3-60-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"cocos",
+				"vitamina-d"
+			],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"artrita-si-artroza",
+				"disconfort-articular",
+				"hipotiroidism",
+				"imunitate-scazuta",
+				"inflamatie",
+				"osteoporoza",
+				"raceala-si-gripa",
+				"sanatatea-tiroidei"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"hormoni-aparat-genital",
+				"menopauza",
+				"glanda-tiroida",
+				"vitamine",
+				"vitamina-d",
+				"uncategorized"
+			],
+			"shopTags": [
+				"absorbtia-calciului",
+				"blackfriday",
+				"imunitate",
+				"nw",
+				"sanatate-musculara",
+				"sanatatea-inimii",
+				"sanatatea-oaselor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "ArtroHelp Forte, 28 plicuri x 5 g",
+			"url": "https://zenyth.ro/produse/artrohelp-forte-28-plicuri/",
+			"blurb": "ArtroHelp Forte cu acid hialuronic, pentru reducerea durerii și mobilitatea articulațiilor. Gust de portocale. 5 g/plic. 28 plicuri.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/09/ArtroHelp-Forte-28-plicuri-–-Fata-cu-reflexie-1.webp",
+			"ingredients": [
+				"acerola",
+				"acid-hialuronic",
+				"boswellia",
+				"bromelaina",
+				"cicoare",
+				"colagen",
+				"condroitina",
+				"curcumina",
+				"gheara-diavolului",
+				"glucozamina",
+				"inulina",
+				"magneziu",
+				"morcov",
+				"papaina",
+				"scortisoara",
+				"stevia",
+				"turmeric",
+				"vitamina-c"
+			],
+			"healthProblems": [
+				"artrita-si-artroza",
+				"disconfort-articular",
+				"durere-de-spate",
+				"inflamatie",
+				"osteoporoza",
+				"tendinita"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"antiinflamatoare",
+				"sportivi"
+			],
+			"shopTags": [
+				"anti-aging",
+				"articulatii",
+				"crestere-rezistenta-fizica",
+				"dureri-articulare",
+				"inflamatie",
+				"artro",
+				"nw",
+				"produse-artrohelp",
+				"recuperare-post-interventie-chirurgicala",
+				"sanatate-musculara",
+				"sanatatea-articulatiilor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Betaină HCL și Pepsină, 60 capsule",
+			"url": "https://zenyth.ro/produse/betaine-hcl-pepsin/",
+			"blurb": "Betaină HCL și Pepsină, sursă de acid clorhidric și pepsină, susține digestia și combate hipoaciditatea gastrică. 580 mg/capsulă, 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/09/Betaine-HCL-Pepsin-–-Cu-reflexie.webp",
+			"ingredients": [
+				"betaina",
+				"pepsina"
+			],
+			"healthProblems": [
+				"balonare",
+				"disconfort-gastric",
+				"hipoaciditate",
+				"reflux-gastroesofagian"
+			],
+			"categories": [
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"constipatie",
+				"enzime-digestive",
+				"hipoaciditate"
+			],
+			"shopTags": [
+				"blackfriday",
+				"digestie",
+				"hipoaciditate-gastrica",
+				"imunitate",
+				"nw",
+				"sanatatea-inimii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "UroHelp Forte, 30 capsule",
+			"url": "https://zenyth.ro/produse/urohelp-forte-30-capsule/",
+			"blurb": "UroHelp Forte, formulă unică împotriva infecțiilor urinare acute sau recurente. Antibiotic natural, antiinflamator și antibacterian. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/09/Urohelp-Forte-–-Cu-reflexie.webp",
+			"ingredients": [
+				"acid-hialuronic",
+				"afin",
+				"astragalus",
+				"berberina",
+				"curcumina",
+				"ghimbir",
+				"glucozamina",
+				"goldenseal",
+				"rodie",
+				"turmeric",
+				"ulm-rosu",
+				"vitamina-c"
+			],
+			"healthProblems": [
+				"cistita-si-infectii-urinare",
+				"imunitate-scazuta",
+				"inflamatie"
+			],
+			"categories": [
+				"imunitate",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"tract-urinar",
+				"infectii-urinare"
+			],
+			"shopTags": [
+				"antibiotic-natural",
+				"antiinflamator",
+				"blackfriday",
+				"detoxifiere",
+				"diuretic",
+				"imunitate",
+				"infectii-urinare",
+				"nw",
+				"sistem-imunitar",
+				"urohelp-d-mannose"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Carbo Forte, 60 g pulbere",
+			"url": "https://zenyth.ro/produse/carbo-forte/",
+			"blurb": "Carbo Forte, cărbune activat din coajă de nucă de cocos pentru digestie optimă. Pulbere cu dizolvare rapidă, efect imediat, 0% excipienți. 60 g.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/09/Carbo-Forte-–-Cu-reflexie.webp",
+			"ingredients": [
+				"carbune",
+				"cocos"
+			],
+			"healthProblems": [
+				"balonare",
+				"detoxifiere",
+				"disconfort-gastric",
+				"gaze-intestinale",
+				"indigestie"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-colon",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"diaree"
+			],
+			"shopTags": [
+				"balonari",
+				"blackfriday",
+				"diaree",
+				"digestie",
+				"nw"
+			],
+			"inStock": true
+		},
+		{
+			"name": "ProstaHelp Forte, 30 capsule",
+			"url": "https://zenyth.ro/produse/prostahelp-forte-30-capsule-vegetale/",
+			"blurb": "ProstaHelp Forte, formulă complexă pentru prostată, funcție urinară și reproductivă. Antiinflamator și antialgic natural. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/09/ProstaHelp-Forte-–-Cu-reflexie.webp",
+			"ingredients": [
+				"bromelaina",
+				"curcumina",
+				"prun-african",
+				"quercetina",
+				"rodie",
+				"palmier-pitic",
+				"turmeric"
+			],
+			"healthProblems": [
+				"disfunctie-erectila",
+				"inflamatie",
+				"prostata"
+			],
+			"categories": [
+				"hormoni-aparat-genital",
+				"tonice-sexuale",
+				"tract-urinar",
+				"prostata"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"antioxidanti",
+				"blackfriday",
+				"inflamatie",
+				"nw",
+				"prostata",
+				"sanatatea-prostatei",
+				"sanatatea-reproducerii",
+				"sanatatea-tractului-urinar",
+				"vezica-urinara"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Beauty Help Chocolate, 300 g pulbere",
+			"url": "https://zenyth.ro/produse/beauty-help-chocolate-300-g/",
+			"blurb": "Beauty Help Chocolate, formulă complexă 9-in-1 pentru piele, păr și unghii. Supliment alimentar PREMIUM cu gust de ciocolată. Pulbere pentru shake-uri. 300 g",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/09/Beauty-Help-Chocolate-Cu-reflexie.webp",
+			"ingredients": [
+				"acid-hialuronic",
+				"ceramozide",
+				"cicoare",
+				"coenzyma-q10",
+				"colagen",
+				"condroitina",
+				"glucozamina",
+				"inulina",
+				"morcov",
+				"msm",
+				"resveratrol",
+				"stevia",
+				"vitamina-c",
+				"vitamina-e"
+			],
+			"healthProblems": [
+				"antiaging",
+				"caderea-parului",
+				"celulita",
+				"piele-uscata",
+				"riduri",
+				"unghii-fragile"
+			],
+			"categories": [
+				"acid-hialuronic",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"celulita",
+				"colagen",
+				"anti-aging",
+				"longevitate"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antistres",
+				"beautyhelp-strawberry-beautyhelp-start",
+				"blackfriday",
+				"carmen20",
+				"dureri-articulare",
+				"energizare",
+				"frumusete",
+				"gama-beauty-help",
+				"imunitate",
+				"nw",
+				"par",
+				"piele",
+				"sanatatea-inimii",
+				"sanatatea-ochilor",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Beauty Start, 80 capsule",
+			"url": "https://zenyth.ro/produse/beauty-start-80-capsule-750-mg/",
+			"blurb": "Beauty Start, formulă complexă pentru frumusețea pielii, părului și unghiilor. 80 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/09/Beauty-Start-–-Cu-reflexie-1.webp",
+			"ingredients": [
+				"acid-hialuronic",
+				"cicoare",
+				"coenzyma-q10",
+				"colagen",
+				"inulina",
+				"vitamina-c"
+			],
+			"healthProblems": [
+				"antiaging",
+				"caderea-parului",
+				"celulita",
+				"piele-uscata",
+				"riduri",
+				"unghii-fragile"
+			],
+			"categories": [
+				"acid-hialuronic",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"celulita",
+				"colagen",
+				"anti-aging"
+			],
+			"shopTags": [
+				"anti-aging",
+				"beautyhelp-strawberry-beautyhelp-start",
+				"blackfriday",
+				"celulita",
+				"gama-beauty-help",
+				"imunitate",
+				"nutricosmetice",
+				"nw",
+				"par",
+				"piele",
+				"riduri",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "ArtroHelp Pain, 30 capsule",
+			"url": "https://zenyth.ro/produse/artrohelp-pain/",
+			"blurb": "ArtroHelp Pain cu acid hialuronic, acțiune imediată în dureri articulare și inflamații. 500 mg/capsulă. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/09/ArtroHelp-Pain-–-Cu-reflexie-1.webp",
+			"ingredients": [
+				"acid-hialuronic",
+				"boswellia",
+				"gheara-diavolului",
+				"piperina",
+				"rhodiola"
+			],
+			"healthProblems": [
+				"disconfort-articular",
+				"durere-de-spate",
+				"inflamatie"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"antiinflamatoare",
+				"sportivi"
+			],
+			"shopTags": [
+				"adaptogen",
+				"antiinflamator",
+				"articulatii",
+				"blackfriday",
+				"dureri-articulare",
+				"inflamatie",
+				"artro",
+				"nw",
+				"produse-artrohelp",
+				"recuperare-dupa-efort",
+				"sanatatea-articulatiilor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Iod natural BIO, 30 capsule",
+			"url": "https://zenyth.ro/produse/iod-natural-bio-30-capsule-vegetale/",
+			"blurb": "Iod Natural Bio, 100% organic și natural, cu iod din kelp și spirulină. Susține funcția tiroidei. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/02/Iod-Natural-Bio-–-Cu-reflexie.webp",
+			"ingredients": [
+				"iod",
+				"spirulina"
+			],
+			"healthProblems": [
+				"hipotiroidism"
+			],
+			"categories": [
+				"hormoni-aparat-genital",
+				"glanda-tiroida",
+				"minerale",
+				"iod"
+			],
+			"shopTags": [
+				"blackfriday",
+				"nw",
+				"piele",
+				"sanatatea-tiroidei",
+				"sistem-nervos",
+				"tiroida"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Stress Help 700 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/stress-help-30-capsule-700-mg/",
+			"blurb": "Stress Help 700 mg, complex adaptogen unic, potrivit în caz de stres cronic sau acut. Util în depresie, anxietate și oboseală psihică. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/01/Stress-Help-–-Cu-reflexie.webp",
+			"ingredients": [
+				"ashwagandha",
+				"bacopa-monnieri",
+				"carnitina",
+				"ceai-verde",
+				"curcumina",
+				"rhodiola",
+				"schisandra",
+				"turmeric"
+			],
+			"healthProblems": [
+				"anxietate",
+				"burnout",
+				"energie",
+				"lipsa-de-atentie-si-concentrare",
+				"oboseala-cronica"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"memorie",
+				"concentrare",
+				"echilibru-emotional",
+				"stres-somn",
+				"adaptogene",
+				"anxietate",
+				"somn-odihnitor",
+				"stres"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antistres",
+				"astenie",
+				"blackfriday",
+				"depresie",
+				"energizare",
+				"gaba",
+				"gaba-750-mg-si-stress-help",
+				"melatonin",
+				"melatonin-3-mg",
+				"melatonin-forte",
+				"memorie",
+				"nw",
+				"relaxare",
+				"sanatate-mentala",
+				"sistem-nervos",
+				"stress-help"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Seleniu 200 mcg, 30 capsule",
+			"url": "https://zenyth.ro/produse/seleniu-200-mcg-30-capsule-200-micrograme/",
+			"blurb": "Seleniu 200 mcg pentru funcționarea normală a glandei tiroide. Susține sănătatea părului și unghiilor. Potrivit pentru femei și bărbați. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/01/Seleniu-30-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"inozitol",
+				"seleniu"
+			],
+			"healthProblems": [
+				"caderea-parului",
+				"hipotiroidism",
+				"menopauza",
+				"prostata",
+				"sanatatea-tiroidei",
+				"unghii-fragile"
+			],
+			"categories": [
+				"imunitate",
+				"intarirea-imunitatii",
+				"produse-frumusete",
+				"anti-aging",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"ovare-polichistice",
+				"glanda-tiroida",
+				"tonice-sexuale",
+				"minerale",
+				"seleniu"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antioxidanti",
+				"frumusete",
+				"imunitate",
+				"nw",
+				"sanatate-sexuala",
+				"sanatatea-tiroidei",
+				"tiroida"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Resveratrol cu Seleniu 450 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/resveratrol-cu-seleniu-30-capsule-450-mg/",
+			"blurb": "Resveratrol cu Seleniu pentru protecție cardiovasculară și antiaging. Susține sănătatea pielii, părului, unghiilor, ochilor și articulațiilor. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/01/Resveratrol-–-Cu-reflexie.webp",
+			"ingredients": [
+				"resveratrol",
+				"seleniu"
+			],
+			"healthProblems": [
+				"antiaging",
+				"caderea-parului",
+				"picioare-grele",
+				"piele-uscata",
+				"sanatatea-cardiovasculara",
+				"unghii-fragile"
+			],
+			"categories": [
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"anti-aging",
+				"sistem-cardiovascular",
+				"colesterol-trigliceride",
+				"circulatie-sange",
+				"control-glicemie",
+				"sanatatea-ochilor",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"menopauza",
+				"glanda-tiroida",
+				"tonice-sexuale",
+				"tract-urinar",
+				"prostata",
+				"minerale",
+				"seleniu",
+				"uncategorized"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antioxidanti",
+				"blackfriday",
+				"circulatie",
+				"colesterol",
+				"frumusete",
+				"glicemie",
+				"imunitate",
+				"nw",
+				"sanatatea-articulatiilor",
+				"sanatatea-inimii",
+				"sanatatea-tiroidei",
+				"tiroida"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Colobiotic, 20 miliarde CFU, 30 capsule",
+			"url": "https://zenyth.ro/produse/colobiotic-30-capsule/",
+			"blurb": "Colobiotic, 8 culturi probiotice și inulină, 20 miliarde CFU/capsulă. Sănătate digestivă și echilibrul florei intestinale. 100% natural. 30 capsule gastrorezistente.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/01/Colobiotic-–-Cu-reflexie.webp",
+			"ingredients": [
+				"inulina",
+				"lactobacili",
+				"prebiotice",
+				"probiotice"
+			],
+			"healthProblems": [
+				"balonare",
+				"constipatie",
+				"diaree",
+				"disconfort-gastric",
+				"indigestie",
+				"leaky-gut",
+				"sindromul-intestinului-iritabil"
+			],
+			"categories": [
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"colon-iritabil",
+				"constipatie",
+				"flora-intestinala",
+				"leaky-gut",
+				"probiotice-si-prebiotice",
+				"probiotice",
+				"prebiotice",
+				"tract-urinar",
+				"infectii-urinare",
+				"copii"
+			],
+			"shopTags": [
+				"balonari",
+				"constipatie",
+				"diaree",
+				"digestie",
+				"imunitate",
+				"nw",
+				"prebiotice",
+				"probiotice",
+				"tranzit-intestinal"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Super Vitamina D3 2000 UI, 30 capsule",
+			"url": "https://zenyth.ro/produse/super-vitamin-d3-30-capsule-2000-ui/",
+			"blurb": "Vitamina D3 2000 UI cu ulei de cocos pentru imunitate puternică. Susține sănătatea oaselor, mușchilor și a dinților. 30 capsule moi, uleioase.",
+			"image": "https://zenyth.ro/wp-content/uploads/2019/01/Super-Vitamin-D3-30-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"cocos",
+				"vitamina-d"
+			],
+			"healthProblems": [
+				"alergii-sezoniere",
+				"artrita-si-artroza",
+				"disconfort-articular",
+				"hipotiroidism",
+				"imunitate-scazuta",
+				"inflamatie",
+				"osteoporoza",
+				"raceala-si-gripa",
+				"sanatatea-tiroidei"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"oase-sanatoase",
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"hormoni-aparat-genital",
+				"glanda-tiroida",
+				"vitamine",
+				"vitamina-d"
+			],
+			"shopTags": [
+				"absorbtia-calciului",
+				"back-to-school",
+				"imun10",
+				"imunitate",
+				"nw",
+				"sanatate-musculara",
+				"sanatatea-inimii",
+				"sanatatea-oaselor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Curcumin și Piperină 500 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/curcumin-piperine-30-capsule-500-mg/",
+			"blurb": "Curcumin și Piperină 500 mg, antiinflamator și antioxidant 100% natural. Reduce inflamația acută și disconfortul articular. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2018/12/CurcuminPiperin-30-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"curcumina",
+				"piperina",
+				"turmeric"
+			],
+			"healthProblems": [
+				"artrita-si-artroza",
+				"disconfort-articular",
+				"imunitate-scazuta",
+				"inflamatie",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"artroza-artrita",
+				"antiinflamatoare",
+				"imunitate",
+				"antioxidanti",
+				"varice-hemoroizi"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antiinflamator",
+				"articulatii",
+				"dureri-articulare",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"recuperare-dupa-efort",
+				"sanatate-musculara",
+				"sanatatea-articulatiilor",
+				"sanatatea-ficatului",
+				"sanatatea-inimii",
+				"sanatatea-oaselor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "ColonHelp, 240 g pulbere",
+			"url": "https://zenyth.ro/produse/colonhelp-240-g-pulbere/",
+			"blurb": "ColonHelp, formulă unică 100% naturală cu fibre, pentru detoxifiere, slăbire, reglarea tranzitului intestinal. 240 g pulbere.",
+			"image": "https://zenyth.ro/wp-content/uploads/2018/09/ColonHelp-240-g-–-Cu-reflexie-2-768x1077.webp",
+			"ingredients": [
+				"chimen",
+				"coriandru",
+				"omega3",
+				"oregano",
+				"patrunjel",
+				"psyllium",
+				"seminte-de-in"
+			],
+			"healthProblems": [
+				"balonare",
+				"constipatie",
+				"detoxifiere",
+				"diaree",
+				"kilograme-in-plus",
+				"tranzit-lent"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"detoxifiere-colon",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"colon-iritabil",
+				"constipatie",
+				"diaree",
+				"hepatoprotectoare",
+				"ficat-gras",
+				"flora-intestinala",
+				"probiotice-si-prebiotice",
+				"prebiotice",
+				"sistem-cardiovascular",
+				"varice-hemoroizi",
+				"colesterol-trigliceride",
+				"rezistenta-insulina",
+				"control-glicemie"
+			],
+			"shopTags": [
+				"balonari",
+				"colesterol",
+				"colon-iritabil",
+				"constipatie",
+				"detoxifiere",
+				"diaree",
+				"digestie",
+				"flora-intestinala",
+				"frumusete",
+				"glicemie",
+				"imunitate",
+				"nw",
+				"prebiotice",
+				"sanatatea-colonului",
+				"sanatatea-ficatului",
+				"slabire",
+				"tranzit-intestinal"
+			],
+			"inStock": false
+		},
+		{
+			"name": "ArtroHelp Forte, 14 plicuri x 5 g",
+			"url": "https://zenyth.ro/produse/artrohelp-forte-14plicuri-x-5-g-pulbere/",
+			"blurb": "ArtroHelp Forte cu acid hialuronic, pentru reducerea durerii și mobilitatea articulațiilor. Gust de portocale. 5 g/plic. 14 plicuri.",
+			"image": "https://zenyth.ro/wp-content/uploads/2018/09/ArtroHelp-Forte-14-plicuri-Fata-cu-reflexie.webp",
+			"ingredients": [
+				"acerola",
+				"boswellia",
+				"bromelaina",
+				"colagen",
+				"condroitina",
+				"gheara-diavolului",
+				"glucozamina",
+				"inulina",
+				"magneziu",
+				"morcov",
+				"papaina",
+				"scortisoara",
+				"stevia",
+				"turmeric",
+				"vitamina-c"
+			],
+			"healthProblems": [
+				"artrita-si-artroza",
+				"disconfort-articular",
+				"durere-de-spate",
+				"inflamatie",
+				"osteoporoza",
+				"tendinita"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"sanatatea-muschilor",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"antiinflamatoare",
+				"sportivi"
+			],
+			"shopTags": [
+				"anti-aging",
+				"articulatii",
+				"crestere-rezistenta-fizica",
+				"dureri-articulare",
+				"inflamatie",
+				"artro",
+				"nw",
+				"produse-artrohelp",
+				"refacerea-cartilajelor-articulare",
+				"sanatate-musculara"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Beauty Help Strawberry, 300 g pulbere",
+			"url": "https://zenyth.ro/produse/beauty-help-strawberry-300-g/",
+			"blurb": "Beauty Help Strawberry, formulă complexă 9-în-1 pentru piele, păr și unghii. Supliment alimentar PREMIUM cu gust de căpșuni. Pulbere pentru shake-uri. 300 g",
+			"image": "https://zenyth.ro/wp-content/uploads/2018/08/Beauty-Help-Strawberry-Cu-reflexie.webp",
+			"ingredients": [
+				"acid-hialuronic",
+				"astaxantina",
+				"ceramozide",
+				"cicoare",
+				"coenzyma-q10",
+				"colagen",
+				"condroitina",
+				"glucozamina",
+				"inulina",
+				"morcov",
+				"msm",
+				"resveratrol",
+				"stevia",
+				"vitamina-c",
+				"vitamina-e"
+			],
+			"healthProblems": [
+				"antiaging",
+				"caderea-parului",
+				"celulita",
+				"piele-uscata",
+				"riduri",
+				"unghii-fragile"
+			],
+			"categories": [
+				"acid-hialuronic",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"celulita",
+				"colagen",
+				"anti-aging",
+				"longevitate"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antistres",
+				"beautyhelp-strawberry-beautyhelp-start",
+				"blackfriday",
+				"carmen20",
+				"dureri-articulare",
+				"energizare",
+				"frumusete",
+				"gama-beauty-help",
+				"imunitate",
+				"nw",
+				"par",
+				"piele",
+				"sanatatea-inimii",
+				"sanatatea-ochilor",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina C 1000 mg cu rodie, 30 capsule",
+			"url": "https://zenyth.ro/produse/vitamina-c-premium-cu-rodie-bioflavonoide-si-resveratrol-30-capsule-1000-mg/",
+			"blurb": "Vitamina C 1000 mg cu rodie, formulă unică cu antioxidanți. Imunitate puternică, regenerare celulară și metabolism energetic normal. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2018/08/Vitamina-C-Rodie-30-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"curcumina",
+				"morcov",
+				"resveratrol",
+				"rodie",
+				"turmeric",
+				"vitamina-c"
+			],
+			"healthProblems": [
+				"antiaging",
+				"energie",
+				"imunitate-scazuta",
+				"oboseala-cronica",
+				"piele-uscata",
+				"raceala-si-gripa",
+				"riduri",
+				"unghii-fragile"
+			],
+			"categories": [
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"anti-aging",
+				"sanatatea-ochilor",
+				"tract-urinar",
+				"infectii-urinare",
+				"sportivi",
+				"vitamine",
+				"vitamina-c"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antiinflamator",
+				"antistres",
+				"astenie",
+				"blackfriday",
+				"frumusete",
+				"imun10",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"sanatate-musculara",
+				"sanatate-respiratorie",
+				"sanatatea-articulatiilor",
+				"sanatatea-inimii",
+				"sanatatea-oaselor",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Taurină 1000 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/taurine-60-cps-1000-mg/",
+			"blurb": "Taurină 1000 mg, aminoacid cu efect antioxidant. Susține sănătatea inimii, creierului și ochilor. Crește performanța sportivă. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2018/04/Taurine-–-Cu-reflexie-2-768x1077.webp",
+			"ingredients": [
+				"taurina"
+			],
+			"healthProblems": [
+				"antiaging",
+				"burnout",
+				"energie",
+				"epuizare",
+				"lipsa-de-atentie-si-concentrare",
+				"memorie-slaba",
+				"oboseala-cronica",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"memorie",
+				"concentrare",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"obezitate",
+				"metabolism",
+				"rezistenta-insulina",
+				"control-glicemie",
+				"sanatatea-ochilor",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"tonice-sexuale",
+				"sportivi"
+			],
+			"shopTags": [
+				"blackfriday",
+				"colesterol",
+				"creier",
+				"detoxifiere",
+				"glicemie",
+				"memorie",
+				"nw",
+				"recuperare-dupa-efort",
+				"recuperare-musculara",
+				"sanatatea-inimii",
+				"sanatatea-ochilor",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Acid hialuronic și Colagen complex, 60 capsule",
+			"url": "https://zenyth.ro/produse/hyaluronic-acid-with-collagen-complex-60-cps-700-mg/",
+			"blurb": "Acid hialuronic și Colagen complex pentru frumusețea și sănătatea pielii, părului și unghiilor. Menține mobilitatea articulațiilor. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2018/04/Hyaluronic-Acid-60-CPS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"acid-hialuronic",
+				"colagen"
+			],
+			"healthProblems": [
+				"antiaging",
+				"caderea-parului",
+				"celulita",
+				"disconfort-articular",
+				"piele-uscata",
+				"riduri",
+				"unghii-fragile"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"acid-hialuronic",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"colagen",
+				"anti-aging",
+				"sportivi"
+			],
+			"shopTags": [
+				"anti-aging",
+				"articulatii",
+				"frumusete",
+				"nw",
+				"par",
+				"piele",
+				"riduri",
+				"sanatatea-articulatiilor",
+				"unghii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Astaxantină naturală 6 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/astaxanthin-6-mg-30-capsule-6-mg/",
+			"blurb": "Astaxantină 100% naturală pentru protecție antioxidantă puternică, susține imunitatea, inima, pielea și ochii. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2018/04/Astaxanthin-–-Cu-reflexie.webp",
+			"ingredients": [
+				"astaxantina",
+				"cicoare",
+				"colagen",
+				"inulina"
+			],
+			"healthProblems": [
+				"antiaging",
+				"inflamatie",
+				"piele-uscata",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului",
+				"vedere-slaba"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"articulatii-sanatoase",
+				"antiinflamatoare",
+				"imunitate",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"anti-aging",
+				"sistem-cardiovascular",
+				"inima",
+				"circulatie-sange",
+				"sanatatea-ochilor",
+				"sportivi"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antiinflamator",
+				"articulatii",
+				"blackfriday",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"sanatatea-articulatiilor",
+				"sanatatea-inimii",
+				"sanatatea-oaselor",
+				"sanatatea-ochilor",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Goldenseal 300 mg, 45 capsule",
+			"url": "https://zenyth.ro/produse/goldenseal-45-capsule-300-mg/",
+			"blurb": "Goldenseal 300 mg, extract cu 10% berberină. Antibiotic natural, susține imunitatea. Util în infecții respiratorii și urinare. 45 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2018/04/Goldenseal-–-Cu-reflexie.webp",
+			"ingredients": [
+				"berberina",
+				"goldenseal"
+			],
+			"healthProblems": [
+				"cistita-si-infectii-urinare",
+				"imunitate-scazuta",
+				"raceala-si-gripa"
+			],
+			"categories": [
+				"imunitate",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"sistem-digestiv",
+				"digestie",
+				"diaree",
+				"tract-urinar",
+				"infectii-urinare"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"blackfriday",
+				"digestie",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"raceli"
+			],
+			"inStock": true
+		},
+		{
+			"name": "L-Lizină 550 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/l-lysine-60-cps-550-mg/",
+			"blurb": "L-Lizină 550 mg, aminoacid esențial pentru regenerarea țesuturilor și refacerea după exerciții fizice. Util în infecții cu herpes. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2018/04/L-Lysine-–-Cu-reflexie.webp",
+			"ingredients": [
+				"colagen",
+				"lizina"
+			],
+			"healthProblems": [
+				"imunitate-scazuta",
+				"piele-uscata"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"oase-sanatoase",
+				"imunitate",
+				"antivirale-naturale",
+				"intarirea-imunitatii",
+				"sportivi"
+			],
+			"shopTags": [
+				"antistres",
+				"astenie",
+				"blackfriday",
+				"imunitate",
+				"nw",
+				"recuperare-dupa-efort",
+				"recuperare-musculara",
+				"sanatate-musculara",
+				"sanatatea-oaselor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Ashwagandha KSM-66 300 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/ashwagandha-ksm-66-60-cps-300-mg/",
+			"blurb": "Ashwagandha KSM-66 300 mg, adaptogen puternic pentru reducerea stresului și simptomelor sindromului burnout. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2018/04/Ashwagandha-KSM-66-60-CPS-Cu-reflexie.webp",
+			"ingredients": [
+				"ashwagandha"
+			],
+			"healthProblems": [
+				"anxietate",
+				"burnout",
+				"depresie",
+				"energie",
+				"epuizare",
+				"insomnie",
+				"lipsa-de-atentie-si-concentrare",
+				"oboseala-cronica"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"stare-de-bine",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"memorie",
+				"concentrare",
+				"echilibru-emotional",
+				"stres-somn",
+				"relaxare",
+				"adaptogene",
+				"anxietate",
+				"astenie",
+				"somn-odihnitor",
+				"stres",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"menopauza",
+				"tonice-sexuale",
+				"sportivi"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antistres",
+				"blackfriday",
+				"energizare",
+				"imunitate",
+				"memorie",
+				"nw",
+				"respiratie",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatate-respiratorie",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Curcumin fitozomal Meriva® 500 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/curcumin-with-meriva-60-capsule-x-500-mg/",
+			"blurb": "Curcumin Meriva® 500 mg, formă fitozomală de turmeric de 29x mai puternică. Sănătatea inimii și articulațiilor. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2018/03/Curcumin-With-Meriva-–-Cu-reflexie.webp",
+			"ingredients": [
+				"curcumina",
+				"lecitina",
+				"turmeric"
+			],
+			"healthProblems": [
+				"artrita-si-artroza",
+				"disconfort-articular",
+				"imunitate-scazuta",
+				"inflamatie",
+				"picioare-grele",
+				"picioare-umflate",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"antiinflamatoare",
+				"imunitate",
+				"intarirea-imunitatii",
+				"sistem-digestiv",
+				"digestie",
+				"hepatoprotectoare",
+				"bila-lenesa",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"metabolism",
+				"rezistenta-insulina",
+				"control-glicemie"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antiinflamator",
+				"articulatii",
+				"blackfriday",
+				"crestere-rezistenta-fizica",
+				"detoxifiere",
+				"dureri-articulare",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"recuperare-dupa-efort",
+				"sanatate-musculara",
+				"sanatatea-articulatiilor",
+				"sanatatea-ficatului",
+				"sanatatea-oaselor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Longvida® Brain Curcumin 500 mg, 30 capsule",
+			"url": "https://zenyth.ro/produse/longvida-brain-curcumin-30-cps-x-500-mg/",
+			"blurb": "Longvida® Brain Curcumin 500 mg, absorbție de 65x mai mare decât extractul obișnuit. Susține creierul și funcțiile cognitive. Util în Alzheimer. 30 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2018/03/Longvida-Brain-Curcumin-–-Cu-reflexie.webp",
+			"ingredients": [
+				"curcumina",
+				"lecitina",
+				"turmeric"
+			],
+			"healthProblems": [
+				"brain-fog",
+				"oboseala-cronica",
+				"sanatatea-creierului",
+				"stres"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"imunitate",
+				"antioxidanti",
+				"memorie-concentrare",
+				"tonice",
+				"memorie",
+				"concentrare",
+				"varice-hemoroizi"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antiinflamator",
+				"antistres",
+				"articulatii",
+				"blackfriday",
+				"circulatie",
+				"detoxifiere",
+				"dureri-articulare",
+				"imunitate",
+				"inflamatie",
+				"memorie",
+				"nw",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-articulatiilor",
+				"sanatatea-ficatului",
+				"sanatatea-inimii",
+				"sanatatea-oaselor",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "BioGreens, 28 plicuri x 4 g",
+			"url": "https://zenyth.ro/produse/biogreens-28-plicuri-x-4g/",
+			"blurb": "BioGreens pulbere, superfood 100% BIO cu lăstari, alge și germeni. Formulă avansată pentru energizare, alcalinizare, detoxifiere și slăbire. 28 plicuri x 4 g",
+			"image": "https://zenyth.ro/wp-content/uploads/2017/11/Biogreens-Cutie-–-Fata-cu-reflexie.webp",
+			"ingredients": [
+				"acerola",
+				"chlorella",
+				"broccoli-germeni",
+				"grau-germeni",
+				"orz-germeni",
+				"grau-verde",
+				"menta",
+				"orz-verde",
+				"spirulina",
+				"vitamina-c"
+			],
+			"healthProblems": [
+				"apetit-crescut",
+				"detoxifiere",
+				"energie",
+				"epuizare",
+				"kilograme-in-plus",
+				"supraponderalitate"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"detoxifiere-colon",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"leaky-gut",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"celulita",
+				"anti-aging"
+			],
+			"shopTags": [
+				"alcalinizare",
+				"anti-aging",
+				"astenie",
+				"balonari",
+				"biogreens",
+				"blackfriday",
+				"detoxifiere",
+				"digestie",
+				"energizare",
+				"frumusete",
+				"imunitate",
+				"nw",
+				"sanatatea-ficatului",
+				"sanatatea-inimii",
+				"sanatatea-tractului-urinar",
+				"sistem-nervos",
+				"slabire"
+			],
+			"inStock": true
+		},
+		{
+			"name": "BioGreens, 120 capsule",
+			"url": "https://zenyth.ro/produse/biogreens-120-capsule/",
+			"blurb": "BioGreens, superfood 100% natural și organic cu lăstari, alge și germeni. Formulă avansată pentru energizare, alcalinizare, detoxifiere și slăbire. 120 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2017/11/Biogreens-Capsule-–-Cu-reflexie.webp",
+			"ingredients": [
+				"acerola",
+				"chlorella",
+				"broccoli-germeni",
+				"grau-germeni",
+				"orz-germeni",
+				"grau-verde",
+				"menta",
+				"orz-verde",
+				"spirulina",
+				"vitamina-c"
+			],
+			"healthProblems": [
+				"apetit-crescut",
+				"detoxifiere",
+				"energie",
+				"epuizare",
+				"kilograme-in-plus",
+				"supraponderalitate"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"detoxifiere-colon",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"celulita",
+				"anti-aging"
+			],
+			"shopTags": [
+				"alcalinizare",
+				"anti-aging",
+				"astenie",
+				"balonari",
+				"biogreens",
+				"blackfriday",
+				"detoxifiere",
+				"digestie",
+				"energizare",
+				"frumusete",
+				"imunitate",
+				"nw",
+				"sanatatea-ficatului",
+				"sanatatea-inimii",
+				"sanatatea-ochilor",
+				"sanatatea-tractului-urinar",
+				"sistem-nervos",
+				"slabire"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Coenzima Q10 100 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/coenzyme-q10/",
+			"blurb": "Coenzima Q10 100 mg pentru energie și sănătate cardiovasculară. Protecție antioxidantă, antiaging și reducerea oboselii. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2017/11/Coenzyme-Q10-–-Cu-reflexie.webp",
+			"ingredients": [
+				"coenzyma-q10"
+			],
+			"healthProblems": [
+				"antiaging",
+				"energie",
+				"epuizare",
+				"riduri",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului",
+				"tinitus",
+				"vedere-slaba",
+				"vertij"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"lipsa-energie-oboseala",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"anti-aging",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"circulatie-sange",
+				"obezitate",
+				"tensiune",
+				"sanatatea-ochilor",
+				"sportivi",
+				"longevitate",
+				"uncategorized"
+			],
+			"shopTags": [
+				"anti-aging",
+				"antistres",
+				"blackfriday",
+				"circulatie",
+				"crestere-rezistenta-fizica",
+				"energizare",
+				"frumusete",
+				"imunitate",
+				"nw",
+				"sanatate-musculara",
+				"sanatatea-inimii",
+				"sanatatea-ochilor",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Magneziu Marin 1000 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/marine-magnesium/",
+			"blurb": "Magneziu marin 1000 mg, susține metabolismul energetic și sistemul muscular. Reduce stresul, oboseala și extenuarea. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2017/11/Marine-Magnesium-–-Cu-reflexie-2-768x1077.webp",
+			"ingredients": [
+				"magneziu"
+			],
+			"healthProblems": [
+				"anxietate",
+				"burnout",
+				"carcei",
+				"crampe-musculare",
+				"epuizare",
+				"lipsa-de-atentie-si-concentrare",
+				"oboseala-cronica",
+				"sanatatea-creierului",
+				"stres",
+				"tinitus",
+				"vertij"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"sanatatea-muschilor",
+				"memorie-concentrare",
+				"stare-de-bine",
+				"lipsa-energie-oboseala",
+				"memorie",
+				"concentrare",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"tensiune",
+				"control-glicemie",
+				"sportivi",
+				"minerale",
+				"magneziu",
+				"uncategorized"
+			],
+			"shopTags": [
+				"adaptogen",
+				"antistres",
+				"articulatii",
+				"back-to-school",
+				"blackfriday",
+				"gama-magneziu",
+				"magneziu",
+				"memorie",
+				"nw",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-articulatiilor",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "D-Riboză, 140 g pulbere",
+			"url": "https://zenyth.ro/produse/d-ribose/",
+			"blurb": "D-Riboză 5000 mg susține funcția cardiacă și energia celulară. Protejează inima și crește rezistența la efort. 100% vegetală. 140 g pulbere.",
+			"image": "https://zenyth.ro/wp-content/uploads/2017/11/D-Ribose-–-Cu-reflexie.webp",
+			"ingredients": [
+				"d-riboza"
+			],
+			"healthProblems": [
+				"energie",
+				"kilograme-in-plus",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"circulatie-sange",
+				"obezitate",
+				"metabolism",
+				"rezistenta-insulina",
+				"sportivi"
+			],
+			"shopTags": [
+				"anti-aging",
+				"blackfriday",
+				"circulatie",
+				"crestere-rezistenta-fizica",
+				"energizare",
+				"nw",
+				"recuperare-dupa-efort",
+				"sanatate-musculara",
+				"sanatatea-inimii",
+				"slabire"
+			],
+			"inStock": true
+		},
+		{
+			"name": "N-Acetil L-Carnitină 550 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/n-acetyl-l-carnitine/",
+			"blurb": "N-Acetil L-Carnitină 550 mg pentru protecția inimii și creierului. Util în curele de slăbire, crește rezistența la efort. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2017/11/N-Acetyl-L-Carnitine-–-Cu-reflexie.webp",
+			"ingredients": [
+				"carnitina"
+			],
+			"healthProblems": [
+				"crampe-musculare",
+				"energie",
+				"kilograme-in-plus",
+				"memorie-slaba",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului",
+				"supraponderalitate"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"detoxifiere-slabire",
+				"slabire-control-greutate",
+				"memorie-concentrare",
+				"memorie",
+				"concentrare",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"circulatie-sange",
+				"obezitate",
+				"tensiune",
+				"metabolism",
+				"rezistenta-insulina",
+				"sportivi",
+				"uncategorized"
+			],
+			"shopTags": [
+				"anti-aging",
+				"blackfriday",
+				"crestere-rezistenta-fizica",
+				"energizare",
+				"nw",
+				"recuperare-dupa-efort",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-inimii",
+				"sanatatea-ochilor",
+				"sistem-nervos",
+				"slabire",
+				"tiroida"
+			],
+			"inStock": true
+		},
+		{
+			"name": "ColonHelp Detox Forte, 240 g pulbere",
+			"url": "https://zenyth.ro/produse/colonhelp-detox-forte/",
+			"blurb": "ColonHelp Detox Forte, îmbogăţit cu inulină şi plante verzi pentru detoxifiere avansată, 100% natural! 240 g pulbere.",
+			"image": "https://zenyth.ro/wp-content/uploads/2017/10/ColonHelp-Detox-Forte-–-Cu-reflexie-2-768x1077.webp",
+			"ingredients": [
+				"cardamom",
+				"chlorella",
+				"cicoare",
+				"coriandru",
+				"curcumina",
+				"ghimbir",
+				"inulina",
+				"nalba-mare",
+				"omega3",
+				"orz-verde",
+				"psyllium",
+				"seminte-de-in",
+				"turmeric"
+			],
+			"healthProblems": [
+				"balonare",
+				"constipatie",
+				"detoxifiere",
+				"diaree",
+				"kilograme-in-plus",
+				"leaky-gut",
+				"tranzit-lent"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"detoxifiere-colon",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"colon-iritabil",
+				"constipatie",
+				"diaree",
+				"hepatoprotectoare",
+				"ficat-gras",
+				"flora-intestinala",
+				"leaky-gut",
+				"probiotice-si-prebiotice",
+				"prebiotice",
+				"sistem-cardiovascular",
+				"colesterol-trigliceride",
+				"obezitate",
+				"metabolism",
+				"rezistenta-insulina",
+				"control-glicemie"
+			],
+			"shopTags": [
+				"balonari",
+				"colesterol",
+				"constipatie",
+				"detoxifiere",
+				"digestie",
+				"flora-intestinala",
+				"glicemie",
+				"imunitate",
+				"nw",
+				"prebiotice",
+				"sanatatea-ficatului",
+				"sanatatea-inimii",
+				"slabire",
+				"tranzit-intestinal"
+			],
+			"inStock": true
+		},
+		{
+			"name": "ColonHelp Probiotic Forte, 240 g pulbere",
+			"url": "https://zenyth.ro/produse/colonhelp-probiotic-forte/",
+			"blurb": "ColonHelp Probiotic Forte, îmbogăţit cu prebiotice și probiotice pentru detoxifiere și imunitate. 100% natural. 240 g pulbere.",
+			"image": "https://zenyth.ro/wp-content/uploads/2017/10/ColonHelp-Probiotic-Forte-–-Cu-reflexie-2-768x1077.webp",
+			"ingredients": [
+				"anason",
+				"chimen",
+				"cicoare",
+				"fenicul",
+				"inulina",
+				"lactobacili",
+				"menta",
+				"omega3",
+				"psyllium",
+				"seminte-de-in"
+			],
+			"healthProblems": [
+				"balonare",
+				"constipatie",
+				"detoxifiere",
+				"diaree",
+				"kilograme-in-plus",
+				"leaky-gut",
+				"tranzit-lent"
+			],
+			"categories": [
+				"imunitate",
+				"alergii",
+				"intarirea-imunitatii",
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"detoxifiere-colon",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"colon-iritabil",
+				"constipatie",
+				"diaree",
+				"flora-intestinala",
+				"leaky-gut",
+				"probiotice-si-prebiotice",
+				"probiotice",
+				"prebiotice",
+				"metabolism",
+				"control-glicemie"
+			],
+			"shopTags": [
+				"balonari",
+				"colesterol",
+				"constipatie",
+				"detoxifiere",
+				"diaree",
+				"digestie",
+				"flora-intestinala",
+				"imunitate",
+				"nw",
+				"prebiotice",
+				"probiotice",
+				"slabire",
+				"tranzit-intestinal"
+			],
+			"inStock": true
+		},
+		{
+			"name": "ColonHelp BIO, 480 g pulbere",
+			"url": "https://zenyth.ro/produse/colonhelp-bio/",
+			"blurb": "ColonHelp, formulă BIO, 100% naturală cu fibre, pentru detoxifiere, slăbire, reglarea tranzitului intestinal. 480 g pulbere.",
+			"image": "https://zenyth.ro/wp-content/uploads/2017/10/Colonhelp-bio-480g-–-Cu-reflexie.webp",
+			"ingredients": [
+				"chimen",
+				"coriandru",
+				"omega3",
+				"oregano",
+				"patrunjel",
+				"psyllium",
+				"seminte-de-in"
+			],
+			"healthProblems": [
+				"balonare",
+				"constipatie",
+				"detoxifiere",
+				"diaree",
+				"kilograme-in-plus",
+				"leaky-gut",
+				"tranzit-lent"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"detoxifiere-colon",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"colon-iritabil",
+				"constipatie",
+				"hepatoprotectoare",
+				"ficat-gras",
+				"flora-intestinala",
+				"leaky-gut",
+				"probiotice-si-prebiotice",
+				"prebiotice",
+				"sistem-cardiovascular",
+				"varice-hemoroizi",
+				"colesterol-trigliceride",
+				"obezitate",
+				"control-glicemie"
+			],
+			"shopTags": [
+				"balonari",
+				"blackfriday",
+				"colesterol",
+				"colon-iritabil",
+				"constipatie",
+				"detoxifiere",
+				"diaree",
+				"digestie",
+				"flora-intestinala",
+				"frumusete",
+				"glicemie",
+				"imunitate",
+				"nw",
+				"prebiotice",
+				"sanatatea-ficatului",
+				"slabire",
+				"tranzit-intestinal"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina E naturală, 60 capsule",
+			"url": "https://zenyth.ro/produse/natural-vitamin-e/",
+			"blurb": "Vitamina E 100% naturală pentru protecție antioxidantă și antiaging. Susține sănătatea inimii, sistemului nervos, ochilor și a pielii. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2017/09/Natural-Vitamin-E-–-Cu-reflexie.webp",
+			"ingredients": [
+				"vitamina-e"
+			],
+			"healthProblems": [
+				"antiaging",
+				"caderea-parului",
+				"piele-uscata",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"imunitate",
+				"antioxidanti",
+				"produse-frumusete",
+				"anti-aging",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"circulatie-sange",
+				"sanatatea-ochilor",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"tonice-sexuale",
+				"vitamine",
+				"vitamina-e"
+			],
+			"shopTags": [
+				"anti-aging",
+				"blackfriday",
+				"colesterol",
+				"frumusete",
+				"imunitate",
+				"nw",
+				"sanatate-sexuala",
+				"sanatatea-ficatului",
+				"sanatatea-inimii",
+				"sanatatea-ochilor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Organizator pastile",
+			"url": "https://zenyth.ro/produse/organizator-pastile/",
+			"blurb": "Cutie-organizator pentru pastile",
+			"image": "https://zenyth.ro/wp-content/uploads/2017/05/Organizator-3.webp",
+			"ingredients": [],
+			"healthProblems": [],
+			"categories": [
+				"diverse"
+			],
+			"shopTags": [],
+			"inStock": true
+		},
+		{
+			"name": "Vitamina K2 naturală, 60 capsule",
+			"url": "https://zenyth.ro/produse/natural-vitamin-k2-60-capsule-x-100-%c2%b5g/",
+			"blurb": "Vitamina K2 100% naturală, susține sănătatea oaselor și coagularea normală a sângelui. Previne osteoporoza. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/06/Natural-Vitamin-K2-–-Cu-reflexie.webp",
+			"ingredients": [
+				"vitamina-k2"
+			],
+			"healthProblems": [
+				"artrita-si-artroza",
+				"disconfort-articular",
+				"durere-de-spate",
+				"osteoporoza",
+				"picioare-grele",
+				"sanatatea-cardiovasculara",
+				"tendinita"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"circulatie-sange",
+				"vitamine",
+				"vitamina-k2"
+			],
+			"shopTags": [
+				"absorbtia-calciului",
+				"anti-aging",
+				"blackfriday",
+				"colesterol",
+				"nw",
+				"osteoporoza",
+				"sanatatea-inimii",
+				"sanatatea-oaselor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Ganoderma Reishi BIO 300 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/ganoderma-reishi-bio/",
+			"blurb": "Ganoderma Reishi Bio 300 mg, extract 100% natural și organic. Întărește imunitatea și reduce inflamația. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/06/Ganoderma-Reishi-Bio-–-Cu-reflexie.webp",
+			"ingredients": [
+				"ganoderma"
+			],
+			"healthProblems": [
+				"detoxifiere",
+				"imunitate-scazuta",
+				"raceala-si-gripa"
+			],
+			"categories": [
+				"imunitate",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride"
+			],
+			"shopTags": [
+				"anti-aging",
+				"back-to-school",
+				"blackfriday",
+				"colesterol",
+				"glicemie",
+				"imunitate",
+				"nw",
+				"prebiotice",
+				"sanatatea-ficatului",
+				"sanatatea-inimii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Bromelaină si Papaină, 60 capsule",
+			"url": "https://zenyth.ro/produse/bromelain-papain/",
+			"blurb": "Bromelaină și Papaină, enzime digestive 100% naturale pentru digestia proteinelor și sănătatea articulațiilor. 700 GDU/capsulă. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/Bromelain-Papain-–-Cu-reflexie.webp",
+			"ingredients": [
+				"bromelaina",
+				"papaina"
+			],
+			"healthProblems": [
+				"balonare",
+				"constipatie",
+				"disconfort-gastric"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"antiinflamatoare",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"enzime-digestive",
+				"hormoni-aparat-genital",
+				"glanda-tiroida",
+				"sportivi"
+			],
+			"shopTags": [
+				"antiinflamator",
+				"articulatii",
+				"balonari",
+				"blackfriday",
+				"digestie",
+				"dureri-articulare",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"recuperare-musculara",
+				"sanatate-musculara",
+				"sanatatea-articulatiilor",
+				"sanatatea-inimii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "L-Glutamină, 120 g pulbere",
+			"url": "https://zenyth.ro/produse/l-glutamine/",
+			"blurb": "L-Glutamină pulbere, 100% vegetal, susține sănătatea gastrointestinală, imunitatea și recuperarea musculară. Alcalinizant și antioxidant. 120 g.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/L-Glutamine-Kyowa-Quality-–-Cu-reflexie-1.webp",
+			"ingredients": [
+				"glutamina"
+			],
+			"healthProblems": [
+				"disconfort-gastric",
+				"imunitate-scazuta",
+				"leaky-gut"
+			],
+			"categories": [
+				"imunitate",
+				"intarirea-imunitatii",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"colon-iritabil",
+				"flora-intestinala",
+				"leaky-gut",
+				"sportivi"
+			],
+			"shopTags": [
+				"alcalinizare",
+				"antiinflamator",
+				"blackfriday",
+				"crestere-rezistenta-fizica",
+				"functionarea-muschilor",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"recuperare-dupa-efort",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Inulină FOS, 120 g pulbere",
+			"url": "https://zenyth.ro/produse/inulin-fos/",
+			"blurb": "Inulină FOS, fibre prebiotice și fructo-oligozaharide pentru flora intestinală, digestie, tranzit și greutate normală. 100% natural, 120 g.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/Inulin-FOS-–-Cu-reflexie.webp",
+			"ingredients": [
+				"cicoare",
+				"inulina"
+			],
+			"healthProblems": [
+				"constipatie",
+				"detoxifiere",
+				"disconfort-gastric",
+				"kilograme-in-plus"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"detoxifiere-colon",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"colon-iritabil",
+				"constipatie",
+				"diaree",
+				"flora-intestinala",
+				"leaky-gut",
+				"probiotice-si-prebiotice",
+				"prebiotice",
+				"metabolism",
+				"control-glicemie"
+			],
+			"shopTags": [
+				"absorbtia-calciului",
+				"blackfriday",
+				"digestie",
+				"flora-intestinala",
+				"glicemie",
+				"imunitate",
+				"nw",
+				"prebiotice",
+				"slabire",
+				"tranzit-intestinal"
+			],
+			"inStock": true
+		},
+		{
+			"name": "MSM 500 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/msm-500/",
+			"blurb": "MSM 500 mg pentru mobilitatea și flexibilitatea articulațiilor. Protector articular și sursă naturală de sulf. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/MSM-500-–-Cu-reflexie.webp",
+			"ingredients": [
+				"msm"
+			],
+			"healthProblems": [
+				"antiaging",
+				"artrita-si-artroza",
+				"crampe-musculare",
+				"disconfort-articular",
+				"durere-de-spate",
+				"riduri"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"osteoporoza",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"oase-sanatoase",
+				"artroza-artrita",
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"produse-frumusete",
+				"piele-par-si-unghii",
+				"celulita",
+				"anti-aging",
+				"sportivi"
+			],
+			"shopTags": [
+				"anti-aging",
+				"blackfriday",
+				"crestere-rezistenta-fizica",
+				"detoxifiere",
+				"dureri-articulare",
+				"frumusete",
+				"glicemie",
+				"inflamatie",
+				"nw",
+				"recuperare-dupa-efort",
+				"sanatate-musculara",
+				"sanatatea-articulatiilor",
+				"sanatatea-ficatului",
+				"sanatatea-oaselor"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Curcumin 550 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/curcumin/",
+			"blurb": "Curcumin 550 mg, extract standardizat de turmeric cu 95% curcuminoide, pentru sănătate cardiovasculară și articulară. 100% natural. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/Curcumin-–-Cu-reflexie.webp",
+			"ingredients": [
+				"curcumina",
+				"turmeric"
+			],
+			"healthProblems": [
+				"artrita-si-artroza",
+				"disconfort-articular",
+				"imunitate-scazuta",
+				"inflamatie",
+				"picioare-grele",
+				"picioare-umflate",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"articulatii-oase-muschi",
+				"dureri-articulare",
+				"articulatii-sanatoase",
+				"antiinflamatoare",
+				"imunitate",
+				"antioxidanti",
+				"sistem-cardiovascular",
+				"varice-hemoroizi",
+				"inima",
+				"colesterol-trigliceride"
+			],
+			"shopTags": [
+				"anti-aging",
+				"blackfriday",
+				"colesterol",
+				"detoxifiere",
+				"digestie",
+				"dureri-articulare",
+				"glicemie",
+				"imunitate",
+				"inflamatie",
+				"nw",
+				"recuperare-dupa-efort",
+				"sanatate-musculara",
+				"sanatatea-articulatiilor",
+				"sanatatea-ficatului",
+				"sanatatea-inimii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "N-Acetil Cisteină 300 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/n-acetyl-cysteine/",
+			"blurb": "N-Acetil Cisteină 300 mg, detoxifiant, antioxidant, mucolitic. Susține sănătatea inimii, creierului și ficatului. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/N-Acetyl-Cysteine-–-Cu-reflexie.webp",
+			"ingredients": [
+				"l-cisteina"
+			],
+			"healthProblems": [
+				"detoxifiere",
+				"ficat-gras",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului",
+				"steatoza-hepatica",
+				"tuse"
+			],
+			"categories": [
+				"imunitate",
+				"raceala-gripa",
+				"tuse",
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"sistem-cardiovascular",
+				"inima",
+				"sportivi"
+			],
+			"shopTags": [
+				"blackfriday",
+				"detoxifiere",
+				"energizare",
+				"frumusete",
+				"imunitate",
+				"nw",
+				"sanatate-musculara",
+				"sanatate-respiratorie",
+				"sanatate-tract-urinar",
+				"sanatatea-ficatului",
+				"sanatatea-inimii",
+				"sistem-nervos",
+				"slabire"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Acid Alfa Lipoic 250 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/alpha-lipoic-acid/",
+			"blurb": "Acid Alfa Lipoic 250 mg, antioxidant puternic pentru protecție celulară, inimă și sistem nervos. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/Alpha-Lipoic-Acid-–-Cu-reflexie-1.webp",
+			"ingredients": [
+				"acid-alfa-lipoic"
+			],
+			"healthProblems": [
+				"antiaging",
+				"energie",
+				"epuizare",
+				"picioare-grele",
+				"rezistenta-la-insulina",
+				"sanatatea-cardiovasculara",
+				"sanatatea-creierului"
+			],
+			"categories": [
+				"webinar-zenyth",
+				"imunitate",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"memorie-concentrare",
+				"tonice",
+				"lipsa-energie-oboseala",
+				"memorie",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"obezitate",
+				"metabolism",
+				"rezistenta-insulina",
+				"control-glicemie",
+				"hormoni-aparat-genital",
+				"glanda-tiroida",
+				"sportivi"
+			],
+			"shopTags": [
+				"anti-aging",
+				"blackfriday",
+				"colesterol",
+				"detoxifiere",
+				"energizare",
+				"frumusete",
+				"glicemie",
+				"memorie",
+				"nw",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-ficatului",
+				"sanatatea-inimii",
+				"sanatatea-ochilor",
+				"sistem-nervos",
+				"slabire"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Spirulină BIO 450 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/bio-spirulina-60-capsule-x-450-mg/",
+			"blurb": "",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/Bio-Spirulina-–-Cu-reflexie.webp",
+			"ingredients": [
+				"spirulina"
+			],
+			"healthProblems": [
+				"antiaging",
+				"detoxifiere",
+				"energie",
+				"ficat-gras"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"slabire-control-greutate",
+				"detoxifiere-colon",
+				"sistem-digestiv",
+				"digestie",
+				"hepatoprotectoare",
+				"ficat-gras",
+				"sistem-cardiovascular",
+				"colesterol-trigliceride",
+				"obezitate"
+			],
+			"shopTags": [
+				"anti-aging",
+				"blackfriday",
+				"detoxifiere",
+				"imunitate",
+				"nw",
+				"sanatate-musculara",
+				"sanatatea-ficatului",
+				"sanatatea-inimii",
+				"sistem-nervos",
+				"slabire"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Chlorella BIO 450 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/bio-chlorella-60-capsule-x-450-mg/",
+			"blurb": "Chlorella BIO 450 mg, extract 100% natural pentru susținerea sistemului cardiovascular, digestiv, nervos și imunității. Detoxifiant puternic. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/Bio-Chlorella-Capsule-–-Cu-reflexie.webp",
+			"ingredients": [
+				"chlorella"
+			],
+			"healthProblems": [
+				"detoxifiere",
+				"imunitate-scazuta",
+				"kilograme-in-plus",
+				"sanatatea-cardiovasculara",
+				"tranzit-lent"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"slabire-control-greutate",
+				"detoxifiere-colon",
+				"sistem-digestiv",
+				"digestie",
+				"balonari-gaze",
+				"hepatoprotectoare",
+				"ficat-gras",
+				"sistem-cardiovascular",
+				"colesterol-trigliceride",
+				"obezitate"
+			],
+			"shopTags": [
+				"anti-aging",
+				"blackfriday",
+				"detoxifiere",
+				"digestie",
+				"imunitate",
+				"nw",
+				"sanatate-mentala",
+				"sanatate-musculara",
+				"sanatatea-inimii",
+				"sanatatea-ochilor",
+				"sistem-nervos",
+				"slabire"
+			],
+			"inStock": true
+		},
+		{
+			"name": "L-Arginină 800 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/l-arginine/",
+			"blurb": "L-Arginină 800 mg, susține sănătatea cardiovasculară și funcția hepatică. Menține sănătatea sexuală la femei și bărbați. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/L-Arginine-–-Cu-reflexie.webp",
+			"ingredients": [
+				"arginina"
+			],
+			"healthProblems": [
+				"detoxifiere",
+				"ficat-gras",
+				"sanatatea-cardiovasculara"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"sistem-digestiv",
+				"hepatoprotectoare",
+				"ficat-gras",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"circulatie-sange",
+				"hormoni-aparat-genital",
+				"tonice-sexuale",
+				"sportivi"
+			],
+			"shopTags": [
+				"blackfriday",
+				"crestere-rezistenta-fizica",
+				"detoxifiere",
+				"glicemie",
+				"nw",
+				"recuperare-dupa-efort",
+				"sanatate-musculara",
+				"sanatate-sexuala",
+				"sanatatea-ficatului",
+				"sanatatea-inimii"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Acerola BIO 400 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/bio-acerola-60-capsule-x-400-mg/",
+			"blurb": "Acerola BIO 400 mg, produs 100% natural și organic, pentru suplimentarea aportului zilnic de vitamina C și susținerea imunității în sezonul rece. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/Bio-Acerola-Capsule-–-Cu-reflexie.webp",
+			"ingredients": [
+				"acerola",
+				"vitamina-c"
+			],
+			"healthProblems": [
+				"epuizare",
+				"imunitate-scazuta"
+			],
+			"categories": [
+				"imunitate",
+				"alergii",
+				"antioxidanti",
+				"intarirea-imunitatii",
+				"raceala-gripa",
+				"memorie-concentrare",
+				"lipsa-energie-oboseala",
+				"copii"
+			],
+			"shopTags": [
+				"anti-aging",
+				"articulatii",
+				"back-to-school",
+				"blackfriday",
+				"functionarea-muschilor",
+				"imunitate",
+				"nw",
+				"sanatatea-articulatiilor",
+				"sanatatea-ficatului",
+				"sanatatea-inimii",
+				"sanatatea-oaselor",
+				"sanatatea-tractului-urinar",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "Maca BIO 600 mg, 60 capsule",
+			"url": "https://zenyth.ro/produse/bio-maca/",
+			"blurb": "Maca BIO 600 mg, extract 100% natural și organic. Tonic, afrodisiac și energizant. Susține sănătatea sexuală. Potrivit pentru femei și bărbați. 60 capsule.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/Bio-Maca-–-Cu-reflexie.webp",
+			"ingredients": [
+				"maca"
+			],
+			"healthProblems": [
+				"disfunctie-erectila",
+				"energie"
+			],
+			"categories": [
+				"memorie-concentrare",
+				"tonice",
+				"sistem-cardiovascular",
+				"inima",
+				"colesterol-trigliceride",
+				"hormoni-aparat-genital",
+				"fertilitate",
+				"menopauza",
+				"tonice-sexuale",
+				"sportivi"
+			],
+			"shopTags": [
+				"adaptogen",
+				"anti-aging",
+				"antistres",
+				"blackfriday",
+				"crestere-rezistenta-fizica",
+				"detoxifiere",
+				"nw",
+				"sanatate-sexuala",
+				"sanatatea-ficatului",
+				"sanatatea-inimii",
+				"sistem-nervos"
+			],
+			"inStock": true
+		},
+		{
+			"name": "SilhouetteHelp, 450 g",
+			"url": "https://zenyth.ro/produse/silhouettehelp-450-g-pulbere/",
+			"blurb": "SilhouetteHelp, ceai natural pentru slăbit cu inozitol și plante. Activează metabolismul, reglează și menține greutatea corporală. 450 g.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/Silhouette-Help_450-g-–-Cu-reflexie-1.webp",
+			"ingredients": [
+				"afin",
+				"catina",
+				"ceai-verde",
+				"coriandru",
+				"gymnema",
+				"lemn-dulce",
+				"inozitol",
+				"papadie",
+				"schinduf"
+			],
+			"healthProblems": [
+				"apetit-crescut",
+				"detoxifiere",
+				"kilograme-in-plus"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"detoxifiere-colon",
+				"sistem-cardiovascular",
+				"obezitate",
+				"metabolism",
+				"rezistenta-insulina",
+				"control-glicemie",
+				"uncategorized"
+			],
+			"shopTags": [
+				"astenie",
+				"blackfriday",
+				"colesterol",
+				"detoxifiere",
+				"digestie",
+				"frumusete",
+				"glicemie",
+				"nw",
+				"sanatatea-ficatului",
+				"slabire"
+			],
+			"inStock": true
+		},
+		{
+			"name": "SilhouetteHelp, 225 g",
+			"url": "https://zenyth.ro/produse/silhouettehelp-225-g-pulbere/",
+			"blurb": "SilhouetteHelp, ceai natural pentru slăbit cu inozitol și plante. Activează metabolismul, reglează și menține greutatea corporală. 225 g.",
+			"image": "https://zenyth.ro/wp-content/uploads/2016/03/Silhouette-Help_225-g-–-Cu-reflexie-1.webp",
+			"ingredients": [
+				"afin",
+				"catina",
+				"ceai-verde",
+				"coriandru",
+				"gymnema",
+				"lemn-dulce",
+				"inozitol",
+				"papadie",
+				"schinduf"
+			],
+			"healthProblems": [
+				"apetit-crescut",
+				"detoxifiere",
+				"kilograme-in-plus"
+			],
+			"categories": [
+				"detoxifiere-slabire",
+				"detoxifiere-ficat",
+				"slabire-control-greutate",
+				"reducerea-apetitului",
+				"detoxifiere-colon",
+				"sistem-cardiovascular",
+				"obezitate",
+				"metabolism",
+				"rezistenta-insulina",
+				"control-glicemie"
+			],
+			"shopTags": [
+				"astenie",
+				"blackfriday",
+				"colesterol",
+				"detoxifiere",
+				"digestie",
+				"frumusete",
+				"glicemie",
+				"nw",
+				"sanatatea-ficatului",
+				"slabire"
+			],
+			"inStock": false
+		}
+	]
+}

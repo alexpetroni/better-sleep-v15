@@ -5,8 +5,8 @@ import type { SiteConfig } from '../types.ts';
 
 export const sleepSite: SiteConfig = {
 	id: 'sleep',
-	name: 'Better Sleep',
-	domain: 'better-sleep-v15.vercel.app',
+	name: 'Somnul Contează',
+	domain: 'somnulconteaza.ro',
 	// `ro` only until content is localized (FIX-15): drives the subscriber
 	// locale and hreflang alternates (none for a single locale).
 	locales: ['ro'],
@@ -43,12 +43,13 @@ export const sleepSite: SiteConfig = {
 	],
 	chatPersonaKey: 'sleep-coach',
 	chatWidget: true,
+	adBlockedTags: ['sarcina', 'copii', 'adhd', 'canabis'],
 	// Committed branded card (static/, regenerate with
 	// scripts/og-default-image.sh) — the site-wide og:image fallback (M-6).
 	ogImage: '/og-default.png',
 	email: {
-		from: 'salut@bettersleep.ro',
-		replyTo: 'salut@bettersleep.ro'
+		from: 'salut@somnulconteaza.ro',
+		replyTo: 'salut@somnulconteaza.ro'
 	},
 	nurture: [
 		{
@@ -60,7 +61,7 @@ export const sleepSite: SiteConfig = {
 				{
 					offsetDays: 0,
 					templateKey: 'nurture',
-					subject: 'Bine ai venit la Better Sleep',
+					subject: 'Bine ai venit la Somnul Contează',
 					paragraphs: [
 						'Îți mulțumim că te-ai abonat! De aici înainte îți trimitem, din când în când, sfaturi practice pentru un somn mai bun — fără spam, fără zgomot.',
 						'Un prim pas bun: evaluează-ți somnul cu testul nostru de 3 minute.'

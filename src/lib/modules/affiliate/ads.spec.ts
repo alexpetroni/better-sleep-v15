@@ -1,38 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isAffiliateUrl, placeAds, rankAds, splitHtmlForAd, type AdCandidate } from './ads.ts';
-
-function candidate(slug: string, tags: string[], name = slug): AdCandidate {
-	return { slug, name, tags };
-}
-
-describe('rankAds', () => {
-	it('keeps only products sharing at least one tag with the article', () => {
-		const ranked = rankAds(
-			[candidate('mag', ['magneziu']), candidate('mel', ['melatonina'])],
-			['magneziu', 'stres'],
-			3
-		);
-		expect(ranked.map((c) => c.slug)).toEqual(['mag']);
-	});
-
-	it('orders by tag overlap, then by name, and honours the limit', () => {
-		const ranked = rankAds(
-			[
-				candidate('one', ['stres'], 'Zeta'),
-				candidate('two', ['stres', 'magneziu'], 'Beta'),
-				candidate('three', ['stres'], 'Alfa'),
-				candidate('four', ['stres', 'magneziu', 'somn-profund'], 'Gama')
-			],
-			['stres', 'magneziu', 'somn-profund'],
-			3
-		);
-		expect(ranked.map((c) => c.slug)).toEqual(['four', 'two', 'three']);
-	});
-
-	it('returns nothing for an untagged article', () => {
-		expect(rankAds([candidate('mag', ['magneziu'])], [], 3)).toEqual([]);
-	});
-});
+import { isAffiliateUrl, placeAds, splitHtmlForAd } from './ads.ts';
 
 describe('splitHtmlForAd', () => {
 	it('splits before the middle h2 so the ad sits between sections', () => {

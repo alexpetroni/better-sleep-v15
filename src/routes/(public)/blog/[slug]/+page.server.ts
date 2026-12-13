@@ -1,24 +1,37 @@
 import { error } from '@sveltejs/kit';
 import { getDb } from '$lib/db';
-import { adBlurb, placeAds, splitHtmlForAd, type AffiliateAdData } from '$lib/modules/affiliate';
-import { listAdsForTags, type AdProduct } from '$lib/modules/affiliate/server';
+import { normalizeAdRequest, type AdOffer } from '$lib/modules/advertiser';
+import { getAdvertiser, getAdvertiserImageOrigin } from '$lib/modules/advertiser/server';
+import {
+	adBlurb,
+	isAffiliateUrl,
+	placeAds,
+	splitHtmlForAd,
+	type AffiliateAdData
+} from '$lib/modules/affiliate';
 import { getBySlug, renderArticleHtml } from '$lib/modules/blog/server';
 import { getImageProvider, imgSources, imgUrl } from '$lib/modules/media/server';
 import { canonicalUrl } from '$lib/seo';
 import { getSite } from '$lib/server/site';
 import type { PageServerLoad } from './$types';
 
-/** One ad between two sections + up to this many in the end-of-article strip. */
-const END_ADS = 3;
+/** The advertiser returns 1–2 offers per article: one inline, one at the end. */
+const ADS_PER_ARTICLE = 2;
 
-function toAdData(ad: AdProduct): AffiliateAdData {
+function toAdData(offer: AdOffer, merchant: string, imageOrigin: string | null): AffiliateAdData {
+	// The packshot renders only from the one origin CSP img-src allows.
+	const imageUrl =
+		offer.imageUrl && imageOrigin && new URL(offer.imageUrl).origin === imageOrigin
+			? offer.imageUrl
+			: null;
 	return {
-		slug: ad.slug,
-		name: ad.name,
-		blurb: adBlurb(ad.descriptionMd),
-		merchant: ad.merchant,
-		url: ad.url,
-		cover: ad.cover?.key ? imgSources(ad.cover, { w: 480, h: 300, fit: 'fill' }) : null
+		slug: offer.id,
+		name: offer.name,
+		blurb: adBlurb(offer.blurb),
+		merchant,
+		url: offer.url,
+		cover: null,
+		imageUrl
 	};
 }
 
@@ -33,14 +46,25 @@ export const load: PageServerLoad = async ({ params }) => {
 	const { article, cover } = found;
 	const html = await renderArticleHtml({ db: getDb() }, getImageProvider(), article.bodyMd);
 
-	// Affiliate ads: products whose tags overlap the article's, best match
-	// between the two middle sections, the rest after the article.
-	const ranked = await listAdsForTags(
-		{ db: getDb() },
-		{ tags: article.tags, sitePillarSlugs: site.pillars, limit: 1 + END_ADS }
+	// Affiliate ads: the advertiser answers the article's tags with 1–2
+	// offers (brand-safety tags excluded); the best goes between the two
+	// middle sections, the other after the article. Never throws — a failing
+	// advertiser means an article without ads.
+	const response = await getAdvertiser().match(
+		normalizeAdRequest({
+			tags: article.tags,
+			exclude: site.adBlockedTags,
+			limit: ADS_PER_ARTICLE,
+			placement: `blog/${article.slug}`,
+			publisher: site.domain
+		})
 	);
-	const split = ranked.length > 0 ? splitHtmlForAd(html) : null;
-	const ads = placeAds(ranked.map(toAdData), split !== null, END_ADS);
+	const imageOrigin = getAdvertiserImageOrigin();
+	const offers = response.offers
+		.filter((o) => isAffiliateUrl(o.url))
+		.map((o) => toAdData(o, response.advertiser.name, imageOrigin));
+	const split = offers.length > 0 ? splitHtmlForAd(html) : null;
+	const ads = placeAds(offers, split !== null, ADS_PER_ARTICLE);
 	const canonical = canonicalUrl(`/blog/${article.slug}`);
 	const description = article.seoDescription || article.excerpt;
 	// Fixed-size social card through imgproxy (og:image wants 1200×630).

@@ -1,4 +1,4 @@
-# STATE — betterSleep, shopless: affiliate products instead of a shop (2026-12-10, branch `shopless`)
+# STATE — Somnul Contează (betterSleep): shopless, advertiser simulator, article covers, rename (2026-12-11, branch `shopless`)
 
 Short by design (upstream FIX-16 shape): where the project is and what comes
 next. The dated history — better-base's FIX-* phases and betterSleep's BS-*
@@ -9,16 +9,42 @@ phases — is `docs/CHANGELOG.md`; the map is `docs/ARCHITECTURE.md`
 
 ## Where we are
 
+- **Renamed to Somnul Contează, domain `somnulconteaza.ro` (2026-12-11,
+  branch `shopless`).** The site config now says `name: 'Somnul Contează'`
+  and `domain: 'somnulconteaza.ro'`, and email goes from
+  `salut@somnulconteaza.ro`. Everything user-facing follows from those
+  values: header, footer, `<title>`, emails, and the ads' `utm_source`.
+  The repository and code identifiers keep the internal name `betterSleep`.
+  See § "Rename" below for the steps outside the repository.
+- **Article cover photos (2026-12-11, branch `shopless`).** Every one of
+  the 40 articles now has a cover photo. They are free CC0 stock photos
+  (StockSnap and Rawpixel's public-domain set, found through the Openverse
+  API), chosen for the topic and treated as one set: cropped to 16:10
+  (960×600) and given the same warm, muted grade (brown shadows, cream
+  highlights, the site palette) so the blog reads as one visual identity.
+  Details are in § "Article cover photos" below.
+- **Advertiser simulator (2026-12-10, branch `shopless`).** Article ads now
+  come from an **advertiser API**, not from the products table. Each article
+  sends its tags and gets 1–2 products from the advertiser's catalogue,
+  linking to the product page on zenyth.ro with `utm_*` tracking. The
+  advertiser is simulated: a vendored snapshot of the whole zenyth.ro shop
+  (164 products, captured 2026-12-10, 159 of them tagged into the site's
+  vocabulary), a deterministic matching engine, a public endpoint
+  `/api/advertiser/v1/ads`, and an admin page `/admin/advertiser` showing
+  every article's request and answer. `ADVERTISER_PROVIDER=http` swaps in a
+  real network over the same protocol. Details are in § "Advertiser
+  simulator" below and `src/lib/modules/advertiser/README.md`.
 - **Shopless (2026-12-10, branch `shopless`, not merged, not pushed).** The
   site no longer sells anything: cart, checkout, Stripe, orders, invoices /
   e-Factura, shipping / courier, `/magazin` and `/cos` are removed. Products
   are now **affiliate products**: an outbound link (`affiliate_url`), a
   `merchant` and `tags`. Articles carry `tags` too, and an article page shows
-  the products that share at least one of its tags as labelled ads
-  ("Publicitate · link afiliat", `rel="sponsored"`). The best match goes inline
-  before the middle `<h2>`, and up to 3 more go in an end strip with the
-  disclosure. The landing night-map chips link out the same way. Details are
-  in § "Shopless" below and `src/lib/modules/affiliate/README.md`. The bullets
+  labelled ads ("Publicitate · link afiliat", `rel="sponsored"`). Since the
+  advertiser simulator, those ads are the advertiser's 1–2 offers: the first
+  goes inline before the middle `<h2>`, the second in an end strip with the
+  disclosure. The landing night-map chips still link out from the products
+  table. Details are in `docs/CHANGELOG.md` § "Shopless" and
+  `src/lib/modules/affiliate/README.md`. The bullets
   that follow describe `main` (BS-11 and its hotfixes). Wherever they mention
   the shop, they are history on this branch.
 - **One codebase carrying both lines.** BS-11 merged better-base
@@ -125,102 +151,62 @@ VAT rates. What remains:
    are create-only**, so production keeps its old shop wording ("Magazin",
    Stripe, delivery, returns) until it is edited in `/admin/pages`. The new
    defaults in `pages/seed-pages.ts` are the template for that edit.
-6. **Affiliate links**: the 33 catalogue products point at plain
-   `https://zenyth.ro/produse/<slug>/` URLs. Add the affiliate programme's
-   tracking parameters (in `/admin/products/[id]` or by regenerating the
-   bundles) before the links earn anything.
+6. **Affiliate links**: the advertiser's offer links carry
+   `utm_source/medium/content` only, and the 33 night-map products point at
+   plain `https://zenyth.ro/produse/<slug>/` URLs. Add the affiliate
+   programme's own tracking parameter (in `trackedUrl`, or from a real
+   network via `ADVERTISER_PROVIDER=http`) before the links earn anything.
+   Ask the advertiser whether hotlinking their packshots is fine; if not, set
+   `ADVERTISER_IMAGE_ORIGIN=none`.
 7. Seven green nightly backups + one verified restore (`docs/RESTORE.md`).
 
-## Shopless — affiliate products instead of a shop (2026-12-10)
+## Rename — Somnul Contează on somnulconteaza.ro (2026-12-11)
 
-Asked for: "the site will not have a shop by itself, it will show affiliate
-products. Based on the article tags and a list of products with same tags,
-they will be inserted in the page as adds."
+**What changed**
 
-### What changed
+- `src/lib/config/sites/sleep.ts`:
+  - `name` is now `Somnul Contează` (with diacritics, two words);
+  - `domain` changes from `better-sleep-v15.vercel.app` to `somnulconteaza.ro`;
+  - `email.from` / `replyTo` are now `salut@somnulconteaza.ro`;
+  - the welcome email's subject now uses the new name.
+- `static/og-default.png`, the share card: the brand line now reads
+  "SOMNUL CONTEAZĂ" and the footer reads `somnulconteaza.ro`; the rest of
+  the card is unchanged. `scripts/og-default-image.sh` carries the same text.
+  ImageMagick is not installed here, so the PNG was repainted in place
+  rather than regenerated by the script.
+- Examples and the test config now use the new domain: `.env.example`,
+  `playwright.config.ts`, the advertiser README and `CLAUDE.md`.
+- **Unchanged on purpose:**
+  - storage bucket names (`deploy/sites.json`: `bettersleep-media`,
+    `bettersleep-fiscal`), because they are live infrastructure;
+  - test fixtures that use `bettersleep.ro` as an arbitrary example value;
+  - history docs.
 
-- **Migration 0029** (`drizzle/0029_affiliate_tags.sql`, additive):
-  `articles.tags text[]`, `products.affiliate_url`, `products.merchant`,
-  `products.tags text[]` + GIN index `products_tags_gin_idx`. The tables are
-  small, so the index is a plain `CREATE INDEX` (`docs/MIGRATIONS.md`).
-- **New module `modules/affiliate`** replaces `modules/shop`: schema
-  (the `products` table, shop columns kept as LEGACY), `service.ts`
-  (CRUD, `listAdsForTags` via `&&` overlap, `activeNightMapLinks`), pure
-  `ads.ts` (`rankAds`, `splitHtmlForAd`, `placeAds`), `blurb.ts`,
-  `night-map.ts`, `AffiliateAd.svelte`. `$lib/util/tags.ts` normalises tags;
-  `$lib/util/url.ts` is the shared http(s) check.
-- **Article page** (`/blog/[slug]`): the body is split for the inline ad, and
-  an end strip with a heading and disclosure is added. `/admin/articles/[id]` has a tags field.
-- **Admin products** became affiliate editing: link, merchant, status, tags,
-  description, cover, pillars, and a "placeable" badge. Orders are gone from the
-  nav, the dashboard, `ADMIN_ONLY_SECTIONS` and the audit actions.
-- **Content**: `scripts/article-meta.ro.json` and
-  `scripts/product-descriptions.ro.json` carry tags. Both generators were re-run,
-  so the 40 article bundles carry `tags` and the 33 product bundles carry
-  `affiliateUrl` / `merchant` / `tags` with no stock. Sensitive topics
-  (pregnancy, children, ADHD, cannabis) got no supplement tags, so they show
-  no ads. The bundle format refuses the legacy shop keys.
-- **Removed**: `modules/shop`, `modules/invoice`, `/magazin`, `/cos`,
-  `/admin/orders`, `/api/stripe`, `/api/invoices`, `/api/shipments`, the
-  `shipment-sync` / `efactura-submit` crons (also from `vercel.json`),
-  `server/cart.ts`, the `efactura:requeue` / `storage:fiscal-migrate`
-  scripts, the Stripe / courier / ANAF / `S3_INVOICE_BUCKET` env and their
-  boot / launch-check rules, the fiscal privacy probe, the cart cookie,
-  the order / invoice / shipping email templates, the `invoice.*` / `shop.*`
-  settings (with the auto-migrated VAT-schedule warning), the
-  `order-paid` nurture sequence, `util/vat-rates.ts`, ~190 message keys, and
-  the deps `stripe`, `pdf-lib`, `@pdf-lib/fontkit`, `fast-xml-parser`, `unpdf`.
-  The CSP `form-action` is now `'self'` only.
-- **Kept on purpose**: the orders / shipments / refunds / invoice tables are
-  declared in `src/lib/db/schema/legacy-commerce.ts`, so drizzle generates no
-  DROP. Fiscal rows are append-only, and an older deployment may hold some.
-  GDPR erase / export still anonymise and export them. The `company.*`
-  settings stay, because the legal identity block needs them.
-- **Sitemap**: no product URLs (products have no pages any more).
+- **Landing, "Trei pași":** card 01 ("Testul") now carries an "Începe
+  testul" button to `/quiz/arhetip-somn`. This adds a new message
+  `home_steps_1_cta`, and the pinned deck copy
+  (`landing-copy.pinned.json`) is updated with it. A new test in
+  `landing-render.spec` checks that the button sits in card 01 and links to
+  the quiz. Checked in the browser: clicking it opens the quiz, and the
+  layout holds on desktop and mobile.
 
-### Deferred
+**To do outside the repository (launch)**
 
-- **Backup and CI still know the fiscal bucket**: `scripts/backup.sh`,
-  `.github/workflows/backup.yml`, `deploy/sites.json` `fiscalBucket` and the
-  `ci.yml` env (`S3_INVOICE_BUCKET`, `COURIER_PROVIDER`, `STRIPE_SECRET_KEY`).
-  These are harmless to the app, and `migrate-workflow.spec.ts` /
-  `backup-script.spec.ts` pin them. Retiring them is a separate infra change.
-- **Legacy columns and tables**: drop them in a later, deliberate migration
-  once no deployment holds shop data (fiscal retention first).
-- **Click tracking** of affiliate links (an `/out/<slug>` redirect with a
-  counter) was not built. The links go straight to the merchant.
-- **The docs still describe the shop**: `ARCHITECTURE.md` § Shop, `DEPLOYMENT.md`,
-  `LAUNCH-CHECKLIST.md` and `RUNBOOK.md` were not rewritten. `ARCHITECTURE.md`
-  carries a pointer to this section.
+- On Vercel, add the `somnulconteaza.ro` domain and set `PUBLIC_SITE_URL` /
+  `ORIGIN` to `https://somnulconteaza.ro`. `launch:check` now requires the
+  `PUBLIC_SITE_URL` host to equal `somnulconteaza.ro`, so it will fail
+  against the old `*.vercel.app` URL until then.
+- Verify `somnulconteaza.ro` in Resend (SPF/DKIM) for `salut@`, and create
+  the mailbox or forwarding for the reply-to address.
+- Analytics: `PUBLIC_ANALYTICS_SITE_ID=somnulconteaza.ro`. The media domain,
+  if used, becomes `media.somnulconteaza.ro`.
 
-### Verification
+**Verification (2026-12-11, local 5434 stack only)**
 
-Run on this box against the local compose stack only: Postgres 5434 and MinIO
-9010, with `DATABASE_URL` / `S3_*` overridden, never the production values in
-`.env`.
-
-- `pnpm lint` clean; `pnpm check` 0 errors 0 warnings (web + formcomp); the
-  e2e files type-check with `tsc` (not part of `pnpm check`).
-- `pnpm test:unit`: web 125 files, 1094 passed, 4 skipped, **1 failed**:
-  `hooks.server.spec.ts` "sets the header set…" expects no HSTS, but `.env`
-  `PUBLIC_SITE_URL` is https. A clean `main` worktree under the same env fails
-  the same single test (152 files, 1467 passed, 1 failed). So the branch adds
-  no failure, and the env causes the HSTS one. formcomp: 9 files, 146 passed.
-- `pnpm audit --prod --audit-level=high` **fails on `main` as well**: advisories
-  published since BS-11 (better-auth incl. a critical, SvelteKit form-data DoS,
-  devalue, undici, cross-spawn, zod…). `main` has 51 findings (18 high, 2
-  critical) and this branch 49, because removing `stripe` / `pdf-lib` / … took
-  two away. Upgrading those dependencies is a separate task.
-- Builds: `pnpm build` (adapter-node) and
-  `DEPLOY_TARGET=vercel DB_DRIVER=neon pnpm build` both exit 0.
-- Smoke on the built node server (fresh local DB, `db:migrate` → `storage:init`
-  → `db:seed` → `content:init content/sleep`: 73 imported, 0 failed):
-  `/`, `/blog`, three articles, `/sanatate/somn`, `/quiz/arhetip-somn`,
-  `/pagini/termeni-si-conditii`, `/sitemap.xml`, `/admin/login` and `/api/health`
-  answer 200, and `/magazin` and `/cos` answer 404. The melatonin article shows
-  `melatonin-3-mg` inline plus `melatonin-forte-10-mg` and
-  `glicina-1000-mg-60-capsule` at the end; the glycine article shows 4 ads; the
-  pregnancy article shows none. The landing has 11 night-map chips, each an
-  `https://zenyth.ro/produse/…` link with `rel="sponsored noopener noreferrer"`.
-- Not run: `pnpm test:e2e` (Playwright suite; updated, not executed here) and
-  `pnpm test:neon`.
+- `pnpm lint`: pass. `pnpm check`: 0 errors / 0 warnings.
+- `pnpm test:unit`: 1117 passed, 4 skipped, 1 failed. The failure is the
+  same pre-existing HSTS test (root `.env`).
+- Both builds exit 0.
+- On the local server, the home page shows "Somnul Contează" 10 times and
+  "Better Sleep" 0 times. The `<title>` is "Somnul Contează — …". Article
+  ads carry `utm_source=somnulconteaza.ro`.

@@ -11,3 +11,8 @@ export function isHttpUrl(value: string): boolean {
 		return false;
 	}
 }
+
+/** The origin of an absolute http(s) URL, or null for anything else. */
+export function originOfUrl(value: string): string | null {
+	return isHttpUrl(value) ? new URL(value).origin : null;
+}

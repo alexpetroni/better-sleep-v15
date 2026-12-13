@@ -45,12 +45,12 @@ convert "$TMP/moon.png" \
 # Type: brand eyebrow, the deck's hero line, domain.
 convert "$TMP/stars.png" \
 	-font "$BOLD" -pointsize 30 -kerning 8 -fill "$MOON" \
-	-annotate +80+130 'BETTER SLEEP' \
+	-annotate +80+130 'SOMNUL CONTEAZĂ' \
 	-font "$BOLD" -pointsize 76 -kerning 0 -fill "$INK" \
 	-annotate +80+286 'Nu dormi prost.' \
 	-font "$BOLD" -pointsize 46 -fill "$MUTED" \
 	-annotate +80+360 'Dormi prost dintr-un motiv anume.' \
 	-font "$REG" -pointsize 28 -fill "$MUTED" \
-	-annotate +80+560 'bettersleep.ro' \
+	-annotate +80+560 'somnulconteaza.ro' \
 	-depth 8 -strip "$OUT"
 echo "Wrote $OUT"

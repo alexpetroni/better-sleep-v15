@@ -8,10 +8,14 @@ import { seedPillars } from '../../db/seed.ts';
 import { articlePillars, articles } from '../blog/schema.ts';
 import { listPublished } from '../blog/service.ts';
 import { NIGHT_MAP_SKUS } from '../affiliate/night-map.ts';
-import { activeNightMapLinks, listAdsForTags } from '../affiliate/service.ts';
+import { activeNightMapLinks } from '../affiliate/service.ts';
+import { createMockAdvertiser } from '../advertiser/mock-provider.ts';
+import { normalizeAdRequest } from '../advertiser/protocol.ts';
+import { resolveSiteConfig } from '../../config/index.ts';
 import { productPillars, products } from '../affiliate/schema.ts';
 import { formatCents } from '../../util/money.ts';
 import { storageConfigFromEnv } from '../media/env.ts';
+import { media } from '../media/schema.ts';
 import { createStorage } from '../media/storage.ts';
 import type { ContentDeps } from './export.ts';
 import { parseBundle, type ContentBundle } from './bundle.ts';
@@ -77,6 +81,30 @@ describe('the committed content/sleep article bundles', () => {
 		// Every article is pillar-tagged (site visibility runs on pillars).
 		const [tagged] = await db.select({ n: count() }).from(articlePillars);
 		expect(tagged.n).toBe(40);
+	});
+
+	it('every article has its own cover photo, stored, with Romanian alt text and a blurhash', async () => {
+		const rows = await db
+			.select({ slug: articles.slug, coverMediaId: articles.coverMediaId })
+			.from(articles);
+		expect(rows).toHaveLength(40);
+		const covers = await db.select().from(media);
+		const byId = new Map(covers.map((m) => [m.id, m]));
+		const seen = new Set<string>();
+		for (const row of rows) {
+			const cover = row.coverMediaId ? byId.get(row.coverMediaId) : undefined;
+			expect(cover, row.slug).toBeDefined();
+			expect(cover!.kind, row.slug).toBe('image');
+			expect(cover!.mime, row.slug).toBe('image/jpeg');
+			expect([cover!.width, cover!.height], row.slug).toEqual([960, 600]);
+			expect(cover!.alt, row.slug).toMatch(/[ăâîșț]|^[A-Z]/);
+			expect(cover!.blurhash, row.slug).toMatch(/^[0-9A-Za-z#$%*+,\-.:;=?@[\]^_{|}~]{28}$/);
+			expect(seen.has(cover!.key!), row.slug).toBe(false);
+			seen.add(cover!.key!);
+			// The bytes really are in the bucket under the immutable key.
+			const stat = await deps.storage.statObject(cover!.key!);
+			expect(stat, row.slug).toEqual({ size: cover!.size, mime: 'image/jpeg' });
+		}
 	});
 
 	it('spot-checked bodies keep Romanian diacritics and markdown structure', async () => {
@@ -186,52 +214,50 @@ describe('the committed content/sleep article bundles', () => {
 		for (const link of links) expect(link.url, link.slug).toMatch(/^https:\/\/zenyth\.ro\//);
 	});
 
-	it('places affiliate ads by tag overlap on the REAL corpus', async () => {
-		const tagsOf = async (slug: string) => {
-			const [row] = await db
-				.select({ tags: articles.tags })
-				.from(articles)
-				.where(eq(articles.slug, slug));
-			return row.tags;
+	it('the advertiser answers every imported article with 1–2 offers on the REAL corpus', async () => {
+		// The imported tags (DB, after the bundle round-trip) against the mock
+		// advertiser — exactly what the article page asks.
+		const advertiser = createMockAdvertiser();
+		const rows = await db.select({ slug: articles.slug, tags: articles.tags }).from(articles);
+		expect(rows).toHaveLength(40);
+		const offersFor = async (slug: string) => {
+			const row = rows.find((r) => r.slug === slug);
+			const res = await advertiser.match(
+				normalizeAdRequest({
+					tags: row?.tags ?? [],
+					exclude: resolveSiteConfig('sleep').adBlockedTags,
+					limit: 2,
+					placement: `blog/${slug}`,
+					publisher: 'bettersleep.ro'
+				})
+			);
+			return res.offers;
 		};
-		const adsFor = async (slug: string) =>
-			listAdsForTags({ db }, { tags: await tagsOf(slug), sitePillarSlugs: ['somn'], limit: 4 });
 
-		// The melatonin article leads with the two melatonin products (3 shared tags).
-		const melatonin = await adsFor('suplimentele-de-melatonina');
-		expect(
-			melatonin
-				.slice(0, 2)
-				.map((a) => a.slug)
-				.toSorted()
-		).toEqual(['melatonin-3-mg', 'melatonin-forte-10-mg']);
-		expect(melatonin.every((a) => a.url.startsWith('https://zenyth.ro/'))).toBe(true);
-
-		// Every glycine ad shares at least one tag; the glycine product ranks first.
-		const glycine = await adsFor('glicina-inainte-de-somn');
-		expect(glycine[0]?.slug).toBe('glicina-1000-mg-60-capsule');
-
-		// Sensitive topics carry no supplement tag: no ads at all.
-		for (const slug of [
+		const sensitive = [
 			'somnul-in-sarcina',
 			'copiii-care-nu-dorm',
 			'adhd-si-somnul',
 			'canabis-cbd-si-somnul'
-		]) {
-			expect(await adsFor(slug), slug).toEqual([]);
+		];
+		for (const { slug } of rows) {
+			const offers = await offersFor(slug);
+			if (sensitive.includes(slug)) {
+				expect(offers, slug).toEqual([]);
+				continue;
+			}
+			expect(offers.length, slug).toBeGreaterThanOrEqual(1);
+			expect(offers.length, slug).toBeLessThanOrEqual(2);
+			for (const offer of offers) {
+				expect(offer.url, slug).toMatch(/^https:\/\/zenyth\.ro\/produse\//);
+				expect(new URL(offer.url).searchParams.get('utm_content'), slug).toBe(`blog/${slug}`);
+			}
 		}
 
-		// Another site's pillars see nothing — the platform visibility rule holds.
-		expect(
-			await listAdsForTags(
-				{ db },
-				{
-					tags: await tagsOf('suplimentele-de-melatonina'),
-					sitePillarSlugs: ['nutritie'],
-					limit: 4
-				}
-			)
-		).toEqual([]);
+		// Topic-specific articles lead with their own ingredient.
+		expect((await offersFor('suplimentele-de-melatonina'))[0]?.id).toBe('melatonin-3-mg');
+		expect((await offersFor('glicina-inainte-de-somn'))[0]?.id).toBe('glicina-1000-mg-60-capsule');
+		expect((await offersFor('respiratia-pe-gura-noaptea'))[0]?.id).toBe('sinushelp');
 	});
 
 	it('paginates the REAL 40-article corpus: total 40, 5 disjoint pages (L-16)', async () => {

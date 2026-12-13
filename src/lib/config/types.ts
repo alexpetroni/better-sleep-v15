@@ -27,6 +27,13 @@ export interface SiteConfig {
 	/** Whether the floating chat widget is rendered on public pages. */
 	chatWidget: boolean;
 	/**
+	 * Brand-safety tags sent to the advertiser as `exclude`: an article
+	 * carrying one shows no ad, and no product carrying one is offered
+	 * (pregnancy, children, ADHD, cannabis — topics where a supplement ad
+	 * next to the text would read as medical advice).
+	 */
+	adBlockedTags: string[];
+	/**
 	 * Root-relative path (or absolute URL) of the branded fallback social
 	 * card (M-6): pages that supply no og:image of their own emit this one
 	 * via Seo.svelte.

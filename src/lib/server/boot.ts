@@ -8,6 +8,7 @@
  * The variable list itself lives in `env-matrix.ts`, shared with the
  * `pnpm launch:check` preflight — add a variable there and both see it.
  */
+import { selectAdvertiser } from '../modules/advertiser/select.ts';
 import { imageProviderFromEnv } from '../modules/media/env.ts';
 import { ENV_MATRIX } from './env-matrix.ts';
 
@@ -35,6 +36,12 @@ export function bootEnvProblems(env: Record<string, string | undefined>): string
 	}
 	if (env.TOKEN_SECRET && env.TOKEN_SECRET === env.BETTER_AUTH_SECRET) {
 		problems.push('TOKEN_SECRET must differ from BETTER_AUTH_SECRET');
+	}
+	// ADVERTISER_PROVIDER=http needs a base URL; an unknown provider is a typo.
+	try {
+		selectAdvertiser(env);
+	} catch (cause) {
+		problems.push(cause instanceof Error ? cause.message : String(cause));
 	}
 	// CHAT_PROVIDER=anthropic without a key is already rejected by the chat
 	// provider's own boot check (modules/chat/server.ts) — not duplicated here.

@@ -45,6 +45,7 @@ interface ManifestRow {
 }
 
 const MANIFEST: Record<string, ManifestRow> = {
+	'./admin/(shell)/advertiser/+page.server.ts': {},
 	'./admin/(shell)/articles/+page.server.ts': { actions: { create: 'staff' } },
 	'./admin/(shell)/articles/[id]/+page.server.ts': {
 		actions: { save: 'staff', publish: 'staff', unpublish: 'staff', preview: 'staff' }

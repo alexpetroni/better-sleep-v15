@@ -45,7 +45,8 @@ travel as **slugs**, not numeric ids.
 Most of `sleep/` is **script-generated**: the 40 article bundles (`0010…0400`)
 come from `pnpm articles:from-initialdata` and the 33 product
 bundles (`1010…1330`) from `pnpm products:from-initialdata`, both
-reading the vendored sources in `.initialData/`. **Never edit a generated
+reading the vendored sources in `.initialData/` (article covers:
+`.initialData/article-images/`, embedded as each bundle's `media[0]`). **Never edit a generated
 bundle by hand** — edit the source (article bodies, `article-meta.ro.json`,
 `product-descriptions.ro.json`) and regenerate; a regeneration run overwrites
 the files it owns.

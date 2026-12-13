@@ -103,6 +103,13 @@ describe('each landing block renders its own deck copy (M-15)', () => {
 			expect(title, `step ${n}`).toBeGreaterThan(-1);
 			expect(stepBody, `step ${n} body follows its title`).toBeGreaterThan(title);
 		}
+		// Step 01 is the test itself: its card carries a button to the quiz,
+		// inside the first card (after its body, before step 02).
+		const cta = body.indexOf('data-testid="steps-quiz-cta"');
+		expect(cta).toBeGreaterThan(body.indexOf(messages.home_steps_1_body));
+		expect(cta).toBeLessThan(body.indexOf(messages.home_steps_2_title));
+		expect(body).toMatch(/<a href="[^"]*\/quiz\/arhetip-somn" data-testid="steps-quiz-cta"/);
+		expect(body).toContain(messages.home_steps_1_cta);
 	});
 
 	it('night map (block 6): four segments, times with their own bodies', () => {

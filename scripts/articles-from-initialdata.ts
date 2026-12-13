@@ -12,14 +12,20 @@
 // - `scripts/article-meta.ro.json` — the committed Romanian editorial pass:
 //   excerpt + seoTitle + seoDescription per slug, plus the topic `tags`
 //   that select the affiliate ads shown in the article (may be empty).
+// - `.initialData/article-images/<slug>.jpg` + `credits.json` — the cover
+//   photo per article (CC0 stock, already cropped and graded as one set;
+//   see `about` in credits.json). Every article must have one.
 //
 // The script fails loudly on any gap: a topic without a file, a file without
 // a topic, a slug without meta, an empty/overlong meta field, or meta text
 // that duplicates the English topics.json copy.
+import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, unlink } from 'node:fs/promises';
 import path from 'node:path';
+import { imageSize } from 'image-size';
 import { CONTENT_BUNDLE_VERSION, type ContentBundle } from '../src/lib/modules/content/bundle.ts';
 import { findEnglishSentence } from '../src/lib/modules/content/english-leak.ts';
+import { mediaKeyFor } from '../src/lib/modules/media/validation.ts';
 import {
 	GENERATED_MANIFEST_NAME,
 	parseGeneratedManifest,
@@ -34,7 +40,12 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const ARTICLES_DIR = path.join(ROOT, '.initialData/articles');
 const TOPICS_FILE = path.join(ROOT, '.initialData/topics.json');
 const META_FILE = path.resolve(import.meta.dirname, 'article-meta.ro.json');
+const IMAGES_DIR = path.join(ROOT, '.initialData/article-images');
+const CREDITS_FILE = path.join(IMAGES_DIR, 'credits.json');
 const OUT_DIR = path.join(ROOT, 'content/sleep');
+
+/** Fixed "upload" date for cover keys, so reruns produce identical bundles. */
+const COVER_KEY_DATE = new Date('2026-12-11T00:00:00.000Z');
 
 /** Newest article's publish date; earlier ids step back 2 days per id. */
 const PUBLISHED_ANCHOR_MS = Date.parse('2026-08-18T08:00:00.000Z');
@@ -58,6 +69,12 @@ interface ArticleMeta {
 	tags: string[];
 }
 
+interface CoverCredit {
+	file: string;
+	alt: string;
+	blurhash: string;
+}
+
 function fail(message: string): never {
 	console.error(`articles-from-initialdata: ${message}`);
 	process.exit(1);
@@ -73,6 +90,45 @@ if (new Set(topics.map((t) => t.slug)).size !== topics.length) {
 
 const meta = JSON.parse(await readFile(META_FILE, 'utf8')) as Record<string, ArticleMeta>;
 const unusedMeta = new Set(Object.keys(meta));
+
+const credits = (
+	JSON.parse(await readFile(CREDITS_FILE, 'utf8')) as { images: Record<string, CoverCredit> }
+).images;
+const unusedCredits = new Set(Object.keys(credits));
+
+/**
+ * The cover's media descriptor. The id is derived from the slug AND the
+ * bytes: media rows are matched by storage key and keys must be immutable,
+ * so replacing a photo yields a new id, hence a new key, hence a new row.
+ */
+async function coverMedia(slug: string): Promise<ContentBundle['media'][number]> {
+	const credit = credits[slug];
+	if (!credit) fail(`"${slug}": no cover in .initialData/article-images/credits.json`);
+	unusedCredits.delete(slug);
+	if (!credit.alt?.trim()) fail(`"${slug}": cover alt text is empty`);
+	const bytes = await readFile(path.join(IMAGES_DIR, credit.file)).catch(() =>
+		fail(`"${slug}": cover file ${credit.file} is missing`)
+	);
+	const { width, height, type } = imageSize(bytes);
+	if (type !== 'jpg') fail(`"${slug}": cover ${credit.file} is not a JPEG`);
+	const hex = createHash('sha256').update(`article-cover:${slug}:`).update(bytes).digest('hex');
+	const id = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+	return {
+		id,
+		kind: 'image',
+		key: mediaKeyFor(credit.file, 'image/jpeg', { now: COVER_KEY_DATE, id }),
+		filename: credit.file,
+		mime: 'image/jpeg',
+		size: bytes.length,
+		width: width ?? null,
+		height: height ?? null,
+		alt: credit.alt,
+		blurhash: credit.blurhash || null,
+		videoProvider: null,
+		videoExternalId: null,
+		dataBase64: bytes.toString('base64')
+	};
+}
 
 const mdFiles = (await readdir(ARTICLES_DIR)).filter((f) => f.endsWith('.md'));
 if (mdFiles.length !== topics.length) {
@@ -148,6 +204,8 @@ for (const topic of topics.toSorted((a, b) => a.id - b.id)) {
 		fail(`"${topic.slug}": tags must already be normalized (got ${JSON.stringify(m.tags)})`);
 	}
 
+	const cover = await coverMedia(topic.slug);
+
 	const publishedAt = new Date(
 		PUBLISHED_ANCHOR_MS - (topics.length - topic.id) * TWO_DAYS_MS
 	).toISOString();
@@ -158,7 +216,7 @@ for (const topic of topics.toSorted((a, b) => a.id - b.id)) {
 			version: CONTENT_BUNDLE_VERSION,
 			type: 'article',
 			pillars: ['somn'],
-			media: [],
+			media: [cover],
 			article: {
 				slug: topic.slug,
 				// Stable import identity (M-7): a slug edit in topics.json then
@@ -167,7 +225,7 @@ for (const topic of topics.toSorted((a, b) => a.id - b.id)) {
 				title,
 				excerpt: m.excerpt,
 				bodyMd,
-				coverMediaId: null,
+				coverMediaId: cover.id,
 				status: 'published',
 				publishedAt,
 				seoTitle: m.seoTitle,
@@ -176,6 +234,12 @@ for (const topic of topics.toSorted((a, b) => a.id - b.id)) {
 			}
 		}
 	});
+}
+
+if (unusedCredits.size > 0) {
+	fail(
+		`article-images/credits.json has covers for unknown slugs: ${[...unusedCredits].join(', ')}`
+	);
 }
 
 if (unusedMeta.size > 0) {

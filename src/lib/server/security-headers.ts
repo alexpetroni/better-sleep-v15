@@ -1,3 +1,5 @@
+import { mockCatalog } from '../modules/advertiser/mock-provider.ts';
+import { advertiserImageOrigin } from '../modules/advertiser/select.ts';
 import { directOriginFromEnv } from '../modules/media/env.ts';
 
 /**
@@ -22,6 +24,8 @@ export interface SecurityHeadersEnv {
 	S3_ENDPOINT?: string;
 	S3_BUCKET?: string;
 	PUBLIC_ANALYTICS_HOST?: string;
+	ADVERTISER_PROVIDER?: string;
+	ADVERTISER_IMAGE_ORIGIN?: string;
 }
 
 /** The two hosts the markdown sanitizer allows video iframes from (blog/markdown.ts). */
@@ -61,7 +65,9 @@ export function runtimeCspDirectives(env: SecurityHeadersEnv, opts: { isAdmin: b
 		'data:',
 		originOf(mediaOrigin),
 		originOf(env.IMGPROXY_URL),
-		originOf(env.CF_IMAGE_BASE_URL)
+		originOf(env.CF_IMAGE_BASE_URL),
+		// Affiliate ad packshots are hotlinked from the advertiser's host.
+		advertiserImageOrigin(env, mockCatalog.advertiser.origin)
 	);
 	const connectSrc = sources(
 		"'self'",

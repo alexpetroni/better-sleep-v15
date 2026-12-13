@@ -1,7 +1,6 @@
 import {
 	and,
 	arrayContains,
-	arrayOverlaps,
 	desc,
 	eq,
 	exists,
@@ -25,7 +24,7 @@ import type { Result } from '../../util/result.ts';
 import { slugify } from '../../util/slug.ts';
 import { normalizeTags } from '../../util/tags.ts';
 import { media, type MediaRow } from '../media/schema.ts';
-import { isAffiliateUrl, rankAds } from './ads.ts';
+import { isAffiliateUrl } from './ads.ts';
 import {
 	filterNightMapSkus,
 	NIGHT_MAP_SKUS,
@@ -233,51 +232,6 @@ function placeable(db: Db, sitePillarSlugs: string[]) {
 				)
 		)
 	);
-}
-
-/** What an ad card renders — never the whole row (no legacy columns leak out). */
-export interface AdProduct {
-	slug: string;
-	name: string;
-	descriptionMd: string;
-	merchant: string;
-	url: string;
-	tags: string[];
-	cover: MediaRow | null;
-}
-
-/**
- * The ads for an article: placeable products whose tags overlap `tags`
- * (Postgres `&&`, GIN-indexed), ranked by overlap (`rankAds`). An untagged
- * article gets none — placement is by topic, never a random fill.
- */
-export async function listAdsForTags(
-	deps: AffiliateDeps,
-	opts: { tags: string[]; sitePillarSlugs: string[]; limit: number }
-): Promise<AdProduct[]> {
-	const tags = normalizeTags(opts.tags);
-	if (tags.length === 0 || opts.sitePillarSlugs.length === 0 || opts.limit <= 0) return [];
-	const rows = await deps.db
-		.select({ product: products, cover: media })
-		.from(products)
-		.leftJoin(media, eq(products.coverMediaId, media.id))
-		.where(and(placeable(deps.db, opts.sitePillarSlugs), arrayOverlaps(products.tags, tags)));
-	const candidates = rows.flatMap(({ product, cover }) =>
-		product.affiliateUrl && isAffiliateUrl(product.affiliateUrl)
-			? [
-					{
-						slug: product.slug,
-						name: product.name,
-						descriptionMd: product.descriptionMd,
-						merchant: product.merchant,
-						url: product.affiliateUrl,
-						tags: product.tags,
-						cover
-					}
-				]
-			: []
-	);
-	return rankAds(candidates, tags, opts.limit);
 }
 
 /**

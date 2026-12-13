@@ -9,7 +9,7 @@
 		"excerpt": "Somnul nu e un bloc uniform de opt ore: e o succesiune de cicluri de 90 de minute, fiecare cu alt rol. Contează nu doar cât dormi, ci ce fază sacrifici.",
 		"seoTitle": "Fazele somnului: ce face corpul în fiecare oră",
 		"seoDescription": "Somn ușor, somn profund, REM — fiecare fază face altceva pentru corp și minte. Ce se întâmplă într-o noapte, oră cu oră, și ce perturbă selectiv fiecare fază.",
-		"tags": ["somn-profund", "cicluri-de-somn"]
+		"tags": ["somn-profund", "cicluri-de-somn", "treziri-nocturne"]
 	},
 	"inertia-somnului": {
 		"excerpt": "Gândire încețoșată, corp greu, impulsul de a amâna alarma: primele 30 de minute după trezire au propriul mecanism neurologic — și un motiv concret pentru care unele dimineți sunt mai dure.",
@@ -21,7 +21,7 @@
 		"excerpt": "Cea mai mare parte a reparației fizice se întâmplă în primele 3-4 ore de somn, odată cu pulsul de hormon de creștere. Dacă fereastra aceea e perturbată, recuperarea încetinește.",
 		"seoTitle": "Hormonul de creștere și somnul profund",
 		"seoDescription": "70-80% din hormonul de creștere se secretă în primele ore de somn profund. De ce sportivii protejează această fereastră și cum o protejezi și tu.",
-		"tags": ["somn-profund", "tensiune-musculara", "sport"]
+		"tags": ["somn-profund", "tensiune-musculara", "sport", "magneziu"]
 	},
 	"insomnia-paradoxala": {
 		"excerpt": "Ești convins că n-ai închis un ochi, dar studiile de somn arată 6-7 ore dormite. Insomnia paradoxală e un fenomen neurologic real — și are ieșire.",
@@ -33,19 +33,19 @@
 		"excerpt": "Gură uscată dimineața, gât iritat, somn neodihnitor: respirația pe gură în timpul nopții imită insomnia clasică și scapă aproape mereu neverificată.",
 		"seoTitle": "Respirația pe gură în somn: semne și soluții",
 		"seoDescription": "Respirația pe gură activează noaptea răspunsul de stres și fragmentează somnul profund. Cum îți dai seama că o faci și ce poți schimba concret.",
-		"tags": ["cai-respiratorii"]
+		"tags": ["cai-respiratorii", "congestie-nazala", "alergii"]
 	},
 	"mouth-taping-dovezi": {
 		"excerpt": "Mii de oameni își lipesc gura cu bandă înainte de culcare și jură că dorm mai bine. O parte din logică e solidă — dar contraindicațiile nu apar pe TikTok.",
 		"seoTitle": "Mouth taping: ce arată de fapt dovezile",
 		"seoDescription": "Banda pe gură forțează respirația nazală, iar mecanismul are sens. Ce spun studiile despre mouth taping, cine ar trebui să evite și ce alternative există.",
-		"tags": ["cai-respiratorii"]
+		"tags": ["cai-respiratorii", "congestie-nazala"]
 	},
 	"pozitia-limbii-in-somn": {
 		"excerpt": "Când tonusul muscular scade noaptea, limba poate aluneca posterior și îngusta calea aeriană cu 30-50%. E variabila de somn pe care aproape nimeni nu o ia în calcul.",
 		"seoTitle": "Poziția limbii în somn și calea aeriană",
 		"seoDescription": "Sforăit, gură uscată, somn superficial fără cauză aparentă? Poziția limbii în somn influențează direct calea aeriană — și se poate antrena.",
-		"tags": ["cai-respiratorii"]
+		"tags": ["cai-respiratorii", "congestie-nazala"]
 	},
 	"leptina-grelina-foame-dupa-somn-prost": {
 		"excerpt": "Pofta de dulce după o noapte scurtă nu e lipsă de voință: leptina scade, grelina crește, iar creierul caută energie rapidă. E o recalibrare hormonală automată.",
@@ -75,7 +75,7 @@
 		"excerpt": "Testosteronul se produce noaptea, în somnul profund — iar somnul profund depinde de testosteron. Când o verigă cedează, cealaltă o urmează, iar spirala e pusă adesea pe seama vârstei.",
 		"seoTitle": "Testosteronul și somnul la bărbați peste 35",
 		"seoDescription": "O săptămână de somn scurt reduce testosteronul cu 10-15%. Cum se închide cercul vicios dintre somn superficial și testosteron scăzut — și cum îl întrerupi.",
-		"tags": ["testosteron", "hormoni", "energie"]
+		"tags": ["testosteron", "hormoni", "energie", "zinc"]
 	},
 	"insomnia-conditionata": {
 		"excerpt": "Adormi pe canapea, în vacanță, oriunde — doar nu în propriul pat. Creierul a învățat să asocieze dormitorul cu alertă, iar asocierea nu ține de voință.",
@@ -99,7 +99,7 @@
 		"excerpt": "Contraintuitiv: petreci mai puțin timp în pat ca să dormi mai mult. Restricția de somn e cel mai studiat tratament comportamental pentru insomnia cronică.",
 		"seoTitle": "Terapia restricției de somn, pas cu pas",
 		"seoDescription": "Când igiena somnului nu ajută, restricția de somn reînvață creierul că patul e pentru dormit. Cum funcționează și cum arată primele săptămâni.",
-		"tags": ["insomnie"]
+		"tags": ["insomnie", "adormire", "treziri-nocturne"]
 	},
 	"procrastinarea-somnului-din-razbunare": {
 		"excerpt": "Refuzi să te culci nu pentru că nu poți dormi, ci pentru că seara e singurul timp care îți aparține. Are un nume — și mai puțin de-a face cu disciplina decât crezi.",
@@ -111,7 +111,7 @@
 		"excerpt": "Visele vii nu înseamnă somn profund, iar coșmarurile nu sunt aleatorii. Informația utilă nu e în conținutul visului, ci în ce spune despre structura nopții tale.",
 		"seoTitle": "Ce spun visele și coșmarurile despre somnul tău",
 		"seoDescription": "Amintirea detaliată a viselor indică adesea treziri din REM, nu somn adânc. Cum se leagă visele și coșmarurile de arhitectura somnului și ce poți regla.",
-		"tags": ["vise", "somn-rem"]
+		"tags": ["vise", "somn-rem", "stres", "anxietate"]
 	},
 	"somnul-in-sarcina": {
 		"excerpt": "Fiecare trimestru strică somnul altfel: progesteronul în primul, presiunea și refluxul în al treilea. Strategia care funcționează depinde de stadiul în care ești.",
@@ -123,13 +123,13 @@
 		"excerpt": "Unul adoarme la 22:30, celălalt la miezul nopții — nu e conflict de personalitate, e biologie. Partenerii se trezesc reciproc de 2-3 ori pe noapte, adesea fără să știe.",
 		"seoTitle": "Somnul în cuplu: ritmuri diferite, același pat",
 		"seoDescription": "Cronotipurile sunt în mare parte genetice, iar două ritmuri diferite în același dormitor fragmentează somnul amândurora. Ce se poate face concret.",
-		"tags": ["cuplu"]
+		"tags": ["cuplu", "treziri-nocturne", "relaxare"]
 	},
 	"animale-de-companie-in-dormitor": {
 		"excerpt": "Confortul afectiv e real și măsurabil. La fel e și fragmentarea somnului. Răspunsul corect depinde de animal, de om și de problema de somn a fiecăruia.",
 		"seoTitle": "Animalele în dormitor: ce pățește somnul",
 		"seoDescription": "Câinele în cameră nu strică somnul — în pat, da. Ce arată studiile despre animalele de companie în dormitor, micro-treziri și beneficiul emoțional real.",
-		"tags": ["dormitor"]
+		"tags": ["dormitor", "alergii", "treziri-nocturne"]
 	},
 	"partenerul-lucreaza-noaptea": {
 		"excerpt": "Turele de noapte nu perturbă doar somnul celui care le lucrează: partenerul pierde 30-45 de minute pe noapte, iar ritmul întregii case se modifică.",
@@ -171,7 +171,7 @@
 		"excerpt": "Poziția în care dormi influențează trei sisteme care îți pot întrerupe noaptea: căile respiratorii, refluxul și coloana. Fiecare variantă are compromisuri.",
 		"seoTitle": "Poziția de somn: spate, lateral sau burtă?",
 		"seoDescription": "Pe spate protejezi coloana dar agravezi sforăitul; partea stângă reduce refluxul. Ce preferă fiecare sistem al corpului și cum schimbi poziția de somn.",
-		"tags": ["dormitor", "cai-respiratorii"]
+		"tags": ["dormitor", "cai-respiratorii", "durere-de-spate"]
 	},
 	"patura-ponderata": {
 		"excerpt": "Presiunea distribuită pe corp activează sistemul nervos parasimpatic — același mecanism ca o îmbrățișare. Pentru unii e liniștitor; pentru alții, exact opusul.",
@@ -183,19 +183,19 @@
 		"excerpt": "Iarna, melatonina pornește cu peste o oră mai devreme decât vara — dar programul tău social rămâne fix. Nevoia de somn chiar se schimbă cu sezonul.",
 		"seoTitle": "De ce iarna dormi altfel decât vara",
 		"seoDescription": "Creierul ajustează ritmul circadian după durata luminii, nu după ceas. Ce se întâmplă când ignori semnalul sezonier și cum îți adaptezi programul realist.",
-		"tags": ["ritm-circadian", "lumina", "melatonina"]
+		"tags": ["ritm-circadian", "lumina", "melatonina", "vitamina-d"]
 	},
 	"hidratarea-si-somnul": {
 		"excerpt": "Deshidratarea crește cortizolul; paharul de apă de la 23:00 te trezește la 3. Fereastra e îngustă, iar momentul contează mai mult decât cantitatea.",
 		"seoTitle": "Hidratarea și somnul: când să bei apă",
 		"seoDescription": "Chiar și o deshidratare ușoară fragmentează somnul, dar apa băută târziu aduce treziri pentru baie. Cum îți programezi hidratarea pentru nopți întregi.",
-		"tags": ["hidratare", "treziri-nocturne"]
+		"tags": ["hidratare", "treziri-nocturne", "electroliti"]
 	},
 	"altitudinea-si-somnul": {
 		"excerpt": "Peste 2.500 de metri, oxigenul din sânge scade destul cât să fragmenteze somnul — corpul compensează respirând mai repede, iar exact compensarea te trezește.",
 		"seoTitle": "De ce dormi prost la munte: altitudinea",
 		"seoDescription": "La altitudine, respirația periodică produce zeci de micro-treziri, iar somnul profund scade cu 20-40% în prima noapte. Ce ajută aclimatizarea și ce eviți.",
-		"tags": ["altitudine"]
+		"tags": ["altitudine", "oboseala", "energie"]
 	},
 	"somnul-si-sistemul-imunitar": {
 		"excerpt": "O noapte de sub 6 ore reduce activitatea celulelor natural killer cu aproape 70%. Legătura dintre somn și imunitate nu e vagă — e o linie de apărare întreagă.",
@@ -207,7 +207,7 @@
 		"excerpt": "Noaptea, tensiunea ar trebui să scadă cu 10-20% — „dipping-ul nocturn” pe care cardiologii îl caută. Somnul fragmentat e cea mai frecventă cauză a lipsei lui.",
 		"seoTitle": "Tensiunea arterială în timpul somnului",
 		"seoDescription": "Când scăderea nocturnă a tensiunii nu apare, riscul cardiovascular crește. Ce perturbă dipping-ul nocturn, de la apnee la somn fragmentat, și ce poți face.",
-		"tags": ["tensiune-arteriala", "magneziu"]
+		"tags": ["tensiune-arteriala", "magneziu", "inima"]
 	},
 	"somnul-si-longevitatea": {
 		"excerpt": "Relația dintre somn și durata vieții e o curbă în U: prea puțin și prea mult somn vin ambele cu risc. Intervalul cu cel mai mic risc e mai îngust decât ai crede.",

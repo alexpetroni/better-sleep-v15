@@ -367,12 +367,20 @@ filename, mime, size}` (validates, returns `{key, uploadUrl}`) → browser PUTs
 
 On the `shopless` branch the shop below no longer exists. `modules/affiliate`
 replaces `modules/shop`: products are outbound affiliate links with `tags`,
-and articles carry `tags`. `/blog/[slug]` renders the products that share a tag
-as labelled `rel="sponsored"` ads (inline + end strip). Orders, invoices,
-shipping, Stripe, `/magazin` and `/cos` are gone. The legacy tables stay
-declared in `src/lib/db/schema/legacy-commerce.ts`. Design:
-`src/lib/modules/affiliate/README.md`; what changed and what was deferred:
-`docs/STATE.md` § "Shopless". The section below describes `main`.
+and articles carry `tags`. Orders, invoices, shipping, Stripe, `/magazin`
+and `/cos` are gone. The legacy tables stay declared in
+`src/lib/db/schema/legacy-commerce.ts`. Design:
+`src/lib/modules/affiliate/README.md`; what changed: `docs/CHANGELOG.md`
+§ "Shopless". The section below describes `main`.
+
+`/blog/[slug]` fills its ad slots from an **advertiser** behind
+`modules/advertiser` (protocol v1, `AdvertiserProvider`: `mock` by default,
+`http` for a real network). It sends the article's tags plus the site's
+brand-safety `adBlockedTags`, and renders the 1–2 offers as labelled
+`rel="sponsored"` ads (inline + end). The simulated advertiser is also served
+at `/api/advertiser/v1/ads` and inspected at `/admin/advertiser`. Design:
+`src/lib/modules/advertiser/README.md`; record: `docs/STATE.md`
+§ "Advertiser simulator".
 
 ## Shop (Phase 5)
 

@@ -8,6 +8,7 @@ const ADMIN_NAV = [
 	{ section: '', href: '/admin', message: 'dashboard' },
 	{ section: 'articles', href: '/admin/articles', message: 'articles' },
 	{ section: 'products', href: '/admin/products', message: 'products' },
+	{ section: 'advertiser', href: '/admin/advertiser', message: 'advertiser' },
 	{ section: 'quizzes', href: '/admin/quizzes', message: 'quizzes' },
 	{ section: 'media', href: '/admin/media', message: 'media' },
 	{ section: 'pages', href: '/admin/pages', message: 'pages' },

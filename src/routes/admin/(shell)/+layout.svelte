@@ -9,6 +9,7 @@
 		dashboard: m.admin_nav_dashboard,
 		articles: m.admin_nav_articles,
 		products: m.admin_nav_products,
+		advertiser: m.admin_nav_advertiser,
 		quizzes: m.admin_nav_quizzes,
 		media: m.admin_nav_media,
 		pages: m.admin_nav_pages,

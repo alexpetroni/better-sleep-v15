@@ -10,5 +10,8 @@ export interface AffiliateAdData {
 	merchant: string;
 	/** Absolute http(s) affiliate link (validated server-side). */
 	url: string;
+	/** A picture from our media library (DB products)… */
 	cover: ImageSources | null;
+	/** …or the advertiser's own packshot URL (allowed by CSP img-src); null = none. */
+	imageUrl: string | null;
 }

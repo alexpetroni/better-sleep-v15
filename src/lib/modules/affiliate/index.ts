@@ -1,6 +1,6 @@
 // Universal module barrel: safe to import from components and client code.
 // Services and everything db-bound live behind `$lib/modules/affiliate/server`.
-export { isAffiliateUrl, placeAds, rankAds, splitHtmlForAd, type AdCandidate } from './ads.ts';
+export { isAffiliateUrl, placeAds, splitHtmlForAd } from './ads.ts';
 export {
 	filterNightMapSkus,
 	NIGHT_MAP_SKUS,

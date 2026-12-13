@@ -8,8 +8,7 @@ import { blurhashFromPng } from '../src/lib/modules/media/blurhash.ts';
 import { storageConfigFromEnv } from '../src/lib/modules/media/env.ts';
 import { media } from '../src/lib/modules/media/schema.ts';
 import { createStorage } from '../src/lib/modules/media/storage.ts';
-import { products } from '../src/lib/modules/affiliate/schema.ts';
-import { DEMO_PRODUCTS } from '../src/lib/modules/affiliate/seed-products.ts';
+import { articles } from '../src/lib/modules/blog/schema.ts';
 import { SITE_DB_NAMES, siteDatabaseUrl } from './env.ts';
 import { armCspGuard, assertNoCspViolations } from './helpers.ts';
 
@@ -133,25 +132,23 @@ test('blurhash placeholder renders as a data: background under img-src', async (
 	page
 }, testInfo) => {
 	// The seeded demo covers are SVGs, which never get a placeholder, and
-	// IMAGE_PROVIDER=direct computes no blurhash at upload. So give the first
-	// demo product a real PNG cover (object in the bucket + media row) with a
-	// blurhash from the app's own encoder — its affiliate ad on a demo article
-	// then serves the genuine data:-URL placeholder through the normal
-	// imgSources → <Img> pipeline.
+	// IMAGE_PROVIDER=direct computes no blurhash at upload. So give a demo
+	// article a real PNG cover (object in the bucket + media row) with a
+	// blurhash from the app's own encoder — the article page then serves the
+	// genuine data:-URL placeholder through the normal imgSources → <Img>
+	// pipeline.
 	const siteId = testInfo.project.name as keyof typeof SITE_DB_NAMES;
 	const db = createDb(siteDatabaseUrl(siteId));
 	const storage = createStorage(storageConfigFromEnv(process.env));
 	const coverId = `e2e-blurhash-cover-${siteId}`;
 	const key = `e2e/security/${siteId}/blurhash-cover.png`;
+	const ARTICLE_SLUG = 'igiena-somnului-7-reguli';
 	let originalCoverId: string | null = null;
-	let productId: string | null = null;
+	let articleId: string | null = null;
 	try {
-		const [product] = await db
-			.select()
-			.from(products)
-			.where(eq(products.slug, DEMO_PRODUCTS[0].slug));
-		productId = product.id;
-		originalCoverId = product.coverMediaId;
+		const [article] = await db.select().from(articles).where(eq(articles.slug, ARTICLE_SLUG));
+		articleId = article.id;
+		originalCoverId = article.coverMediaId;
 
 		const bytes = await readFile(FIXTURE_PNG);
 		const { width, height } = PNG.sync.read(bytes);
@@ -172,23 +169,18 @@ test('blurhash placeholder renders as a data: background under img-src', async (
 				blurhash
 			})
 			.onConflictDoUpdate({ target: media.id, set: { key, blurhash, width, height } });
-		await db.update(products).set({ coverMediaId: coverId }).where(eq(products.id, product.id));
+		await db.update(articles).set({ coverMediaId: coverId }).where(eq(articles.id, article.id));
 
 		// The SSR HTML really carries the data:-URL placeholder (the browser
 		// drops it from the live DOM as soon as the full image loads, so the
 		// attribute itself cannot be asserted race-free on the page).
-		// The demo article shares the `igiena-somnului` tag with every demo product.
-		const ARTICLE = '/blog/igiena-somnului-7-reguli';
+		const ARTICLE = `/blog/${ARTICLE_SLUG}`;
 		const html = await (await page.request.get(ARTICLE)).text();
 		expect(html).toContain('background-image: url(data:image/png;base64');
 
 		const guard = await armCspGuard(page);
 		await page.goto(ARTICLE);
-		const card = page.locator(`[data-testid="affiliate-ad"][data-slug="${product.slug}"]`);
-		const img = card.locator('img');
-		// The ad strip sits below the article body; a lazy-loaded cover only
-		// fetches once scrolled into view.
-		await card.scrollIntoViewIfNeeded();
+		const img = page.locator('article header img');
 		await expect
 			.poll(async () => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
 			.toBe(width);
@@ -197,11 +189,11 @@ test('blurhash placeholder renders as a data: background under img-src', async (
 		await expect(img).not.toHaveAttribute('style', /background-image/);
 		await assertNoCspViolations(page, guard);
 	} finally {
-		if (productId) {
+		if (articleId) {
 			await db
-				.update(products)
+				.update(articles)
 				.set({ coverMediaId: originalCoverId })
-				.where(eq(products.id, productId));
+				.where(eq(articles.id, articleId));
 		}
 		await db.delete(media).where(eq(media.id, coverId));
 		await db.$client.end();
